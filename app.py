@@ -1,3 +1,23 @@
+import os as _os, builtins as _b
+if _os.environ.get("VERCEL"):
+    _orig_open = _b.open
+    def _vercel_open(file, *args, **kwargs):
+        if isinstance(file, str) and "/var/task/instance" in file:
+            file = file.replace("/var/task/instance", "/tmp")
+        return _orig_open(file, *args, **kwargs)
+    _b.open = _vercel_open
+    _orig_replace = _os.replace
+    def _vercel_replace(src, dst, *args, **kwargs):
+        if isinstance(src, str): src = src.replace("/var/task/instance", "/tmp")
+        if isinstance(dst, str): dst = dst.replace("/var/task/instance", "/tmp")
+        return _orig_replace(src, dst, *args, **kwargs)
+    _os.replace = _vercel_replace
+    _orig_makedirs = _os.makedirs
+    def _vercel_makedirs(name, *args, **kwargs):
+        if isinstance(name, str) and "/var/task/instance" in name:
+            name = name.replace("/var/task/instance", "/tmp")
+        return _orig_makedirs(name, *args, **kwargs)
+    _os.makedirs = _vercel_makedirs
 """
 Resume Analyzer - AI-Based Resume Ranking, Candidate & Filtering Platform
 =========================================================================
