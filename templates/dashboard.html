@@ -121,7 +121,7 @@
 
 {% block scripts %}
 <script type="module">
-  import { initUserDashboardPage } from "{{ url_for('static', filename='js/auth-pages.js?v=3') }}";
+  import { initUserDashboardPage } from "{{ url_for('static', filename='js/auth-pages.js') }}?v=3";
   initUserDashboardPage();
 </script>
 {% endblock %}
