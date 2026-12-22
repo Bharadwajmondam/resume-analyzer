@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Analyze Resumes{% endblock %}
+{% block page_heading %}Upload &amp; Analyze Resumes{% endblock %}
+
+{% block content %}
+<div class="grid-asymmetric" style="align-items:start;">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Submit Candidate Resume(s)</h3>
+        <p class="card-subtitle">Supports batch PDF, DOCX, TXT, MD uploads or pasted text</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="uploadTab" id="tabUploadBtn">File Upload</button>
+        <button type="button" class="tab-btn" data-tab="pasteTab" id="tabPasteBtn">Paste Text</button>
+      </div>
+    </div>
+
+    <form id="analyzeForm" class="card-body">
+      <div class="form-group mb-4">
+        <label for="analyzeJobSelect">Target Job Description *</label>
+        <select id="analyzeJobSelect" class="select" required data-preselect="{{ selected_job_id or '' }}">
+          <option value="">Loading active jobs...</option>
+        </select>
+      </div>
+
+      <div id="uploadTab">
+        <div class="dropzone" id="resumeDropzone">
+          <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt,.md" multiple hidden />
+          <div class="dropzone-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p class="dropzone-title">Drag &amp; drop resumes here, or click to browse</p>
+          <p class="dropzone-sub">PDF, DOCX, TXT, or MD &bull; Up to 10 MB total &bull; Multi-file batch ranking supported</p>
+        </div>
+        <div class="selected-files-list" id="selectedFilesList"></div>
+      </div>
+
+      <div id="pasteTab" style="display:none;">
+        <div class="form-group">
+          <div class="flex items-center justify-between">
+            <label for="pastedResumeText" style="margin:0;">Resume Plain Text</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnFillSampleResume">Load Sample Resume</button>
+          </div>
+          <textarea id="pastedResumeText" class="textarea" rows="11" placeholder="Paste full resume text including experience, skills, and education..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-grid mt-4">
+        <div class="form-group">
+          <label for="overrideName">Candidate Name (Optional override for single resume)</label>
+          <input type="text" id="overrideName" class="input" placeholder="Auto-detected from resume" />
+        </div>
+        <div class="form-group">
+          <label for="overrideEmail">Email Address (Optional override)</label>
+          <input type="email" id="overrideEmail" class="input" placeholder="Auto-detected from resume" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between flex-wrap gap-3 mt-5">
+        <span class="text-sm text-muted">High-match scores automatically trigger SNS notification alerts.</span>
+        <button type="submit" class="btn btn-primary" id="btnRunAnalysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>
+          <span>Analyze &amp; Rank Candidate(s)</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Selected Role Criteria</h3>
+        <p class="card-subtitle">Skills &amp; weights used by the AI scoring engine</p>
+      </div>
+    </div>
+    <div class="card-body" id="selectedJobPreview">
+      <div class="text-muted text-sm">Select a job description to inspect its required skills, experience threshold, and scoring weights.</div>
+    </div>
+  </section>
+</div>
+
+<section class="mt-5" id="analysisResultsSection" style="display:none;">
+  <div class="flex items-center justify-between mb-3">
+    <h3 class="card-title" style="font-size:17px;">AI Ranking Results</h3>
+    <a href="{{ url_for('page_candidates') }}" class="btn btn-secondary btn-sm">Open Full Ranked Pool</a>
+  </div>
+  <div id="analysisResultsContainer" class="grid-2"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.ResumeAnalyzer && window.ResumeAnalyzer.initAnalyzePage) {
+      window.ResumeAnalyzer.initAnalyzePage();
+    }
+  });
+</script>
+{% endblock %}

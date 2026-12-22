@@ -1,0 +1,1329 @@
+{
+  "settings": {
+    "high_match_threshold": 78,
+    "notification_recipient": "hiring-alerts@resume-analyzer.local",
+    "auto_alert_enabled": true
+  },
+  "jobs": [
+    {
+      "job_id": "job_cloud_py",
+      "title": "Senior Cloud & Python Engineer",
+      "department": "Platform Engineering",
+      "location": "Remote (US / India)",
+      "employment_type": "Full-Time",
+      "salary_range": "$130k - $165k",
+      "description": "We are looking for a Senior Cloud & Python Engineer to design and operate scalable microservices and event-driven APIs on AWS. You will build backend services in Python and Flask/FastAPI, model high-throughput NoSQL data in Amazon DynamoDB, automate IAM least-privilege access and EC2 deployments, and implement real-time alerting with Amazon SNS. Experience with Docker, CI/CD pipelines, and observability is highly valued.",
+      "required_skills": [
+        "Python",
+        "AWS",
+        "Flask",
+        "DynamoDB",
+        "SNS",
+        "IAM",
+        "REST APIs",
+        "Docker"
+      ],
+      "preferred_skills": [
+        "Terraform",
+        "EC2",
+        "CI/CD",
+        "Kubernetes",
+        "Boto3",
+        "CloudWatch"
+      ],
+      "min_experience": 4,
+      "education_level": "Bachelor",
+      "weights": {
+        "skills": 40,
+        "semantic": 25,
+        "experience": 20,
+        "education": 15
+      },
+      "status": "Open",
+      "created_at": "2026-12-01T09:00:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "job_id": "job_ai_ml",
+      "title": "AI / ML Engineer (NLP & Ranking)",
+      "department": "Applied AI",
+      "location": "Bengaluru / Hybrid",
+      "employment_type": "Full-Time",
+      "salary_range": "$140k - $180k",
+      "description": "Join our Applied AI team to build production NLP pipelines, semantic search, and candidate ranking models. You will fine-tune transformers with PyTorch and Hugging Face, design RAG workflows using LangChain, evaluate model drift with MLOps tooling, and deploy inference APIs on AWS. Strong Python, statistics, and feature engineering fundamentals required.",
+      "required_skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "PyTorch",
+        "Scikit-learn",
+        "AWS",
+        "SQL"
+      ],
+      "preferred_skills": [
+        "Deep Learning",
+        "LangChain",
+        "Hugging Face",
+        "MLOps",
+        "Docker",
+        "FastAPI"
+      ],
+      "min_experience": 3,
+      "education_level": "Master",
+      "weights": {
+        "skills": 42,
+        "semantic": 28,
+        "experience": 18,
+        "education": 12
+      },
+      "status": "Open",
+      "created_at": "2026-12-04T10:30:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "job_id": "job_fullstack",
+      "title": "Full-Stack React & Node Developer",
+      "department": "Product Engineering",
+      "location": "Austin, TX (Hybrid)",
+      "employment_type": "Full-Time",
+      "salary_range": "$115k - $145k",
+      "description": "Build crisp, accessible customer-facing web applications using React, TypeScript, Tailwind CSS, and Node.js backend APIs backed by PostgreSQL. Collaborate closely with designers on responsive UI/UX, write automated Jest and Cypress tests, and ship features rapidly via GitHub Actions CI/CD.",
+      "required_skills": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "HTML5",
+        "CSS3",
+        "REST APIs"
+      ],
+      "preferred_skills": [
+        "Next.js",
+        "Tailwind CSS",
+        "Docker",
+        "Jest",
+        "CI/CD",
+        "GitHub Actions"
+      ],
+      "min_experience": 3,
+      "education_level": "Bachelor",
+      "weights": {
+        "skills": 40,
+        "semantic": 25,
+        "experience": 20,
+        "education": 15
+      },
+      "status": "Open",
+      "created_at": "2026-12-06T14:15:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "job_id": "job_data_bi",
+      "title": "Data Analyst & BI Specialist",
+      "department": "Business Intelligence",
+      "location": "New York, NY / Remote",
+      "employment_type": "Full-Time",
+      "salary_range": "$95k - $125k",
+      "description": "Transform raw product and recruiting funnel data into executive dashboards and actionable insights. Strong SQL, Python (Pandas), Power BI or Tableau, data modeling, and A/B testing statistics are essential. You will partner with leadership on KPI reporting and ETL automation.",
+      "required_skills": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Statistics",
+        "Data Modeling"
+      ],
+      "preferred_skills": [
+        "Pandas",
+        "dbt",
+        "Snowflake",
+        "ETL",
+        "Stakeholder Management",
+        "Looker"
+      ],
+      "min_experience": 2,
+      "education_level": "Bachelor",
+      "weights": {
+        "skills": 40,
+        "semantic": 25,
+        "experience": 20,
+        "education": 15
+      },
+      "status": "Open",
+      "created_at": "2026-12-08T11:00:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "cand_ananya_rao",
+      "job_id": "job_cloud_py",
+      "name": "Ananya Rao",
+      "email": "ananya.rao@cloudmail.dev",
+      "phone": "",
+      "location": "Rao\nBengaluru, India",
+      "linkedin": "https://linkedin.com/in/ananya-rao-cloud",
+      "github": "https://github.com/ananyarao",
+      "filename": "Ananya_Rao_Cloud_Python_Resume.pdf",
+      "file_type": "pdf",
+      "resume_text": "Ananya Rao\nBengaluru, India | ananya.rao@cloudmail.dev | +91 98450 22190\nlinkedin.com/in/ananya-rao-cloud | github.com/ananyarao\n\nSummary\nSenior Cloud & Python Engineer with 6+ years of experience building fault-tolerant REST APIs, serverless event pipelines, and multi-region AWS architectures.\n\nExperience\nLead Backend Engineer | FinPulse Systems | Jan 2022 - Present\n- Architected Python Flask and FastAPI microservices on Amazon EC2 Auto Scaling groups handling 18,000 requests/min with 99.98% uptime.\n- Designed Amazon DynamoDB schemas with GSIs and Boto3 SDK integration, cutting p95 read latency by 42%.\n- Automated Amazon SNS and SQS alert workflows for fraud detection and real-time operational notifications.\n- Implemented least-privilege AWS IAM roles and EC2 instance profiles across 12 production accounts, eliminating static keys.\n- Built Docker container images and Terraform modules deployed via GitHub Actions CI/CD pipelines.\n\nSoftware Engineer | OrbitCloud Labs | Jun 2019 - Dec 2021\n- Developed internal Python Flask automation APIs integrating AWS S3, Lambda, and CloudWatch dashboards.\n- Reduced monthly cloud infrastructure spend by $48,000 through right-sizing EC2 workloads and DynamoDB capacity modes.\n- Mentored 4 junior developers on unit testing with Pytest and REST APIs design standards.\n\nSkills\nPython, Flask, FastAPI, AWS, EC2, DynamoDB, SNS, SQS, IAM, Boto3, S3, CloudWatch, Docker, Kubernetes, Terraform, CI/CD, GitHub Actions, REST APIs, PostgreSQL, Linux, Git, Pytest\n\nEducation\nBachelor of Technology in Computer Science | NIT Surathkal | 2015 - 2019",
+      "summary": "Strong Match (92.5%) for Senior Cloud & Python Engineer. Matched 8/8 required skills and 6/6 preferred skills with 7.4 yrs estimated experience and Bachelor education.",
+      "years_experience": 7.4,
+      "education_level": "Bachelor",
+      "skills": [
+        "AWS",
+        "Boto3",
+        "CI/CD",
+        "CloudWatch",
+        "Docker",
+        "DynamoDB",
+        "EC2",
+        "FastAPI",
+        "Flask",
+        "Git",
+        "GitHub Actions",
+        "IAM",
+        "Kubernetes",
+        "Linux",
+        "Microservices",
+        "PostgreSQL",
+        "Pytest",
+        "Python",
+        "REST APIs",
+        "S3",
+        "SNS",
+        "SQS",
+        "Terraform",
+        "Unit Testing"
+      ],
+      "matched_required": [
+        "Python",
+        "AWS",
+        "Flask",
+        "DynamoDB",
+        "SNS",
+        "IAM",
+        "REST APIs",
+        "Docker"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Terraform",
+        "EC2",
+        "CI/CD",
+        "Kubernetes",
+        "Boto3",
+        "CloudWatch"
+      ],
+      "missing_preferred": [],
+      "scores": {
+        "overall": 92.5,
+        "skills": 100.0,
+        "semantic": 75.2,
+        "experience": 98.2,
+        "education": 95.0,
+        "quality": 92.0,
+        "edu_quality": 93.7
+      },
+      "fit_label": "Strong Match",
+      "strengths": [
+        "Meets 100% of required skills (8/8).",
+        "Bonus preferred skills matched: Terraform, EC2, CI/CD, Kubernetes.",
+        "Experience (7.4 yrs) meets or exceeds 4+ yr requirement.",
+        "Education requirement satisfied (Bachelor).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Strong quantified impact (4 measurable metrics found)."
+      ],
+      "gaps": [],
+      "status": "Shortlisted",
+      "interview_date": "2026-12-27 15:00",
+      "notes": [
+        {
+          "note_id": "note_1",
+          "author": "Hiring Team",
+          "text": "Strong hands-on DynamoDB single-table & IAM instance profile experience. Fast-track to system design round.",
+          "created_at": "2026-12-11T11:20:00+00:00"
+        }
+      ],
+      "created_at": "2026-12-10T09:15:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_marcus_chen",
+      "job_id": "job_cloud_py",
+      "name": "Marcus Chen",
+      "email": "marcus.chen@devstack.io",
+      "phone": "(206) 555-0148",
+      "location": "Chen\nSeattle, WA",
+      "linkedin": "https://linkedin.com/in/marcus-chen-dev",
+      "github": "https://github.com/mchen-infra",
+      "filename": "Marcus_Chen_Backend_CV.docx",
+      "file_type": "docx",
+      "resume_text": "Marcus Chen\nSeattle, WA | marcus.chen@devstack.io | (206) 555-0148\nlinkedin.com/in/marcus-chen-dev | github.com/mchen-infra\n\nProfessional Summary\nCloud Backend Engineer with 5 years of experience delivering resilient Python services, REST APIs, and containerized deployments on AWS.\n\nExperience\nSenior Software Engineer | Northstar Logistics | Mar 2022 - Present\n- Engineered Python microservices with Flask and Django REST Framework deployed via Docker and Kubernetes (EKS).\n- Migrated legacy reporting workloads to Amazon DynamoDB and AWS S3, improving throughput by 3x.\n- Configured IAM policies, VPC networking, and CloudWatch alarms to improve SOC2 audit readiness.\n- Streamlined CI/CD release cadence from weekly to daily deployments using Jenkins and GitHub Actions.\n\nSoftware Engineer | HarborTech | Jul 2020 - Feb 2022\n- Built Python REST APIs backed by PostgreSQL and Redis supporting 120,000 active users.\n- Integrated Amazon SNS notifications for shipment status updates across email and SMS channels.\n- Improved automated test coverage from 48% to 89% with Pytest.\n\nSkills\nPython, Flask, Django, AWS, DynamoDB, SNS, IAM, S3, CloudWatch, Docker, Kubernetes, CI/CD, Jenkins, REST APIs, PostgreSQL, Redis, Linux, Git, Pytest, Microservices\n\nEducation\nMaster of Science in Computer Science | University of Washington | 2018 - 2020",
+      "summary": "Strong Match (84.2%) for Senior Cloud & Python Engineer. Matched 8/8 required skills and 3/6 preferred skills with 6.3 yrs estimated experience and Master education.",
+      "years_experience": 6.3,
+      "education_level": "Master",
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "CloudWatch",
+        "Cybersecurity",
+        "Django",
+        "Docker",
+        "DynamoDB",
+        "EKS",
+        "Flask",
+        "Git",
+        "GitHub Actions",
+        "IAM",
+        "Jenkins",
+        "Kubernetes",
+        "Linux",
+        "Microservices",
+        "PostgreSQL",
+        "Pytest",
+        "Python",
+        "Redis",
+        "REST APIs",
+        "S3",
+        "SNS"
+      ],
+      "matched_required": [
+        "Python",
+        "AWS",
+        "Flask",
+        "DynamoDB",
+        "SNS",
+        "IAM",
+        "REST APIs",
+        "Docker"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "CI/CD",
+        "Kubernetes",
+        "CloudWatch"
+      ],
+      "missing_preferred": [
+        "Terraform",
+        "EC2",
+        "Boto3"
+      ],
+      "scores": {
+        "overall": 84.2,
+        "skills": 89.0,
+        "semantic": 59.1,
+        "experience": 94.9,
+        "education": 100.0,
+        "quality": 98.0,
+        "edu_quality": 99.1
+      },
+      "fit_label": "Strong Match",
+      "strengths": [
+        "Meets 100% of required skills (8/8).",
+        "Bonus preferred skills matched: CI/CD, Kubernetes, CloudWatch.",
+        "Experience (6.3 yrs) meets or exceeds 4+ yr requirement.",
+        "Education requirement satisfied (Master).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Strong quantified impact (3 measurable metrics found)."
+      ],
+      "gaps": [],
+      "status": "Interview",
+      "interview_date": "2026-12-26 17:30",
+      "notes": [
+        {
+          "note_id": "note_2",
+          "author": "Tech Recruiter",
+          "text": "Solid Kubernetes & AWS background. Verify depth on SNS fan-out patterns during technical interview.",
+          "created_at": "2026-12-12T08:05:00+00:00"
+        }
+      ],
+      "created_at": "2026-12-11T14:40:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_rohan_patel",
+      "job_id": "job_cloud_py",
+      "name": "Rohan Patel",
+      "email": "rohan.patel@mailservice.com",
+      "phone": "(512) 555-0192",
+      "location": "Patel\nAustin, TX",
+      "linkedin": "",
+      "github": "https://github.com/rohanp-py",
+      "filename": "Rohan_Patel_Software_Engineer.pdf",
+      "file_type": "pdf",
+      "resume_text": "Rohan Patel\nAustin, TX | rohan.patel@mailservice.com | (512) 555-0192\ngithub.com/rohanp-py\n\nSummary\nSoftware Engineer with 2.5 years of experience building Python web applications and REST APIs with Flask and PostgreSQL.\n\nExperience\nSoftware Developer | BrightLine Apps | Jul 2023 - Present\n- Built CRUD APIs using Python Flask and SQLAlchemy serving 15,000 daily users.\n- Containerized backend services using Docker for local development and staging environments.\n- Deployed basic web apps on AWS EC2 instances and stored user files in S3.\n\nJunior Developer | PixelForge | Jan 2022 - Jun 2023\n- Maintained internal dashboards using HTML5, CSS3, JavaScript, and Python scripts.\n- Wrote automated unit tests and improved bug turnaround time by 25%.\n\nSkills\nPython, Flask, REST APIs, AWS, EC2, S3, Docker, PostgreSQL, Git, Linux, HTML5, CSS3, JavaScript\n\nEducation\nBachelor of Science in Software Engineering | UT Dallas | 2018 - 2022",
+      "summary": "Moderate Match (59.8%) for Senior Cloud & Python Engineer. Matched 5/8 required skills and 1/6 preferred skills with 4.8 yrs estimated experience and Bachelor education.",
+      "years_experience": 4.8,
+      "education_level": "Bachelor",
+      "skills": [
+        "AWS",
+        "CSS3",
+        "Docker",
+        "EC2",
+        "Flask",
+        "Git",
+        "HTML5",
+        "JavaScript",
+        "Linux",
+        "PostgreSQL",
+        "Python",
+        "REST APIs",
+        "S3"
+      ],
+      "matched_required": [
+        "Python",
+        "AWS",
+        "Flask",
+        "REST APIs",
+        "Docker"
+      ],
+      "missing_required": [
+        "DynamoDB",
+        "SNS",
+        "IAM"
+      ],
+      "matched_preferred": [
+        "EC2"
+      ],
+      "missing_preferred": [
+        "Terraform",
+        "CI/CD",
+        "Kubernetes",
+        "Boto3",
+        "CloudWatch"
+      ],
+      "scores": {
+        "overall": 59.8,
+        "skills": 52.4,
+        "semantic": 29.9,
+        "experience": 90.4,
+        "education": 95.0,
+        "quality": 81.0,
+        "edu_quality": 88.7
+      },
+      "fit_label": "Moderate Match",
+      "strengths": [
+        "Bonus preferred skills matched: EC2.",
+        "Experience (4.8 yrs) meets or exceeds 4+ yr requirement.",
+        "Education requirement satisfied (Bachelor).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Broad verified skill set (13 recognized skills)."
+      ],
+      "gaps": [
+        "Missing required skills: DynamoDB, SNS, IAM."
+      ],
+      "status": "New",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-14T16:10:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_claire_dubois",
+      "job_id": "job_cloud_py",
+      "name": "Claire Dubois",
+      "email": "claire.dubois@entjava.ca",
+      "phone": "(416) 555-0133",
+      "location": "Dubois\nToronto, Canada",
+      "linkedin": "",
+      "github": "",
+      "filename": "Claire_Dubois_Java_Resume.txt",
+      "file_type": "txt",
+      "resume_text": "Claire Dubois\nToronto, Canada | claire.dubois@entjava.ca | (416) 555-0133\n\nSummary\nEnterprise Java developer with 5 years of experience building banking services with Spring Boot, Oracle SQL, and Azure.\n\nExperience\nBackend Developer | MapleBank Corp | 2021 - Present\n- Developed Spring Boot REST APIs deployed to Microsoft Azure App Service.\n- Optimized batch settlement jobs reducing nightly processing time by 30%.\n\nJava Developer | CoreFin Solutions | 2019 - 2021\n- Maintained monolithic Java 11 applications and SOAP web services.\n\nSkills\nJava, Spring Boot, Azure, SQL, REST APIs, Git, Agile, Unit Testing\n\nEducation\nBachelor of Science in Computer Science | McGill University | 2015 - 2019",
+      "summary": "Weak Match (38.6%) for Senior Cloud & Python Engineer. Matched 1/8 required skills and 0/6 preferred skills with 7.9 yrs estimated experience and Bachelor education.",
+      "years_experience": 7.9,
+      "education_level": "Bachelor",
+      "skills": [
+        "Agile",
+        "Azure",
+        "Git",
+        "Java",
+        "REST APIs",
+        "Spring Boot",
+        "SQL",
+        "Unit Testing"
+      ],
+      "matched_required": [
+        "REST APIs"
+      ],
+      "missing_required": [
+        "Python",
+        "AWS",
+        "Flask",
+        "DynamoDB",
+        "SNS",
+        "IAM",
+        "Docker"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Terraform",
+        "EC2",
+        "CI/CD",
+        "Kubernetes",
+        "Boto3",
+        "CloudWatch"
+      ],
+      "scores": {
+        "overall": 38.6,
+        "skills": 9.8,
+        "semantic": 10.5,
+        "experience": 99.7,
+        "education": 95.0,
+        "quality": 63.0,
+        "edu_quality": 80.6
+      },
+      "fit_label": "Weak Match",
+      "strengths": [
+        "Experience (7.9 yrs) meets or exceeds 4+ yr requirement.",
+        "Education requirement satisfied (Bachelor).",
+        "Broad verified skill set (8 recognized skills)."
+      ],
+      "gaps": [
+        "Missing required skills: Python, AWS, Flask, DynamoDB, SNS.",
+        "Resume text appears brief; lacks detailed role descriptions."
+      ],
+      "status": "Rejected",
+      "interview_date": "",
+      "notes": [
+        {
+          "note_id": "note_3",
+          "author": "Hiring Team",
+          "text": "Strong enterprise Java engineer, but lacks Python/Flask/DynamoDB alignment for this specific role.",
+          "created_at": "2026-12-16T09:00:00+00:00"
+        }
+      ],
+      "created_at": "2026-12-15T10:05:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_priya_menon",
+      "job_id": "job_ai_ml",
+      "name": "Priya Menon",
+      "email": "priya.menon@ailab.dev",
+      "phone": "",
+      "location": "Menon\nBengaluru, India",
+      "linkedin": "https://linkedin.com/in/priya-menon-nlp",
+      "github": "https://github.com/priyamenon-ml",
+      "filename": "Priya_Menon_ML_NLP_Resume.pdf",
+      "file_type": "pdf",
+      "resume_text": "Priya Menon\nBengaluru, India | priya.menon@ailab.dev | +91 99001 44512\nlinkedin.com/in/priya-menon-nlp | github.com/priyamenon-ml\n\nSummary\nApplied AI / ML Engineer with 5+ years of experience shipping production NLP ranking engines, transformer fine-tuning pipelines, and LLM-powered RAG services on AWS.\n\nExperience\nSenior ML Engineer | TalentGraph AI | Apr 2022 - Present\n- Architected semantic resume-to-job ranking engine using PyTorch, Hugging Face transformers, and Scikit-learn, increasing recruiter shortlist precision by 34%.\n- Built LangChain RAG evaluation pipeline with automated offline metrics across 45,000 documents.\n- Deployed FastAPI inference microservices in Docker on AWS SageMaker and ECS, cutting inference cost by 28%.\n- Established MLOps monitoring with MLflow for data drift and model accuracy tracking.\n\nMachine Learning Engineer | InsightFlow | Jul 2020 - Mar 2022\n- Engineered NLP entity extraction and skill taxonomy models in Python achieving 0.91 F1 score.\n- Built ETL feature pipelines with SQL, Pandas, and Apache Airflow.\n\nSkills\nPython, Machine Learning, Deep Learning, NLP, PyTorch, Hugging Face, LangChain, Scikit-learn, MLOps, FastAPI, Docker, AWS, SQL, Pandas, NumPy, Statistics, Airflow, Feature Engineering\n\nEducation\nMaster of Technology in Artificial Intelligence | IISc Bengaluru | 2018 - 2020",
+      "summary": "Strong Match (95.8%) for AI / ML Engineer (NLP & Ranking). Matched 7/7 required skills and 6/6 preferred skills with 6.3 yrs estimated experience and Master education.",
+      "years_experience": 6.3,
+      "education_level": "Master",
+      "skills": [
+        "Airflow",
+        "AWS",
+        "Deep Learning",
+        "Docker",
+        "ECS",
+        "ETL",
+        "FastAPI",
+        "Feature Engineering",
+        "Git",
+        "Hugging Face",
+        "LangChain",
+        "Machine Learning",
+        "Microservices",
+        "MLOps",
+        "Nginx",
+        "NLP",
+        "NumPy",
+        "Pandas",
+        "Python",
+        "PyTorch",
+        "Scikit-learn",
+        "SQL",
+        "Statistics"
+      ],
+      "matched_required": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "PyTorch",
+        "Scikit-learn",
+        "AWS",
+        "SQL"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Deep Learning",
+        "LangChain",
+        "Hugging Face",
+        "MLOps",
+        "Docker",
+        "FastAPI"
+      ],
+      "missing_preferred": [],
+      "scores": {
+        "overall": 95.8,
+        "skills": 100.0,
+        "semantic": 90.8,
+        "experience": 97.9,
+        "education": 95.0,
+        "quality": 82.0,
+        "edu_quality": 89.2
+      },
+      "fit_label": "Strong Match",
+      "strengths": [
+        "Meets 100% of required skills (7/7).",
+        "Bonus preferred skills matched: Deep Learning, LangChain, Hugging Face, MLOps.",
+        "Experience (6.3 yrs) meets or exceeds 3+ yr requirement.",
+        "Education requirement satisfied (Master).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Uses strong action-oriented language across experience."
+      ],
+      "gaps": [],
+      "status": "Offer",
+      "interview_date": "2026-12-20 14:00",
+      "notes": [
+        {
+          "note_id": "note_4",
+          "author": "VP Applied AI",
+          "text": "Unanimous hire recommendation. Excellent benchmark rigor and real RAG/ranking production wins.",
+          "created_at": "2026-12-21T16:45:00+00:00"
+        }
+      ],
+      "created_at": "2026-12-09T11:30:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_daniel_kim",
+      "job_id": "job_ai_ml",
+      "name": "Daniel Kim",
+      "email": "daniel.kim@mlworks.io",
+      "phone": "(408) 555-0174",
+      "location": "San Jose, CA",
+      "linkedin": "https://linkedin.com/in/danielkim-ds",
+      "github": "https://github.com/dkim-ml",
+      "filename": "Daniel_Kim_DataScientist_CV.pdf",
+      "file_type": "pdf",
+      "resume_text": "Daniel Kim\nSan Jose, CA | daniel.kim@mlworks.io | (408) 555-0174\nlinkedin.com/in/danielkim-ds | github.com/dkim-ml\n\nSummary\nMachine Learning Engineer with 4 years of experience in NLP, recommendation systems, and cloud-native Python model serving.\n\nExperience\nML Engineer | SearchCraft | Jan 2022 - Present\n- Built candidate and product search rankers using PyTorch, Scikit-learn, and TF-IDF embeddings, lifting click-through rate by 19%.\n- Fine-tuned transformer classifiers from Hugging Face for automated document tagging.\n- Wrote production Python and SQL pipelines on AWS S3 and Redshift with Docker deployment.\n\nData Scientist | Verve Media | Jun 2020 - Dec 2021\n- Developed A/B testing frameworks and churn models using Pandas, NumPy, and SQL.\n- Improved weekly reporting reliability and reduced query time by 40%.\n\nSkills\nPython, Machine Learning, NLP, PyTorch, TensorFlow, Scikit-learn, Hugging Face, AWS, SQL, Docker, Pandas, NumPy, Statistics, Feature Engineering\n\nEducation\nMaster of Science in Data Science | UC San Diego | 2018 - 2020",
+      "summary": "Strong Match (81.5%) for AI / ML Engineer (NLP & Ranking). Matched 7/7 required skills and 2/6 preferred skills with 6.4 yrs estimated experience and Master education.",
+      "years_experience": 6.4,
+      "education_level": "Master",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Feature Engineering",
+        "Git",
+        "Hugging Face",
+        "Machine Learning",
+        "NLP",
+        "NumPy",
+        "Pandas",
+        "Python",
+        "PyTorch",
+        "Redshift",
+        "S3",
+        "Scikit-learn",
+        "SQL",
+        "Statistics",
+        "TensorFlow"
+      ],
+      "matched_required": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "PyTorch",
+        "Scikit-learn",
+        "AWS",
+        "SQL"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Hugging Face",
+        "Docker"
+      ],
+      "missing_preferred": [
+        "Deep Learning",
+        "LangChain",
+        "MLOps",
+        "FastAPI"
+      ],
+      "scores": {
+        "overall": 81.5,
+        "skills": 85.3,
+        "semantic": 61.9,
+        "experience": 98.2,
+        "education": 95.0,
+        "quality": 81.0,
+        "edu_quality": 88.7
+      },
+      "fit_label": "Strong Match",
+      "strengths": [
+        "Meets 100% of required skills (7/7).",
+        "Bonus preferred skills matched: Hugging Face, Docker.",
+        "Experience (6.4 yrs) meets or exceeds 3+ yr requirement.",
+        "Education requirement satisfied (Master).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Broad verified skill set (17 recognized skills)."
+      ],
+      "gaps": [],
+      "status": "Shortlisted",
+      "interview_date": "2026-12-28 11:00",
+      "notes": [],
+      "created_at": "2026-12-12T07:50:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_nina_sharma",
+      "job_id": "job_ai_ml",
+      "name": "Nina Sharma",
+      "email": "nina.sharma@uni-mail.edu",
+      "phone": "",
+      "location": "Sharma\nHyderabad, India",
+      "linkedin": "",
+      "github": "https://github.com/ninasharma-ai",
+      "filename": "Nina_Sharma_Junior_ML.docx",
+      "file_type": "docx",
+      "resume_text": "Nina Sharma\nHyderabad, India | nina.sharma@uni-mail.edu | +91 90002 88101\ngithub.com/ninasharma-ai\n\nSummary\nEntry-level ML Engineer with 1.5 years of experience in Python, Scikit-learn, and NLP coursework projects.\n\nExperience\nAssociate Data Engineer | DataBridge | Jul 2024 - Present\n- Created Python preprocessing scripts using Pandas and SQL for customer sentiment datasets.\n- Experimented with Scikit-learn logistic regression and random forest baselines.\n\nSkills\nPython, Machine Learning, Scikit-learn, Pandas, NumPy, SQL, Git, Statistics\n\nEducation\nBachelor of Technology in Computer Science | IIIT Hyderabad | 2020 - 2024",
+      "summary": "Moderate Match (50.0%) for AI / ML Engineer (NLP & Ranking). Matched 5/7 required skills and 0/6 preferred skills with 2.4 yrs estimated experience and Bachelor education.",
+      "years_experience": 2.4,
+      "education_level": "Bachelor",
+      "skills": [
+        "Git",
+        "Machine Learning",
+        "NLP",
+        "NumPy",
+        "Pandas",
+        "Python",
+        "Scikit-learn",
+        "SQL",
+        "Statistics"
+      ],
+      "matched_required": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "Scikit-learn",
+        "SQL"
+      ],
+      "missing_required": [
+        "PyTorch",
+        "AWS"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Deep Learning",
+        "LangChain",
+        "Hugging Face",
+        "MLOps",
+        "Docker",
+        "FastAPI"
+      ],
+      "scores": {
+        "overall": 50.0,
+        "skills": 55.7,
+        "semantic": 28.2,
+        "experience": 65.6,
+        "education": 68.0,
+        "quality": 44.0,
+        "edu_quality": 57.2
+      },
+      "fit_label": "Moderate Match",
+      "strengths": [
+        "Covers 5/7 required skills (Python, Machine Learning, NLP, Scikit-learn).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Broad verified skill set (9 recognized skills)."
+      ],
+      "gaps": [
+        "Missing required skills: PyTorch, AWS.",
+        "Below experience target (2.4 yrs detected vs. 3+ yrs required).",
+        "Education (Bachelor) is below preferred Master level.",
+        "Limited quantified achievements (consider adding %, $, or scale metrics).",
+        "Few strong action verbs detected."
+      ],
+      "status": "New",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-16T13:20:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_sofia_mendez",
+      "job_id": "job_fullstack",
+      "name": "Sofia Mendez",
+      "email": "sofia.mendez@webcraft.dev",
+      "phone": "(512) 555-0166",
+      "location": "Mendez\nAustin, TX",
+      "linkedin": "https://linkedin.com/in/sofia-mendez-ui",
+      "github": "https://github.com/sofiamendez",
+      "filename": "Sofia_Mendez_FullStack_Resume.pdf",
+      "file_type": "pdf",
+      "resume_text": "Sofia Mendez\nAustin, TX | sofia.mendez@webcraft.dev | (512) 555-0166\nlinkedin.com/in/sofia-mendez-ui | github.com/sofiamendez\n\nSummary\nFull-Stack Engineer with 4.5 years of experience building high-performing React, Next.js, TypeScript, and Node.js applications with PostgreSQL.\n\nExperience\nSenior Frontend & Full-Stack Developer | RelayHQ | Feb 2022 - Present\n- Shipped design system components in React, TypeScript, HTML5, CSS3, and Tailwind CSS, cutting UI regression bugs by 45%.\n- Designed Node.js and Express.js REST APIs with PostgreSQL serving 85,000 monthly active users.\n- Automated testing with Jest and Cypress and streamlined releases via GitHub Actions CI/CD pipelines.\n- Improved Lighthouse accessibility score from 74 to 98 (WCAG compliant responsive design).\n\nSoftware Engineer | StudioPulse | Jun 2020 - Jan 2022\n- Built customer analytics portals with React, Redux, and Node.js inside Docker containers.\n- Reduced bundle size by 38% via code splitting and Vite optimization.\n\nSkills\nJavaScript, TypeScript, React, Next.js, Node.js, Express.js, PostgreSQL, HTML5, CSS3, Tailwind CSS, REST APIs, Redux, Docker, Jest, Cypress, CI/CD, GitHub Actions, Git, Responsive Design, UI/UX\n\nEducation\nBachelor of Science in Computer Science | University of Texas at Austin | 2016 - 2020",
+      "summary": "Strong Match (94.3%) for Full-Stack React & Node Developer. Matched 8/8 required skills and 6/6 preferred skills with 6.4 yrs estimated experience and Bachelor education.",
+      "years_experience": 6.4,
+      "education_level": "Bachelor",
+      "skills": [
+        "CI/CD",
+        "CSS3",
+        "Cypress",
+        "Docker",
+        "Express.js",
+        "Git",
+        "GitHub Actions",
+        "HTML5",
+        "JavaScript",
+        "Jest",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "React",
+        "Redux",
+        "Responsive Design",
+        "REST APIs",
+        "Tailwind CSS",
+        "TypeScript",
+        "UI/UX",
+        "Unit Testing",
+        "Webpack"
+      ],
+      "matched_required": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "HTML5",
+        "CSS3",
+        "REST APIs"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Next.js",
+        "Tailwind CSS",
+        "Docker",
+        "Jest",
+        "CI/CD",
+        "GitHub Actions"
+      ],
+      "missing_preferred": [],
+      "scores": {
+        "overall": 94.3,
+        "skills": 100.0,
+        "semantic": 83.4,
+        "experience": 98.2,
+        "education": 95.0,
+        "quality": 88.0,
+        "edu_quality": 91.9
+      },
+      "fit_label": "Strong Match",
+      "strengths": [
+        "Meets 100% of required skills (8/8).",
+        "Bonus preferred skills matched: Next.js, Tailwind CSS, Docker, Jest.",
+        "Experience (6.4 yrs) meets or exceeds 3+ yr requirement.",
+        "Education requirement satisfied (Bachelor).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Uses strong action-oriented language across experience."
+      ],
+      "gaps": [],
+      "status": "Interview",
+      "interview_date": "2026-12-29 10:00",
+      "notes": [
+        {
+          "note_id": "note_5",
+          "author": "Frontend Lead",
+          "text": "Clean TypeScript portfolio and great accessibility mindset. Strong match for product squad.",
+          "created_at": "2026-12-13T10:30:00+00:00"
+        }
+      ],
+      "created_at": "2026-12-10T15:00:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_liam_oconnor",
+      "job_id": "job_fullstack",
+      "name": "Liam O'Connor",
+      "email": "liam.oconnor@frontend.io",
+      "phone": "(312) 555-0118",
+      "location": "Connor\nChicago, IL",
+      "linkedin": "",
+      "github": "https://github.com/liamoconnor-dev",
+      "filename": "Liam_OConnor_Frontend_CV.pdf",
+      "file_type": "pdf",
+      "resume_text": "Liam O'Connor\nChicago, IL | liam.oconnor@frontend.io | (312) 555-0118\ngithub.com/liamoconnor-dev\n\nSummary\nFull-Stack JavaScript developer with 3.5 years of experience crafting React and Node.js web apps backed by PostgreSQL and MongoDB.\n\nExperience\nFull-Stack Developer | CartFlow | May 2022 - Present\n- Developed checkout and dashboard interfaces using React, TypeScript, HTML5, CSS3, and Tailwind CSS.\n- Built REST APIs with Node.js, Express.js, and PostgreSQL handling $2M+ in monthly transactions.\n- Wrote Jest unit tests and maintained GitHub Actions CI/CD workflows.\n\nWeb Developer | ClearView Digital | Jun 2021 - Apr 2022\n- Delivered responsive marketing and SaaS landing pages using JavaScript and React.\n\nSkills\nJavaScript, TypeScript, React, Node.js, Express.js, PostgreSQL, MongoDB, HTML5, CSS3, Tailwind CSS, REST APIs, Jest, GitHub Actions, CI/CD, Git\n\nEducation\nBachelor of Science in Information Technology | DePaul University | 2017 - 2021",
+      "summary": "Strong Match (87.4%) for Full-Stack React & Node Developer. Matched 8/8 required skills and 4/6 preferred skills with 5.4 yrs estimated experience and Bachelor education.",
+      "years_experience": 5.4,
+      "education_level": "Bachelor",
+      "skills": [
+        "CI/CD",
+        "CSS3",
+        "Express.js",
+        "Git",
+        "GitHub Actions",
+        "HTML5",
+        "JavaScript",
+        "Jest",
+        "MongoDB",
+        "Node.js",
+        "PostgreSQL",
+        "React",
+        "REST APIs",
+        "Tailwind CSS",
+        "TypeScript"
+      ],
+      "matched_required": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "HTML5",
+        "CSS3",
+        "REST APIs"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Tailwind CSS",
+        "Jest",
+        "CI/CD",
+        "GitHub Actions"
+      ],
+      "missing_preferred": [
+        "Next.js",
+        "Docker"
+      ],
+      "scores": {
+        "overall": 87.4,
+        "skills": 92.7,
+        "semantic": 71.7,
+        "experience": 95.2,
+        "education": 95.0,
+        "quality": 81.0,
+        "edu_quality": 88.7
+      },
+      "fit_label": "Strong Match",
+      "strengths": [
+        "Meets 100% of required skills (8/8).",
+        "Bonus preferred skills matched: Tailwind CSS, Jest, CI/CD, GitHub Actions.",
+        "Experience (5.4 yrs) meets or exceeds 3+ yr requirement.",
+        "Education requirement satisfied (Bachelor).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Broad verified skill set (15 recognized skills)."
+      ],
+      "gaps": [],
+      "status": "Shortlisted",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-13T12:00:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_arjun_verma",
+      "job_id": "job_fullstack",
+      "name": "Arjun Verma",
+      "email": "arjun.verma@mail.dev",
+      "phone": "",
+      "location": "Verma\nPune, India",
+      "linkedin": "",
+      "github": "",
+      "filename": "Arjun_Verma_WebDev.txt",
+      "file_type": "txt",
+      "resume_text": "Arjun Verma\nPune, India | arjun.verma@mail.dev | +91 98230 11223\n\nSummary\nFrontend developer with 2 years of experience using React, JavaScript, HTML5, and CSS3.\n\nExperience\nFrontend Developer | WebSprout | Jan 2024 - Present\n- Created reusable React UI pages and integrated external REST APIs.\n- Collaborated with backend team to resolve responsive layout bugs on mobile devices.\n\nSkills\nJavaScript, React, HTML5, CSS3, REST APIs, Git, Responsive Design\n\nEducation\nBachelor of Engineering in IT | Pune University | 2019 - 2023",
+      "summary": "Moderate Match (54.2%) for Full-Stack React & Node Developer. Matched 5/8 required skills and 0/6 preferred skills with 2.9 yrs estimated experience and Bachelor education.",
+      "years_experience": 2.9,
+      "education_level": "Bachelor",
+      "skills": [
+        "CSS3",
+        "Git",
+        "HTML5",
+        "JavaScript",
+        "React",
+        "Responsive Design",
+        "REST APIs"
+      ],
+      "matched_required": [
+        "JavaScript",
+        "React",
+        "HTML5",
+        "CSS3",
+        "REST APIs"
+      ],
+      "missing_required": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Next.js",
+        "Tailwind CSS",
+        "Docker",
+        "Jest",
+        "CI/CD",
+        "GitHub Actions"
+      ],
+      "scores": {
+        "overall": 54.2,
+        "skills": 48.8,
+        "semantic": 34.8,
+        "experience": 79.3,
+        "education": 95.0,
+        "quality": 34.0,
+        "edu_quality": 67.6
+      },
+      "fit_label": "Moderate Match",
+      "strengths": [
+        "Education requirement satisfied (Bachelor)."
+      ],
+      "gaps": [
+        "Missing required skills: TypeScript, Node.js, PostgreSQL.",
+        "Below experience target (2.9 yrs detected vs. 3+ yrs required).",
+        "Limited quantified achievements (consider adding %, $, or scale metrics).",
+        "Few strong action verbs detected."
+      ],
+      "status": "New",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-17T08:45:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_maya_lin",
+      "job_id": "job_data_bi",
+      "name": "Maya Lin",
+      "email": "maya.lin@analyticspro.io",
+      "phone": "(212) 555-0154",
+      "location": "New York, NY",
+      "linkedin": "https://linkedin.com/in/maya-lin-analytics",
+      "github": "",
+      "filename": "Maya_Lin_BI_Analyst.pdf",
+      "file_type": "pdf",
+      "resume_text": "Maya Lin\nNew York, NY | maya.lin@analyticspro.io | (212) 555-0154\nlinkedin.com/in/maya-lin-analytics\n\nSummary\nData Analyst & BI Specialist with 4 years of experience building executive Power BI and Tableau dashboards, SQL data models, and Python automation pipelines.\n\nExperience\nSenior Data Analyst | GrowthPeak | Mar 2022 - Present\n- Designed star-schema data modeling in Snowflake using dbt and SQL, reducing weekly reporting prep by 14 hours.\n- Built 20+ Power BI and Tableau KPI dashboards with DAX for C-suite stakeholder management.\n- Automated cohort retention analysis and A/B testing statistics using Python and Pandas.\n- Saved $120,000 annually by identifying funnel drop-offs across enterprise onboarding.\n\nData Analyst | MetroRetail | Jun 2021 - Feb 2022\n- Built Excel pivot tables, SQL extracts, and Looker dashboards tracking regional inventory turnover.\n\nSkills\nSQL, Python, Pandas, Power BI, Tableau, Looker, Excel, Statistics, Data Modeling, dbt, Snowflake, ETL, DAX, Stakeholder Management, Data Visualization\n\nEducation\nMaster of Science in Business Analytics | NYU Stern | 2019 - 2021",
+      "summary": "Strong Match (95.8%) for Data Analyst & BI Specialist. Matched 7/7 required skills and 6/6 preferred skills with 5.4 yrs estimated experience and Master education.",
+      "years_experience": 5.4,
+      "education_level": "Master",
+      "skills": [
+        "Data Modeling",
+        "Data Visualization",
+        "DAX",
+        "dbt",
+        "ETL",
+        "Excel",
+        "Looker",
+        "Pandas",
+        "Power BI",
+        "Python",
+        "Snowflake",
+        "SQL",
+        "Stakeholder Management",
+        "Statistics",
+        "Tableau"
+      ],
+      "matched_required": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Statistics",
+        "Data Modeling"
+      ],
+      "missing_required": [],
+      "matched_preferred": [
+        "Pandas",
+        "dbt",
+        "Snowflake",
+        "ETL",
+        "Stakeholder Management",
+        "Looker"
+      ],
+      "missing_preferred": [],
+      "scores": {
+        "overall": 95.8,
+        "skills": 100.0,
+        "semantic": 89.7,
+        "experience": 98.2,
+        "education": 100.0,
+        "quality": 81.0,
+        "edu_quality": 91.5
+      },
+      "fit_label": "Strong Match",
+      "strengths": [
+        "Meets 100% of required skills (7/7).",
+        "Bonus preferred skills matched: Pandas, dbt, Snowflake, ETL.",
+        "Experience (5.4 yrs) meets or exceeds 2+ yr requirement.",
+        "Education requirement satisfied (Master).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Broad verified skill set (15 recognized skills)."
+      ],
+      "gaps": [],
+      "status": "Shortlisted",
+      "interview_date": "2026-12-30 16:00",
+      "notes": [
+        {
+          "note_id": "note_6",
+          "author": "BI Manager",
+          "text": "Impressed by Snowflake + dbt + Power BI ownership and executive storytelling metrics.",
+          "created_at": "2026-12-12T15:00:00+00:00"
+        }
+      ],
+      "created_at": "2026-12-11T17:10:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_ethan_brooks",
+      "job_id": "job_data_bi",
+      "name": "Ethan Brooks",
+      "email": "ethan.brooks@bi-mail.com",
+      "phone": "(617) 555-0181",
+      "location": "Brooks\nBoston, MA",
+      "linkedin": "https://linkedin.com/in/ethanbrooks-data",
+      "github": "",
+      "filename": "Ethan_Brooks_Data_Analyst.docx",
+      "file_type": "docx",
+      "resume_text": "Ethan Brooks\nBoston, MA | ethan.brooks@bi-mail.com | (617) 555-0181\nlinkedin.com/in/ethanbrooks-data\n\nSummary\nBusiness Intelligence Analyst with 3 years of experience creating Tableau dashboards, SQL reporting queries, and Excel financial models.\n\nExperience\nData Analyst | Beacon Health | Jun 2022 - Present\n- Wrote complex SQL queries and maintained Tableau dashboards monitoring patient appointment throughput.\n- Automated monthly KPI decks in Excel and Power BI, improving reporting turnaround by 35%.\n- Collaborated on basic ETL validation checks and statistical variance reports.\n\nSkills\nSQL, Tableau, Power BI, Excel, Statistics, ETL, Data Visualization, Stakeholder Management\n\nEducation\nBachelor of Science in Economics | Boston University | 2018 - 2022",
+      "summary": "Good Match (70.3%) for Data Analyst & BI Specialist. Matched 5/7 required skills and 2/6 preferred skills with 4.5 yrs estimated experience and Bachelor education.",
+      "years_experience": 4.5,
+      "education_level": "Bachelor",
+      "skills": [
+        "Data Visualization",
+        "ETL",
+        "Excel",
+        "Power BI",
+        "SQL",
+        "Stakeholder Management",
+        "Statistics",
+        "Tableau"
+      ],
+      "matched_required": [
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Statistics"
+      ],
+      "missing_required": [
+        "Python",
+        "Data Modeling"
+      ],
+      "matched_preferred": [
+        "ETL",
+        "Stakeholder Management"
+      ],
+      "missing_preferred": [
+        "Pandas",
+        "dbt",
+        "Snowflake",
+        "Looker"
+      ],
+      "scores": {
+        "overall": 70.3,
+        "skills": 63.0,
+        "semantic": 56.0,
+        "experience": 95.5,
+        "education": 95.0,
+        "quality": 62.0,
+        "edu_quality": 80.2
+      },
+      "fit_label": "Good Match",
+      "strengths": [
+        "Covers 5/7 required skills (SQL, Power BI, Tableau, Excel).",
+        "Bonus preferred skills matched: ETL, Stakeholder Management.",
+        "Experience (4.5 yrs) meets or exceeds 2+ yr requirement.",
+        "Education requirement satisfied (Bachelor).",
+        "Includes professional profile links (LinkedIn/GitHub).",
+        "Broad verified skill set (8 recognized skills)."
+      ],
+      "gaps": [
+        "Missing required skills: Python, Data Modeling.",
+        "Few strong action verbs detected.",
+        "Resume text appears brief; lacks detailed role descriptions."
+      ],
+      "status": "New",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-15T18:25:00+00:00",
+      "updated_at": "2026-12-22T16:29:11+00:00"
+    },
+    {
+      "candidate_id": "cand_ec54fd1ce7",
+      "job_id": "job_data_bi",
+      "name": "Java Lab",
+      "email": "",
+      "phone": "",
+      "location": "",
+      "linkedin": "",
+      "github": "",
+      "filename": "lab_java.pdf",
+      "file_type": "pdf",
+      "resume_text": "AK23  Object Oriented Programming Through Java Lab\nPage 1\n JAVA LAB\n Simple Descriptions of 20 Programs\n Object Oriented Programming Through Java Laboratory\n Based on the uploaded AK23 Java Lab Manual (23APC0507)\nHow to use these notes\nEach description is written in simple language to help you understand and remember what the program does. The\nquestion numbers are kept as in your earlier list, and the programs are arranged in the guide's order.\nNote: These are descriptions only, not the program code or output.\n\nAK23  Object Oriented Programming Through Java Lab\nPage 2\n PROGRAM DESCRIPTIONS\nQ1. Display default values of primitive data types\nThis program displays the default values of Java's primitive data types. It uses static variables for byte, short, int,\nlong, float, double, char and boolean. Java gives these variables default values automatically, such as 0, 0.0, an\nempty character and false.\nQ3. Quadratic equation and nature of roots\nThis program accepts the values of a, b and c and calculates the discriminant using D = b² − 4ac. If D is greater\nthan zero, the roots are real and unequal. If D is zero, the roots are real and equal. If D is less than zero, the roots\nare imaginary.\nQ14. Binary search\nThis program searches for a number in a sorted list. It checks the middle element and repeatedly reduces the\nsearch area to half. If the number is found, its position is displayed; otherwise, a not-found message is printed.\nQ17. Bubble sort\nThis program arranges the given numbers in ascending order. It compares two neighbouring elements and swaps\nthem when they are in the wrong order. The process is repeated until the list is sorted.\nQ15. StringBuffer delete methods\nThis program demonstrates how to remove characters from a StringBuffer. The delete(start, end) method removes\na range of characters, while deleteCharAt(index) removes one character at a particular position. The changed\nstrings are displayed.\nQ4. Method overloading\nThis program demonstrates method overloading. It defines several methods with the same name, sum(), but with\ndifferent numbers or types of parameters. Java selects the correct method based on the arguments passed.\nQ19. Constructor\nThis program demonstrates a constructor in Java. A constructor has the same name as its class and runs when an\nobject is created. It assigns the given roll number, name and marks to a Student object, which are then displayed.\nQ12. Constructor overloading\nThis program uses two constructors in the Student class. One constructor assigns default student details, while the\nother accepts values from the user. Creating objects with different constructors shows constructor overloading.\nQ5. Single inheritance\nThis program demonstrates single inheritance. The Student class extends the Person class, so Student can use\nthe name and age details of Person. It also adds a roll number and displays all the details.\n\nAK23  Object Oriented Programming Through Java Lab\nPage 3\nQ8. Multilevel inheritance\nThis program demonstrates multilevel inheritance using Person, Employee and Manager classes. Employee\ninherits from Person, and Manager inherits from Employee. Therefore, a Manager object can use details and\nmethods from all three levels.\nQ9. Abstract class to find areas\nThis program uses an abstract class named Shape with an abstract area() method. Circle and Rectangle provide\ntheir own versions of this method. The program creates both shapes and displays their areas.\nQ11. Interface and multiple inheritance\nThis program uses two interfaces, Father and Mother. MyClass implements both interfaces and uses their values\nto calculate total property and average height. It demonstrates how Java can achieve multiple inheritance through\ninterfaces.\nQ13. Runtime polymorphism\nThis program demonstrates runtime polymorphism through method overriding. Dog and Lion override the\nmakeSound() method of Animal. The same Animal reference can refer to different objects, and the method that\nruns depends on the actual object.\nQ7. Exception handling\nThis program demonstrates try, catch and finally blocks. It handles errors such as division by zero and accessing\nan invalid array position. The catch blocks display error messages, and the finally block runs after the try-catch\noperation.\nQ10. Multiple catch clauses\nThis program uses multiple catch blocks to handle different exceptions separately. It demonstrates errors such as\na null reference and an invalid array index. The finally block runs whether an exception occurs or not.\nQ6. User-defined exception\nThis program creates a custom exception named AgeException. The checkAge() method throws it when the age is\nbelow 0 or above 150. The catch block receives the exception and displays its message.\nQ2. Producer-Consumer problem\nThis program demonstrates communication between two threads. The Producer adds numbers to a StringBuffer\nand notifies the Consumer when the work is finished. The Consumer waits for that notification and then displays\nthe collected numbers.\nQ20. Daemon threads\nThis program creates daemon threads that run in the background and print messages at set time intervals. The\nmain thread runs for a limited time. When the main thread finishes and no user threads remain, the daemon\nthreads stop automatically.\n\nAK23  Object Oriented Programming Through Java Lab\nPage 4\nQ18. User-defined packages\nThis program demonstrates how to create and use a user-defined package. The Addition class is placed inside the\npack package. Another class imports Addition, creates its object and calls its sum() method.\nQ16. JDBC database connection\nThis program connects a Java application to a MySQL database using JDBC. It uses DriverManager to establish\nthe connection and a Statement to create a table. If the connection and table creation are successful, confirmation\nmessages are displayed.",
+      "summary": "Weak Match (5.7%) for Data Analyst & BI Specialist. Matched 0/7 required skills and 0/6 preferred skills with 0 yrs estimated experience and unspecified education.",
+      "years_experience": 0.0,
+      "education_level": "None",
+      "skills": [
+        "Java",
+        "MySQL"
+      ],
+      "matched_required": [],
+      "missing_required": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Statistics",
+        "Data Modeling"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Pandas",
+        "dbt",
+        "Snowflake",
+        "ETL",
+        "Stakeholder Management",
+        "Looker"
+      ],
+      "scores": {
+        "overall": 5.7,
+        "skills": 0.0,
+        "semantic": 2.7,
+        "experience": 0.0,
+        "education": 45.0,
+        "quality": 20.0,
+        "edu_quality": 33.8
+      },
+      "fit_label": "Weak Match",
+      "strengths": [],
+      "gaps": [
+        "Missing required skills: SQL, Python, Power BI, Tableau, Excel.",
+        "Below experience target (0 yrs detected vs. 2+ yrs required).",
+        "Education (None) is below preferred Bachelor level.",
+        "No email address detected in resume.",
+        "Limited quantified achievements (consider adding %, $, or scale metrics)."
+      ],
+      "status": "New",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-22T16:35:27+00:00",
+      "updated_at": "2026-12-22T16:35:27+00:00"
+    },
+    {
+      "candidate_id": "cand_f2d4b34dd0",
+      "job_id": "job_data_bi",
+      "name": "Subject Code Ahm",
+      "email": "",
+      "phone": "",
+      "location": "",
+      "linkedin": "",
+      "github": "",
+      "filename": "uhv.pdf",
+      "file_type": "pdf",
+      "resume_text": "Subject Code: 23AHM9905 \nPage 1 of 3 \n \nAK23 \nANNAMACHARYA INSTITUTE OF TECHNOLOGY AND SCIENCES, TIRUPATI \n(Autonomous) \n(Common to All Branches of Engineering) \nB. Tech II Year I Semester (AK23)  \nUNIVERSAL HUMAN VALUES (23AHM9905) \nQuestion Bank \n---------------------------------------------------------------------------------------------------------------------------------- \nPART – A \n(Answer all questions, 2 X 10 = 20 Marks) \nUNIT-I \n1. Define self-exploration ? \n2. What do you mean by values or human values? \n3. Define terms svatva, swatantrata and swarajya? \n4. What do the abbreviations given as SVDD, SSDD and SSS signify?  \n5. Define happiness and prosperity? \n6. What are the requirements to fulfill basic human aspirations?  \n7. What do you mean by your natural acceptance? \n8. What are the basic guidelines for value education? \nUNIT-II \n1. Define Sukh and Suvidha? \n2. What are the needs of self? \n3. What do you mean by Imagination? \n4. What is pre-conditioning? \n5. What is state of resignation? \n6. What are the activities of Desire, Thought and Expectation in the self with an example?  \n7. Define Sanyam and Swasthya? \n8. What are the programs to take care of the body? \nUNIT-III \n1. Define trust? \n2. Explain the feeling of 'glory' \n3. What is 'justice'? What are its four elements? \n4. What problems are created when we discriminate? \n5. List down the values in human relationship? \n6. \"Relationship IS, and it exists between one 'Jeevan' and the other 'Jeevan'.\" Examine this statement?  \n7. Write the program to attain comprehensive human goal?  \n8. Define universal human order? \nUNIT-IV \n1. Define Harmony in nature? \n2. What do you mean by co-existence? \n3. “As the seed, thus the plant\". Explain? \n4. What is the svabhava (natural characteristic) of a unit?  \n5. What are the four orders of nature? \n6. Define Innateness (dharana)? \n7. Explain the recyclability of any two units in nature with examples? \n8. Define 'units' and 'space'? \nUNIT-V \n1. What is ethical human conduct? \n2. Define ethics? \n3. List any five unethical practices in profession today and the methods being tried to curb them?  \n4. Define Humanistic constitution? \n5. What is a holistic technology? \n6. Give any two such examples represent Holistic Technology from the Indian tradition and elaborate on them? \n7. What do you mean by professional ethics? \n8. 'When there is no utility there is no scope for art too'. Explain?  \n \n \n \nSubject Code: 23AHM9905 \nPage 2 of 3 \n \nAK23 \nPART – B \n(Answer all five units, 5 X 10 = 50 Marks) \nQtn. \nNo \n Marks CO PO Bloom’s \nLevel \nUNIT-I     \n1. What is value education? Why there is a need of value education? 10 CO1 PO8 L1 \n2. Explain the process of value education? What are the basic guidelines \nfor value education? 10 CO1 PO8 L2 \n3. How can we verify proposals based on our natural acceptance? \nExplain with example. 10 CO1 PO8 L1 \n4. Outline the process of self-exploration with a diagram? 10 CO1 PO8 L2 \n5. What is happiness and prosperity? Critically examine the prevailing \nnotions of happiness in the society and their consequences. 10 CO1 PO8 L1 \n6. Explain the methods to fulfil basic human aspirations?  10 CO1 PO12 L2 \n7. Define self-exploration. What is the content of self - exploration? 10 CO1 PO8 L1 \n8. \n“Right understanding + Relationship = Mutual fulfilment; Right \nunderstanding + Physical facilities = Mutual prosperity”. Illustrate the \nabove with two examples for each. \n10 CO1 PO8 L2 \n UNIT-II     \n1. \n“Human being is co-existence of the Self and the Body”– elaborate on \nthis statement?  10 CO2 PO8 L2 \n2. Differentiate between the activities of knowing, assuming, recognizing \nand fulfilling with the help of an example? 10 CO2 PO7 L4 \n3. What are the programs for ensuring the health of the body? Explain. 10 CO2 PO7 L2 \n4. \"I am the seer, doer and enjoyer. The body is my instrument\" - Explain. \nHow self enjoys the activities of the body? 10 CO2 PO7 L2 \n5. Distinguish between the needs of self and body? 10 CO2 PO7 L4 \n6. What are the consequences of confusing between Sukh and Suvidha? 10 CO2 PO8 L4 \n7. Define Sanyam and Swasthya. How are they helpful in keeping \nharmony between self and body 10 CO2 PO7 L4 \n8. \nThe state of harmony or lack of it in the self has a strong influence on \nthe health of the body\" - comment on this statement and illustrate \nwith an example. \n10 CO2 PO8 L4 \n UNIT-III     \n1. “Discrimination leads to acrimony in relationships”. Explain 10 CO3 PO7 L3 \n2. What is the difference between respect and disrespect? Which of the \ntwo is mutually acceptable to you? 10 CO3 PO8 L3 \n3. What do you understand by trust? Differentiate between intention and \ncompetence with examples? 10 CO3 PO8 L3 \n4. List down the foundation value and the complete value in human \nrelationship. Explain each with one example 10 CO3 PO8 L3 \n5. What are the five dimensions of Human Endeavour? How are they \nhelpful in achieving the comprehensive human goal? 10 CO3 PO7 L2 \n6. Critically examine the state of society today in terms of fulfilment of \ncomprehensive human goal. 10 CO3 PO8 L3 \n7. How can we move towards the universal human order? 10 CO3 PO8 L3 \n8. What is justice? How does it lead to mutual happiness? 10 CO3 PO8 L3 \n      \nSubject Code: 23AHM9905 \nPage 3 of 3 \n \nAK23 \nUNIT-IV \n1. Explain the harmony in nature 10 CO4 PO7 L5 \n2. What do you mean by “innateness” What is the innateness in the four \norders 10 CO4 PO7 L5 \n3. \nWhat are the four orders of nature ? How will you show \ninterconnectedness and mutual fulfilment in four order of nature with \nexamples. \n10 CO4 PO8 L5 \n4. Differentiate between units and space. How are units self-organized \nin space 10 CO4 PO8 L5 \n5. Define existence? Show that existence is in a form of co-existence   10 CO4 PO7 L3 \n6. There is recyclability in nature. Explain this statement with any two \nexamples. How does it help in production activity? 10 CO4 PO6 L5 \n7. Comment on the statement: \"Nature is limited and space is \nunlimited.\" 10 CO4 PO7 L5 \n8. Explain the concept of holistic perception of harmony in existence. 10 CO4 PO12 L5 \n UNIT-V     \n1. What is ethical human conduct? Explain in terms of values, policies \nand character with appropriate examples. 10 CO5 PO8 L3 \n2. What do understand by holistic technology? Briefly explain 10 CO5 PO6 L3 \n3. Mention some of the unethical practices in society today. How do the \nprevailing world views lead to such unethical practices? 10 CO5 PO8 L3 \n4. What do you mean by professional ethics? 10 CO5 PO8 L3 \n5. What do you mean by competence in professional ethics? Elaborate \nwith examples. 10 CO5 PO8 L3 \n6. What would be the pragmatic implications of value-based living at the \nfour levels? Briefly explain. 10 CO5 PO8 L3 \n7. Elaborate humanistic education, humanistic constitution, and \nhumanistic universal order. 10 CO5 PO7 L3 \n8. Illustrate the strategy from present state to universal human order 10 CO5 PO12 L3 \n--------END OF QUESTION PAPER-------- \nCourse Outcomes (CO): Student will be able to \nCO1. Understand the essentials of human values, self -exploration, happiness and prosperity for value \nadded education. \nCO2. Analyze the harmony in the human being as sentient ‘I’ and the material ‘Body’ in various aspects. \nCO3. Apply the nine universal human values in relationships for harmony in the family and orderliness in \nthe society. \nCO4. Evaluate the interconnectedness of four orders of nature and holistic perception of harmony at all \nlevels of existence. \nCO5. Apply the holistic understanding of harmony on professional ethics through augmenting universal \nhuman order. \nBloom’s Levels: \nL1: Remember, L2: Understand, L3: Apply, L4: Analyze, L5: Evaluate, L6: Create \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-1 Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nPART – A \n(Answer all questions, 2 X 10 = 20 Marks) \n \n1. Define self-exploration? \nAnswer: It is a process of seeing the reality on our own right, by our own investigation, observation, and analysis. \nWhat is right for me, true for me, must be judged within myself. Through self-exploration we get the value of \nourselves \n2. What do you mean by values or human values? \nAnswer:  Value education enables us to understand our needs and visualize our goals correctly and also helps \nto remove our confusions and contradictions and bring harmony at all levels.  The subject that enables us to \nunderstand 'what is valuable' for human happiness is called value education.  \n3. Define terms svatva, swatantrata and swarajya? \nAnswer:   \na) Svatva means innateness of self - the natural acceptance of harmony.  \nb) Swatantrata means being self- organized - being in harmony with oneself  \nc) Swarajya means self-expression, self- extension - living in harmony with others \n4. What do the abbreviations given as SVDD, SSDD and SSS signify? \nAnswer:   \n1. Those that do not have physical facilities/ wealth and feel unhappy and deprived. i.e. SVDD: Sadhan \nViheen Dukhi Daridra - Materially Deficient, Unhappy and Deprived. \n2. Those that have physical facilities/ wealth and feel unhappy and deprived. i.e. SSDD: Sadhan Sampann \nDukhi Daridra - Materially Affluent, Unhappy and Deprived. \nBut these are states we don't want to be in. We want to move from this to third category i.e.  \n3. Having physical facilities and feeling happy and prosperous i.e. SSSS: Sadhan Sampann Sukhi \nSamriddha - Materially Adequate, Happy and Prosperous. \n5. Define happiness and prosperity? \nAnswer:   \n                 Happiness may be defined as being in harmony/synergy in the states/situations that I live in.  \nProsperity is a feeling of having or producing more than required physical facilities. It is to be distinguished from \nwealth. \n6. What are the requirements to fulfill basic human aspirations? \nAnswer:  Right Understanding:  This refers to higher order human skills - the need to learn and utilize our \nintelligence most effectively.  \nRelationship with human being: This refers to the interpersonal relationships that a person builds in his or her \nlife - at home, at the workplace and in society. \nPhysical Facilities: This includes the physiological needs of individuals and indicates the necessities as well as \nthe comforts of life.  \n7. What do you mean by your natural acceptance? \nAnswer:  Natural acceptance implies unconditional and total acceptance of the self, people and environment. \nIt also refers to the absence of any exception from others. Once we fully and truly commit ourself on the basis \nof natural acceptance, we feel a holistic sense of inner harmony, tranquillity and fulfilment.  \n8. What are the basic guidelines for value education? \nAnswer:  1.Universal 2.Rational 3.Natural and Verifiable 4.All Encompassing 5.Leading to Harmony \n  \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-1 Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nPART – B \n(Answer all five units, 5 X 10 = 50 Marks) \n1. What is value education? Why there is a need of value \neducation? 10 CO1 PO8 L1 \nAnswer:  \nValue Education: \nThe subject that enables us to understand 'what is valuable' for human happiness is called value \neducation.  \nNeed for Value Education: \n• All human beings aspire for a happy, fulfilling life. The purpose of education is to \nfacilitate the development of clarity on the aspiration and adequate competence to \nactualize it. For a human being, there are two important questions pertaining to this: \nWhat to do?            ‘Value Education’ (VE) How to do?                 ‘Skill Development’ (SD) \n• What is my aspiration? to \nunderstand what a happy, fulfilling \nand successful life \n• what is really valuable for human \nbeing \n• what is our purpose as a human \nbeing? \n• How to fulfil my aspiration? to learn the skills \nto actualize our aspirations \n• to learn the science, technology, management \nand other skills for fulfilling our aspiration \n• The consequence of skill-biased education is \nclearly visible in the form of serious crises at \nthe individual, societal and environmental \nlevel. \nUnderstanding human aspiration helps to \nremove our confusions and contradictions \nValue Domain \nActualize our aspirations \nSkill Domain \nThe prime need of value education is to understand human aspirations, to discover what \nis truly valuable in life; and work out the program for its fulfilment \n \n2. Explain the process of value education? What are the basic \nguidelines for value education? 10 CO1 PO8 L2 \nAnswer: \nThe process of value education: \n               The process for value education has to be that of self -exploration, which includes two things: \nverification at the level of natural acceptance and experiential validation in living. Self exploration is the \nprocess of finding out what is valuable to me by i nvestigating within myself, what is right for me, true for \nme, has to be judged within myself. Through self exploration we get the value of ourselves. Various \naspects of reality facilitating the understanding of human values will be presented as proposals. We need \nto verify these proposals for ourselves and examine our living in this light \nBasic guidelines for value education \n1.Universal: It must be universally applicable to all human beings for all time and all places. This implies \nthat values should not change according to sect, creed, nationality, gender, etc. \n2.Rational: It has to appeal to reasoning; and not be based on dogmas or blind beliefs. It has to be \nopen to address the related questions. It cannot be a set of sermons or do’s and don’ts. \n3.Natural and Verifiable: It has to be 'naturally acceptable' to the human being and there needs to be \nevery provision in nature for its fulfillment. It needs to be experientially verifiable, and not based on \ndogmas, beliefs or assumptions. It is not merely an intellectual exercise or information transfer. \n4.All Encompassing: It needs to cover all dimensions (thought, behaviour, work and understanding) \nand levels (individual, family, society and nature/existence) of human life. \n5.Leading to Harmony: It ultimately needs to promote harmony within the individual, among human  \nbeings and with the entire nature. \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-1 Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n \n3. How can we verify proposals based on our natural \nacceptance? Explain with example. 10 CO1 PO8 L1 \nAnswer: \n▪ Natural acceptance implies unconditional and total acceptance of the self, people and \nenvironment. It also refers to the absence of any exception from others. Once we fully and truly \ncommit ourself on the basis of natural acceptance, we feel a holistic sense of inner harmony, \ntranquillity and fulfilment.  \n▪ We can easily verify proposals in the basis of characteristics of natural acceptance mentioned \nbelow: a. Natural acceptance does not change with time.  It remains invariant with time. For \nexample our natural acceptance for trust and respect does not change with age.  \nb. It does not depend on the place. Whatever we have accepted, in our life, at any time of our age, \ndoes not change, even if we move from one place to another one.  \nc. It does not depend on our beliefs or past conditionings. No matter how deep our belief or past \nconditioning, as long as we ask ourselves the question sincerely, as long as we refer deep within \nourselves, the answer will always be the same.  \nd. This natural acceptance is 'constantly there', something we can refer to.  Natural \nacceptance is always there. Whatever we do, this natural acceptance is within us, it is telling us \nwhat is right.  \ne. Natural acceptance is the same for all of us: it is part and parcel of every human being, it is \npart of humanness. Though each one of us, may have different likes and dislikes and means to \nlive and to react etc. but if we go deep in our mind the purpose of our work, behaviour, efforts etc. \nare based on common goals like need to be happy, need to be respected, need to get prosperity. \nSo our basic acceptance remains the same. \nAcceptance Natural acceptance \nOur likes & Dislikes Don’t change with time, place, Indidual \nAssumptions & Beliefs Uncorrupted by likes or dislikes or assumptions \n&beliefs \nPreconditioning’s It is innate part of our being \nWorld view & Perspective \nview etc It is definite \n \n\nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-1 Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n4. Outline the process of self-exploration with a diagram? 10 CO1 PO8 L2 \nAnswer: \nThe Process of Self-exploration \nFirst part of the process: Verify it \n✓ Whatever is stated here is a proposal; do not assume it to be true or false, right or wrong.  \n✓ Verify it – verify it on your own right, on the basis of your natural acceptance.  \n \nThe second part of the process: experiential validation \n✓ Self-exploration is Experiential Validation. It means trying to live according to the proposal.  \n✓ In living, there are two parts – one is the behavior with other human beings and the second is work \nwith rest of nature.  \n✓ When we are behaving with human being & rest of nature on the basis of this proposal, we want to \nverify whether it leads to mutual happiness or not. If it leads to mutual happiness, it is a right  \nproposal; if it does not lead to mutual happiness, it is not a right proposal. \n5. \nWhat is happiness and prosperity? Critically examine the \nprevailing notions of happiness in the society and their \nconsequences. \n10 CO1 PO8 L1 \nAnswer: \nHappiness may be defined as being in harmony/synergy in the state/ situation that I live in. \"A state or \nsituation in which I live, if there is harmony in it then I like to be in that state / situation. The state of liking is \nhappiness.\" Whereas, prosperity is the \"feeling of having or making available more than required physical \nfacilities \n1 At the level of the individual - Rising problems of depression, psychological disorders, suicides, stress, \ninsecurity, psycho-somatic diseases, loneliness etc.  \n2 At the level of the family - Breaking of joint families, mistrust, conflict between older and younger  \ngenerations, insecurity in relationships, divorce, dowry tortures, family feuds, wasteful expenditure in \nfamily functions etc.  \n3 At the level of the Society - Growing incidences of terrorism and naxalism, rising communalism,  \nspreading casteism, racial and ethnic struggle, wars between nations, attempts of genocide, fear of \nnuclear and genetic warfare, etc.  \n4 At the level of nature - Global warming, water, air, soil, noise, etc. pollution, resource depletion of \nminerals and mineral oils, sizeable deforestations, loss of fertility of soil. It therefore, calls for an urgent \nneed for human beings to correctly understand happiness and prosperity as well as the sustainable way \nto achieve these \n\nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-1 Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n \n6. Explain the methods to fulfil basic human aspirations?  10 CO1 PO12 L2 \nAnswer: \nOur basic aspirations are happiness (mutual fulfillment) and prosperity (mutual prosperity). Happiness is \nensured by the relationships with other human beings and prosperity is ensured by working on physical \nfacilities.  \nRight Understanding: This refers to higher order human skills - the need to learn and utilize our intelligence \nmost effectively.  \nRelationship with human being: This refers to the interpersonal relationships that a person builds in his \nor her life - at home, at the workplace and in society. \nPhysical Facilities: This includes the physiological needs of individuals and indicates the necessities as \nwell as the comforts of life. It means the feeling of having or being able to have more physical facilities than \nis needed. \n \n \n                                           \n            \n         \n     \n                 \n                  \n                   \n     \n           \n                               \n  \n                       \n                       \n                  \n                   \n           \n                \n                 \n                       \n           \n       \n        \n                 \n                     \n                 \n          \n             \n              \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-1 Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n \n \n7. Define self-exploration. What is the content of self - \nexploration? 10 CO1 PO8 L1 \nAnswer: \nSelf exploration is the process to find out what is valuable to me by investigating within myself, what is \nright for me, true for me, has to be judged within myself.  \n▪ Through self exploration we get the value of ourselves. We live with different entirety (family, \nfriends, air, soil, water, trees, etc.) and we want to understand our relationship with all these. For \nthis we need to start observing inside. The main focus o f self-exploration is myself - the human \nbeing.  \nContent of self exploration  is just finding answers to the following fundamental questions of all human \nbeings:  \n1. The Desire/Goal: What is my (human) Desire/ Goal? What do I really want in life, or what is the goal of \nhuman life?  \n2. Program: What is my (human) program for fulfilling the desire? How to fulfil it? What is the program to \nactualize the above? In short, the above two questions cover the whole domain of human aspirations and \nhuman endeavour. Thus, they form the content of self- exploration. \n8. \n“Right understanding + Relationship = Mutual fulfilment; Right \nunderstanding + Physical facilities = Mutual prosperity”. \nIllustrate the above with two examples for each. \n10 CO1 PO8 L2 \nAnswer: \nThe needs of the human being can be seen to consist of the need for (1) right understanding, (2) relationship \nand (3) physical facilities in the right order. \nRight Understanding: In self,family,society,nature/Existence \nPhysical Facility: Includes all things physical \nFulfillment in relationship : Essentially feeling we have for other we can observe two categories of human \nbeing \n1. Lacking physical facility, unhappy deprived \n2. Having physical facility, unhappy deprived \n3. Having physical facility, happy prosperous \nRight understanding + Relationship = Mutual fulfilment \nRight understanding + Physical facilities = Mutual prosperity \n \n            \n         \n     \n        \n        \n                \n                  \n         \n                               \n  \n \n              \n               \n        \n           \n          \n               \n      \n        \n  \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-II Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nPART – A \n(Answer all questions, 2 X 10 = 20 Marks) \n1. Define Sukh and Suvidha? \nAnswer: Sukh is a holistic and all-encompassing state of the mind that creates inner harmony. Sukh is also  \ncalled as happiness. Suvidha implies that it is looking for physical comforts and all the sources of attaining \nsuch comforts. \n2. What are the needs of self? \nAnswer: Human beings are a complex combination of the sentiment 'I' which relates to all the feelings and the \nmaterial 'body' which refers to all the physical facilities available to them. Need of self is sukh (happiness). Sukh \nis qualitative. Therefore, the needs of 'I' are qualitative. They are not quantifiable. We also want them \ncontinuously. We cannot talk of one kg of respect or one meter of happiness. Our feelings are qualitative.  \n3. What do you mean by Imagination? \nAnswer: The activities of desire, thoughts and expectation at the level of self, are collectively called as \nimagination. Imagination = Desires + Thoughts + Expectations \n4. What is pre-conditioning? \nAnswer: Preconditioning means we have assumed something about our desires on the basis of prevailing \nnotion about it. They come from what we read, see hear, what our parents tell us, our friends talk about what \nthe magazines talk of, what we see on the TV etc. We have not self -verified the desires in our own right. As a \nresult, we are not clear about what we will get out of fulfilment of that desire. \n5. What is state of resignation? \nAnswer: we do not understand ourselves properly and have contradictions within, we slowly start getting \ndisillusioned (pleasant but mistaken beliefs). We feel that there are no solutions to these issues, and end up in \na state of resignation \n6. What are the activities of Desire, Thought and Expectation in the self with an example? \nAnswer: 1.Desire (Ichchha)- Imaging (Chitrana) 2. Thought (Vichara) - Analyzing (Vishleshana) 3. Expectation \n(Asha)- Selecting/ Tasting (Chayana/ Asvadana) \nEx: with the desire of a good life via the car, we start thinking about how to get the car, what is the cost of the \ncar, how can I have that car, etc. Based on this we make selection to fulfill these thoughts e.g. we choose the \ncar its shape color etc and then end up buying it. Leads to desires thoughts and selection \n7. Define Sanyam and Swasthya? \nAnswer: Sanyama means the feeling of responsibility in the self (I) for nurturing, protection and right utilization \nof the body. Self control or sanyama is the control of the mind and its desires, urges, emotions and delusions. \nIt is controlling the outgoing tende ncies of the mind and the senses and bringing them back to our self within. \nSwasthya is the condition of the body where every part of the body is performing its expected function. \n8. What are the programs to take care of the body? \nAnswer:  \nA. Nurturing of the Body (Posana / Poshan): Ingestion, Digestion, Excretion \nB. Protection of the Body (Sanrakshana):  \ni. Ahara – Vihara (Food – Upkeep) \n ii.   Shrama – Vyayama (Physical labour – Exercise) \n                  iii.   Asana – Pranayama ( Yogasana – Pranayam) \n                  iv.   Ausadhi – Chikitsa (Medicine – Treatment) \nC. Right Utilization of the Body (Sadupayoga) \n  \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-II Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nPART – B \n(Answer all five units, 5 X 10 = 50 Marks) \n1. “Human being is co-existence of the Self and the Body”– \nelaborate on this statement?  10 CO2 PO8 L2 \nAnswer:  \nUnderstanding the Human Being (As Co-existence of Self and Body) \n                       The human being is the co-existence of 'I' and the body, and there is exchange of information \nbetween the two, i.e. 'I' and body exist together and are related. There is a flow of information from 'I' to \nthe body and from body to the 'I'. We can make this distinction between the  self and the body in three \nways in terms of the needs, activities and the types of these two entities. All the needs of I, say respect, \ntrust, etc., can be called as Happiness (such), while the needs of body are physical facilities (suvidha) \nlike food. The two things are qualitatively different. There is no relevance of quantity for the needs of I as \nit is qualitative, while the needs of body are quantitative, and they are limited in quantity . \n                      The activities of 'I' are activities like, desire, thinking, selection, while the activities of body are \nactivities like eating, breathing etc. The mode of interaction of 'I' includes knowing, assuming, recognizing \nand fulfilment. The fulfilment depends on  recognition depends on assumptions and assumptions \ndepends on knowing or not knowing (beliefs). If assuming is based on knowledge, then recognition will \nbe correct and fulfilment will be correct. If assuming is not based on knowledge , then things may go \nwrong. The mode of interaction of body is only recognizing and fulfilling. Self is a conscious entity and the \nbody is a material entity, or physio-chemical in nature \n \nAll the human feelings of happiness, sorrow, pain, excitement etc. are all experienced by “I” and not the \n“Body.” To conclude we can say that the human being can be understood in terms of a co -existence of \ntwo entirely distinct entities, namely sentient 'I' and material body. Their needs and activities are quite \ndifferent and have to be understood accordingly. But these two constituents of human being are to act in \nclose synergy with each other \n2. Differentiate between the activities of knowing, assuming, \nrecognizing, and fulfilling with the help of an example? 10 CO2 PO7 L4 \nAnswer:  \nAll human activities can be put under three categories – \n1. Activities that are going on in the Self (Sentient Activities) \n2. Activities that are going on in the Body (Material Activities) \n3. Activities involving both the Self and the Body Bodily functions / Activities in the Body \nActivities in the Self / Jivana: \nSince “Jivana” is a conscious entity, in addition to “recognizing” and “fulfilling”, it also carries out \nactivities of “assuming” and “knowing”. In “I”, the activities take place in the following order: \n \n\nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-II Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n1. Activities of recognizing and fulfilling in the body: Apart from the activities of Breathing, \nHeartbeat, Digestion etc., the activities of the body can also be understood as recognition and \nfulfilment. In fact, the mutual interaction between any two material entities can be understood \nas recognition and fulfilment of their relationship.  \nFor example, when we are thirsty and drink water, the body absorbs the water to the extent needed and \nuses for the nourishment of the various organs. Here, body recognizes its relation with water and fulfils \nit. \n2. Activities of knowing, assuming, recognizing and fulfilling in the self ('I'):  When it comes to \nself (jivan or 'I'), which is a conscious entity; in addition to 'recognizing and fulfilling', there is also \nthe activity of assuming and that of knowing. In fact, recognizing and fulfilling in case of human \nbeings will depend upon knowing and/or assuming. \na. We assume - We all make assumptions and our response (recognition and fulfilment) is dependent \non the assumption. For ex.: If I see a snake and assumed it to be a rope, I shall respond differently to it, \nthan if I take it to be a snake itself. We call this activity 'assuming or mannana'.  \nb. We recognize - We all recognize things today, we recognize a variety of things. For ex.:  Like, we \nrecognize water, our parents, friends, etc. We call this activity 'recognizing or pahachaanana'.  The \nrecognizing in 'I' depends on assuming.  \nc. We fulfil -The response that follows recognition is called the activity of 'fulfilling or nirvaha karna'. The \nfulfilment depends on the recognition. For ex.: Once we recognize water, we take it. Taken together we \ncan write it as (in I) \n3. What are the programs for ensuring the health of the body? \nExplain. 10 CO2 PO7 L2 \nAnswer:  \n1. To understand and live with Sanyam: \n▪ It implies that the “Self” takes the responsibility for proper nurturing, protection and right \nutilization of the body. \n▪ It also implies that the “Self” should understand that the body is an instrument and has a limited \nlife span and undergoes a pattern of growth and decay. \n▪ The “Self” should also understand the right purpose for which this instrument has to be used. \n         2. To understand the self -organization of the body and ensure overall health of the body in the \nfollowing ways: \nA. Nurturing of the Body (Posana / Poshan):  Posana / Poshan involves providing proper food  (Ahar), \nair, water etc. to the body. The selection of food (Ahar) should be such that it gives required nutrients and \nenergy to the body following the program below: \n▪ Ingestion: This involves taking the food into the mouth and chewing it well for easy digestion. \n▪ Digestion: Digestion starts after swallowing the food. Digestion also depends on proper rest and \nexercise of the body. Food consumed should be at proper intervals and with proper posture and \nright quantity. \n▪ Excretion: After digestion, the necessary nutrients are absorbed by the body and the unnecessary \nor undigested part needs to be thrown out or excreted. \nB. Protection of the Body (Sanrakshana): \n▪ This involves the selection of proper clothes and shelter for protecting the body from extreme \nclimatic conditions and to provide the right amount of exposure of the body to air, water, sunlight \netc. to ensure proper functioning of the body. \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-II Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nTo ensure the health of the Body, we need to take care of the following: \n            i.Ahara – Vihara (Food – Upkeep) \n▪ The selection of food (Ahar) should be such that it gives required nutrients and energy to the \nbody. For proper upkeep of the body, the body should be given rest from time to time. We must \nensure proper time, posture and ways to work and to rest. And provi de hygienic working \nconditions to upkeep our body. \n                 ii.   Shrama – Vyayama (Physical labour – Exercise) \n▪ Requisite amounts of physical labour and exercise are essential to keep the body fit and healthy. \n                 iii.   Asana – Pranayama ( Yogasana – Pranayam) \n▪ Yogasanas are well designed exercises involving specific postures to keep the body     healthy \nand Pranayama involves exercises involving regulation of breathing. Together they ensure the \nsynergy between the Self and the Body. \n                 iv.   Ausadhi – Chikitsa (Medicine – Treatment) \n▪ Whenever the body gets hurt or experiences any kind of disorder, we should remember that the \nbody has a tendency heal itself and come back to normal state. if the body needs further \ntreatment, then the ailment should be properly interpreted and attended to. The medicines used \nfor treatment should not give rise to other complications in future. \nC. Right Utilization of the Body (Sadupayoga) \n▪ It is normally believed that our body is an instrument for sensory enjoyment. This is a wrong \nnotion. We also use our body to exploit others and to exploit Nature as well. For e.g.: fighting, \nsealing, quarrelling etc. \n4. \"I am the seer, doer and enjoyer. The body is my instrument\" - \nExplain. How self enjoys the activities of the body? 10 CO2 PO7 L2 \nAnswer:  \n \nUnderstanding the Body as an instrument of “I”: (“I” being the Seer, Doer and Enjoyer) \n \n  I Body \n1 I am My body is \n2 I Want to live Body is used as an instrument (of ‘I’) \n3 I want to live in continuous happiness For nurture of body - food \nFor protection of body - clothing, \nshelter etc. \nFor right utilization of body -\ninstruments/ equipments etc. \nare needed as physical facilities. \n4 To understand & to live in harmony at all 4 \nlevels (see section 4.5) is the program for my \ncontinuous happiness. \nProduction, protection and right \nutilization of physical facilities is just a \npart of my program. \n5 I am the seer, doer and enjoyer. Body is an instrument. \n I      \n \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-II Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n         I am the Seer, I am the Doer and I am the Enjoyer. \nI am the Seer \n▪ Behind all our activities of our Seeing, Understanding, Doing and Enjoying is a feeling of “I-ness” \nwith which we identify ourselves. Every human being actually participates in a number of such \nactivities everyday.  In all these activities, the body acts only as an instrument.  \n▪ It is the “I” that sees or understands something. \nFor e.g.: Our eyes and ears act as instruments which help us to see or listen anything.   It is the “I” \nthat understands what it has seen or listened to. “Seer” also means the one who understands. \nHence I am the Seer (Drasta). \n  I am the Doer \n▪ Once I have seen and understood something, I decide what I should/ should not do. I take the \nhelp of my body parts to accomplish the task I want to do. \n▪ For e.g.: I use my hands to write, my legs to walk etc. My body works as per the instructions \ngiven by me. Hence I am the Doer and I express my actions via my body. \n▪ Doer means “one who does” or “the one who takes decisions to do something”. \nHence I am the Doer (Karta). \nI am the Enjoyer \n▪ I use my body as an instrument to perform various activities. It is I who enjoy the pleasure derived \nout of those activities. \n▪ For e.g.: mouth helps to chew and the tongue to taste, but I enjoy the taste and flavour. I am \nthe one feeling excited, angry, sad, happy etc. my body is only one instrument. \n▪ Enjoyer means “one who enjoys”.  \nHence I am the Enjoyer (Bhokta). \n5. Distinguish between the needs of self and body? 10 CO2 PO7 L4 \nAnswer:  \nThe Needs of Self (I) and Body \n I Body \nNeeds \n \nNeeds are… \nTrust, Respect… Food, Clothing… \nHappiness \n(sukh) \nPhysical Facilities \n(suvidhã) \nIn Time, needs are… Continuous Temporary \nIn Quantity, needs are… Qualitative \n(no quantity) \nQuantitative \n(limited in quantity) \nNeeds are fulfilled by… Right understanding \nand right feelings Food, clothing, etc \nActivities  \nActivities are… \n \nDesiring, Thinking, etc Breathing, heart-beat, etc \nKnowing, Assuming, \nRecognizing, \nFulfilling \n \nRecognizing, Fulfilling \nType \nIt is of type… Conscious \n(non-material) \nPhysico-Chemical \n(material) \n \n\nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-II Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nHaving Physical Facilities ensures the fulfilment of the needs of the body, but it does not fulfill the needs \nof the “I”. Hence, for every human being, we need to fulfil the needs of both: \n“I” = Happiness (Sukha)  “Body” = Physical Facilities (Suvidha) One of these cannot replace the other. \n6. What are the consequences of confusing between Sukh and \nSuvidha? 10 CO2 PO8 L4 \nAnswer:  \nSuvidha: Suvidha implies that it is looking for physical comforts and all the sources of attaining such \ncomforts.  \nSukh: Sukh is a holistic and all encompassing state of the mind that creates inner harmony. People think \nthat their happiness depends upon suvidha (facilities) but is it not so; happiness depends upon our thinking \nor our mental satisfaction.  \nAt the level of individual - Rising problems of depression, anxiety, suicides, stress, insecurity, increasing \nhealth problems, lack of confidence and conviction etc.  \nAt the level of family - Breaking up of joint families, mistrust and disharmony in relationships, divorce, \ngeneration gap, dowry deaths, neglect of older people etc.  \nAt the level of society - Growing incidences of terrorism, violence, communalism, racial and ethnic \nstruggle, corruption, adulteration, sex -crimes exploitation, wars between nations, proliferation of lethal \nweapons etc. At the level of nature- Global warming, weather imbalances, depletion of mineral and energy \nresources, deforestation, soil degradation etc. All the problems are a direct outcome of an incorrect \nunderstanding, our wrong notion about happiness and prosperity and their continuity - this is an is sue for \nserious exploration. \n7. Define Sanyam and Swasthya. How are they helpful in keeping \nharmony between self and body 10 CO2 PO7 L4 \nAnswer:  \nOur Body – A Self-Organized Unit: \n▪ The human body is a self-organized unit with a highly sophisticated mechanism. It is made up of \nseveral organs such as the heart, lungs etc. and various glands, all of which work in a close co -\nordination. \n▪ The body is made up of cells and each cell of the body has a role to play in the overall working of \nthe body. Each cell is Self -organized and participates in the Self - organization of the body as a \nwhole. \n▪ All the activities in the body keep the body fit for the use of “I”. \nHarmony of the “I” with the Body: \nThe harmony of “I” with the body is: \ni. In the form of Sanyama (Self-Regulation) on part of “I \nii. In the form of Svasthya (Health) on part of the Body \n \nSanyam (Self-Regulation): \n▪ It is the feeling of responsibility in the Self (“I”) for nurturing, protection and right utilization of \nthe Body. \n\nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-II Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n▪ Once I realize that the Body is my instrument and that the body needs nutrition, protection from \nthe environment and proper utilization to work as an efficient tool for the right purpose, I \nnaturally develop a feeling of responsibility towards my Body. This feeling of responsibility \ndeveloped in “I” is Sanyam. \n▪ When I live with Sanyam, there is harmony among the different parts of the Body and the Body \nbecomes my useful instrument. \nSvasthya (Health): \n▪ It is the condition of the body where every part of the body is properly performing its expected \nfunction. This leads to harmony within the body, and the body become perfectly fit for use by \nthe “I”.  \n▪ There is a strong coupling between “I” and the “Body”. Disharmony in any one of them adversely \naffects the other. \nFor example: \n If I am in disharmony (anger/stress/despair etc.), it starts affecting the “Body” \nadversely leading to psychosomatic diseases like allergies, diabetes, hypertension etc. \n Similarly, if there is any strong disturbance in the Body in the form of severe pain, \nillness etc., it distracts “I” from its normal functions. \n8. \nThe state of harmony or lack of it in the self has a strong \ninfluence on the health of the body\" - comment on this \nstatement and illustrate with an example. \n10 CO2 PO8 L4 \nAnswer:  \nThe human body is a self organized  and highly sophisticated mechanism. Today we are facing \ndifferent problems and they are lack of responsibility towards the body, tendency for medication \nto suppress the ailment, and polluted air, water, food. Let's take them in detail:  \nLack of Responsibility towards the Body: Our lifestyle has become very busy and unnatural. We \nusually do not give priority to take proper care of the body. We have increasingly stated eating at \nodd hours, eating junk food, and are largely ignorant about the state of our body.  \nTendency for Medication to Suppress the Ailment:  Whenever there is a pain in any part of the \nbody, it is a signal of some disorder which needs to be properly attended to. However, our \ncommon tendency has become to suppress this pain by immediate medication and then forget \nabout it.  \nPolluted Air, Water, Food: We have polluted our environment today and it is directly or indirectly \nharming us. There is contamination in the air, water, soil, plants and we are responsible for it. Our \nfood has become impure. Due to heavy use of chemical fertilizers, pesticides and a lot of \npollutions, our food has all kinds of toxic contents in it. The air we breathe in, is polluted by various \nchemicals released from industries and vehicles, while our water is also polluted due to industrial \neffluents (liquid sewage), sewage etc. all this, surely, is not conductive to the health of people. \n \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-III Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nPART – A \n(Answer all questions, 2 X 10 = 20 Marks) \n1. Define trust? \nAnswer: Trust or vishwas  is the foundational value in relationship. \"To be assured that each human being \ninherently wants oneself and the other to be happy and prosperous\" is known as trust. Having faith in others and \nbelieving them. Trust is the expectation of people that they c an rely on our word. It is built through integrity and \nconsistency in relationships.  \n2. Explain the feeling of 'glory' \nAnswer: Glory is the feeling for someone who has made efforts for excellence. We find that there have been \npeople in the history, or even around us, who are investing their time, energy and their belongings to achieve \nexcellence (to understand and to live in harmony at all levels of living ensuring continuity of happiness), to make \nothers excellent. This gives us a feeling of glory for them \n3. What is 'justice'? What are its four elements? \nAnswer: Justice is the recognition of values (the definite feelings) in relationship, their fulfilment, the right \nevaluation of the fulfilment resulting in mutual happiness. Justice concerns itself with the proper ordering of \nthings and people within a society. Th ere are four elements: Recognition of values, fulfilment, evaluation and \nmutual happiness ensured. \n4. What problems are created when we discriminate? \nAnswer: People living in fear of such racism, racist attacks, casticism and discrimination, Many people suffering \nfrom a lack of self -esteem and some even committing suicide, leads to depression, Fights, turmoil, terrorism \nand war etc. \n5. List down the values in human relationship? \nAnswer: 1. Trust 2. Respect 3. Affection 4. Care 5. Guidance 6. Reverence 7. Glory 8. Gratitude 9. Love \n6. \"Relationship IS, and it exists between one 'Jeevan' and the other 'Jeevan'.\" Examine this \nstatement? \nAnswer: Once we have recognized the existence of human relationships, we are subsequently able to identify \nthe feelings (values). When we work and behave according to these feelings, it leads to fulfilment of both sides \nin the relationship, i.e. it leads to mutual fulfilment. Evaluation is a natural process when we live in relationships \nand we constantly evaluating ours' and the other's feelings in the relationship \n7. Write the program to attain comprehensive human goal? \nAnswer: Programs needed to achieve the comprehensive human goals are:  \n1. Education - Right Living (Siksha - Sanskar)  \n2. Health - Self Regulation (Svasthya - Sanyam)  \n3. Justice - Preservation (Nyaya - Suraksha)  \n4. Production - Work (Utpadan - Kriya)  \n5. Exchange - Storage (Vinimaya - Kosh)  \n8. Define universal human order? \nAnswer: Competence of living in accordance with universal human values or the participation of a \nunit in the larger order- its natural characteristics or svabhava. Policy for Universal Human Order \n(Dharma Niti): right utilization of self, body and wealth \n  \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-III Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \nPART – B \n(Answer all five units, 5 X 10 = 50 Marks) \n1. “Discrimination leads to acrimony in relationships”. Explain 10 CO3 PO7 L3 \nAnswer: \nDifferentiation based on sex/gender: Issue of women's rights, and women protesting and demanding for \nequality in education, in jobs, and in peoples' representation. People are insecure and afraid of one another \nbased on their gender.  \nDifferentiation based on race: there are many movements and protect against racial discrimination and \ndemands for equality, racial attacks, movements against cast discrimination has people living in fear of \nsuch racism, racist attacks, casticism and discrimination.  \nDifferentiation based on age: Protests and movements demanding for equal rights for children on the one \nhand and for rights for elderly people on the other, generation gap  \nDifferentiation based on wealth:  Class struggle and movements to do away with class -differentiation. \nMany people suffering from a lack of self-esteem and some even committing suicide,  \nDifferentiation based on post:  Protests against high handed government officials. At the level of the \nindividual, leads to depression, etc.  \nDifferentiation based on 'isms:  Fights, turmoil, terrorism and war, people converting from one Ism to \nanother in order to be able to get more respect.  \nDifferentiation based on sects:  Countless religions and sects and each sect has its own movement to \nensure that there is no discrimination against people of their belief. Demands for special provisions in jobs \nand in education \n2. What is the difference between respect and disrespect? Which \nof the two is mutually acceptable to you? 10 CO3 PO8 L3 \nAnswer: \nRespect means accepting individuality and doing right evaluation (to be evaluated as I am). Our \nbasis for respect today is largely quite contrary to our discussion above. Instead of respect being a \nbasis of similarity or one of right evaluation, we have made it into something on the basis of which \nwe differentiate. \nRespect Differentiation \n▪ Respect is right evaluation \n▪ Respect for others is generated by the \nright evaluation and understanding which \nleads to fulfillment in relationships. This \nfurther creates a sense of respect among \npeople. \n▪ This leads to the escalation in the \nproblems of society which further lowers \nthe respect shown to others in society. \n▪ Differentiation is lack of understanding of \nrespect \n▪ This differentiation can take the form of \n* Gender bias  \n* Generation gap  \n* Caste struggle  \n* Power play and domination  \n* Communal violence  \n* Clash of race, religion, etc. \n \n \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-III Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n3. What do you understand by trust? Differentiate between \nintention and competence with examples? 10 CO3 PO8 L3 \nAnswer: \nTrust or vishwas  is the foundational value in relationship. \"To be assured that each human being \ninherently wants oneself and the other to be happy and prosperous\" is known as trust. Mutual trust \nis a shared belief that we can depend on each other to achieve a common purp ose. Trust is the \nexpectation of people that they can rely on our word. It is built through integrity and consistency in \nrelationships.  \nThere are two aspects in trust:  \n1. Intention (wanting to - our natural acceptance)  \n2. Competence (being able to do)  \nBoth intention and competence are the aspects of trust.  \n             Intention is what one aspires for (our natural acceptance) and competence is the ability to \nfulfil the aspiration. In intention every human being wants to do what is right, only the competence \nmay be lacking which needs to be developed through proper understanding and practice. But what \nwe are doing today is that when we are judging ourself we are judging on the basis of our intention, \nwhereas, when we are judging the other we are judging him on the basis of his competence.  \n             We trust our own intention while we are not ready to trust the others intention. It is the same \nfor other as well. We find that while we look at our intention, we are sure of it, we are not sure of the \nother's intention. We are actually seeing their compet ence, and making a conclusion on their \nintention. Hence, mistrust is born and we deny the relationship. We seldom look at our competence \nand other's intention.  \n                It is very important to differentiate between intention and competence. If we have trust on \nintention, we have a feeling of being related to the other and we start helping the other to improve \nhis competence, if he does not have enough. \n4. List down the foundation value and the complete value in \nhuman relationship. Explain each with one example 10 CO3 PO8 L3 \nAnswer: \n1. Trust: Trust or vishwas is the foundational value in relationship. \"To be assured that each human \nbeing inherently wants oneself and the other to be happy and prosperous.\" If we have trust in the \nother, we are able to see the other as a relative and not as an adversary.  \n2. Respect: Respect means individuality. The sense of individuality is prime object. This is the first \nbasic step towards respect (sammana). Once we realized that we are individual then only we can \nsee ourself different from others. In other words, respect means righ t evaluation, to be evaluated \nas I am.  \n3. Affection: Affection is the feeling of being related to the other. Affection comes when I recognize \nthat we both want to make each other happy and both of us are similar.  \n4. Care: The feeling of care is the feeling to nurture and protect the body of our relative. Or in other \nwords a state of mind in which one is troubled; worry, anxiety, or concern is called care.  \n5. Guidance: The feeling of ensuring right understanding and feelings in the other (my relative) is \ncalled guidance. We understand the need of self ('I') for right understanding and feelings. We also \nunderstand that the other is similar to me in his/her faculty of natural acceptance, desire of wanting \ncontinuous happiness and the program of living in harmony at all the four levels.  \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-III Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n6. Reverence: The feeling of acceptance of excellence in the other is called reverence. When we \nsee that the other has achieved this excellence- which means to understand and to live in harmony \nat all the levels of living ensuring continuity of happiness, we have a feeling of reverence for him/her. \n7. Glory: Each one of us wants to live with continuous happiness and prosperity. Each one of us has \nthe similar faculty of natural acceptance, has the same goal and program and we have the same \npotential to realize this. Glory is the feeling for someone who has made efforts for excellence.  \n8. Gratitude:  Gratitude is the feeling of acceptance for those who have made efforts for my \nexcellence. Gratitude is an emotion that occurs after people receive help, depending on how they \ninterpret the situation.  \n9. Love: Love is the emotion of strong affection and personal attachment. In other words, love is a \nfeeling of warm personal attachment or deep affection, as for a parent, child, or friend. This feeling \nor value is also called the complete value since this is the feeling of relatedness to all human beings. \nIt starts with identifying that one is related to the other human being (the feeling of affection) and it \nslowly expands to the feeling of being related to all human beings \n5. What are the five dimensions of Human Endeavour? How are \nthey helpful in achieving the comprehensive human goal? 10 CO3 PO7 L2 \nAnswer: \nComprehensive human goals are right understanding, prosperity, fearlessness and co -existence. \nPrograms needed to achieve the comprehensive human goals are:  \n1. Education - Right Living (Siksha - Sanskar)  \n2. Health - Self Regulation (Svasthya - Sanyam)  \n3. Justice - Preservation (Nyaya - Suraksha)  \n4. Production - Work (Utpadan - Kriya)  \n5. Exchange - Storage (Vinimaya - Kosh)  \nEducation - Right Living: Education refers to understanding hormony at all four levels of living. \nWhile right living refers to commitment and preparedness to live in harmony at all four levels of \nliving.  \nHealth - Self Regulation: Sanyama refers to a feeling of responsibility for nurturing, protecting and \nrightly utilizing the body. When the body is fit to act according to the needs of the self ('I'), and, there \nis harmony among the parts of the body, it is referred to as health or svasthya.  \nJustice - Preservation: Justice (nyaya) refers to harmony in the relationship between human \nbeings, while preservation (suraksha) refers to harmony in the relationship between human being \nand the rest of nature.  \nProduction - Work leads to Prosperity and Co -existence Production and work are for physical \nfacilities, and this leads to a feeling of prosperity in the family. Production is done in harmony with \nnature, and hence, this also leads to co-existence with nature.  \nExchange - Storage: Exchange (vinimaya) refers to the exchange of physical facilities between the \nmembers of the society, while storage (kosa) refers to the storage of physical facilities that is left \nafter fulfilling the needs of the family. We can now see how these five di mensions of humanistic \nsociety are able to ensure the human goal. \n \n  \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-III Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \n6. Critically examine the state of society today in terms of \nfulfilment of comprehensive human goal. 10 CO3 PO8 L3 \nAnswer: \nTo facilitate the fulfilment of the basic aspirations of all human beings in the society, the following \ncomprehensive human goal needs to be understood. Today the state of society in terms of this \ncomprehensive human goal is:  \nRight understanding in individual: We are talking about information and skills, but we are ignoring \nthe need of right understanding, we are ignoring the need to understand happiness correctly. We \nare ignoring the need to understand and be in relationship.  \nProsperity in families: We are not able to see that the needs of physical facilities is limited and \nthat, we can have more than what we need. We are only talking about how to generate wealth. We \nseem to have forgotten that the need to have wealth relates to the need to keep the body healthy \nand use it for the right purpose and not for maximizing accumulation for the purpose of sensory \nenjoyment.  \nFearlessness (trust) in society: In place of working for fearlessness, we are working for strategic \npower. In the name of defence, we are misusing the valuable resources of nature to make weapons \nand ammunitions. We are becoming increasingly more fearful of each other, so most of the \ncountries in the world are busy preparing for war, in the hope that more and more competence for \nwar will lead to peace.  \nCo-existence with nature:  Instead of co -existing we are busy figuring out better ways to exploit \nnature. We have tended to assume that the goal of our technological development is to get victory \nover nature, to subjugate the entities in nature and to disrupt nature's cycle, in pur suance of our \nwhims and fancies. We even have disregarded the truth that nature is our basic support systems \nand disturbing its balance will result in our own destruction \n7. How can we move towards the universal human order? 10 CO3 PO8 L3 \nAnswer: \nThe sarvabhaum vyawastha  (Universal Human Order) is the state of realizing the freedom of \nindividual in context of this universe. The respect towards mankind and nature is must to establish \nthe universal order. Having understood the comprehensive human goal, we are able to be in \nharmony not only with human beings, but also with the rest of nature. We are able to see that we \nare related to every unit in the nature and ensure mutual fulfilment in that relationship. Working on \nthe five dimensions of human endeavour in the light of right understanding, we are able to work for \nan orderly living of the human society, whose foundational unit is the family and the final destination \nis the world family.  \nUniversal Human Order (Sarvabhauma Vyavastha)  - feeling of being related to every unit \nincluding human beings and other entities of nature.  \nUndivided society (Akhanda samaja) - feeling of being related to every human being. An undivided \nhuman centric society is one of the higher human goals. Akhand samaj is the state of the society \nwhere all people of different religion and thought process live together and work towards \nbetterment of the society. Three activities can be performed to send the message of a holistic \nsociety:  \n1. Educating society through workshops, seminars and street plays:  this is about organizing \nworkshops, seminars and street plays at various levels in society. The activity may be carried out by \nN.G.O.'s but must receive the support of government organizations. These activities can be \nUNIVERSAL HUMAN VALUES (23AHM9905)  \nUNIT-III Question Bank with Answers  \nBy Meenu Sri Priya \nDepartment of Civil Engineering \n \ncategorized into three types which include Knowing the self, Knowing the existence on basis of self, \nKnowing the definite human conduct which is contribution of self in existence.  \n2. Value education in educational institutions: value education should be introduced in current \neducation system at all levels - primary school, secondary school, senior secondary school as well \nas college level.  \n3. Helping to apply values to the real world:  organizations - both government and non -\ngovernment should open up counselling centres which can help their employees or general public \nto apply values to real life situations. It is about realizing the alternatives in life. Various individuals \nare on the ",
+      "summary": "Weak Match (13.9%) for Data Analyst & BI Specialist. Matched 0/7 required skills and 0/6 preferred skills with 0 yrs estimated experience and Bachelor education.",
+      "years_experience": 0.0,
+      "education_level": "Bachelor",
+      "skills": [
+        "Express.js",
+        "React",
+        "TypeScript"
+      ],
+      "matched_required": [],
+      "missing_required": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Statistics",
+        "Data Modeling"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Pandas",
+        "dbt",
+        "Snowflake",
+        "ETL",
+        "Stakeholder Management",
+        "Looker"
+      ],
+      "scores": {
+        "overall": 13.9,
+        "skills": 0.0,
+        "semantic": 13.8,
+        "experience": 0.0,
+        "education": 95.0,
+        "quality": 39.0,
+        "edu_quality": 69.8
+      },
+      "fit_label": "Weak Match",
+      "strengths": [
+        "Education requirement satisfied (Bachelor).",
+        "Uses strong action-oriented language across experience."
+      ],
+      "gaps": [
+        "Missing required skills: SQL, Python, Power BI, Tableau, Excel.",
+        "Below experience target (0 yrs detected vs. 2+ yrs required).",
+        "No email address detected in resume.",
+        "Limited quantified achievements (consider adding %, $, or scale metrics)."
+      ],
+      "status": "New",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-22T18:01:24+00:00",
+      "updated_at": "2026-12-22T18:01:24+00:00"
+    }
+  ],
+  "notifications": [
+    {
+      "event_id": "evt_seed_01",
+      "event_type": "high_match_alert",
+      "subject": "[Resume Analyzer] Strong Match Alert: Priya Menon",
+      "message": "Priya Menon scored 94%+ for AI / ML Engineer (NLP & Ranking). Automatic high-match alert triggered for hiring manager review.",
+      "recipient": "hiring-alerts@resume-analyzer.local",
+      "candidate_id": "cand_priya_menon",
+      "job_id": "job_ai_ml",
+      "delivery_mode": "local_simulated",
+      "status": "simulated",
+      "sns_message_id": "sim-msg-8a42c91f",
+      "error_message": "",
+      "created_at": "2026-12-09T11:30:05+00:00"
+    },
+    {
+      "event_id": "evt_seed_02",
+      "event_type": "high_match_alert",
+      "subject": "[Resume Analyzer] Strong Match Alert: Ananya Rao",
+      "message": "Ananya Rao scored strongly for Senior Cloud & Python Engineer (Python, AWS, Flask, DynamoDB, SNS, IAM matched).",
+      "recipient": "hiring-alerts@resume-analyzer.local",
+      "candidate_id": "cand_ananya_rao",
+      "job_id": "job_cloud_py",
+      "delivery_mode": "local_simulated",
+      "status": "simulated",
+      "sns_message_id": "sim-msg-3d19e7b2",
+      "error_message": "",
+      "created_at": "2026-12-10T09:15:08+00:00"
+    },
+    {
+      "event_id": "evt_seed_03",
+      "event_type": "status_change",
+      "subject": "[Resume Analyzer] Interview Scheduled: Marcus Chen",
+      "message": "Candidate Marcus Chen moved to 'Interview' for Senior Cloud & Python Engineer (scheduled 2026-12-26 17:30).",
+      "recipient": "hiring-alerts@resume-analyzer.local",
+      "candidate_id": "cand_marcus_chen",
+      "job_id": "job_cloud_py",
+      "delivery_mode": "local_simulated",
+      "status": "simulated",
+      "sns_message_id": "sim-msg-7c04f1a8",
+      "error_message": "",
+      "created_at": "2026-12-12T08:10:00+00:00"
+    },
+    {
+      "event_id": "evt_seed_04",
+      "event_type": "status_change",
+      "subject": "[Resume Analyzer] Offer Stage: Priya Menon",
+      "message": "Candidate Priya Menon was moved to 'Offer' stage for AI / ML Engineer (NLP & Ranking).",
+      "recipient": "hiring-alerts@resume-analyzer.local",
+      "candidate_id": "cand_priya_menon",
+      "job_id": "job_ai_ml",
+      "delivery_mode": "local_simulated",
+      "status": "simulated",
+      "sns_message_id": "sim-msg-b52e19c0",
+      "error_message": "",
+      "created_at": "2026-12-21T16:46:00+00:00"
+    }
+  ]
+}

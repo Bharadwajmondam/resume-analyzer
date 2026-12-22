@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Resume Analyzer</title>
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/logo.jpg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Brand Panel -->
+    <aside class="auth-brand-panel">
+      <a href="{{ url_for('page_dashboard') }}" class="auth-brand-link">
+        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Resume Analyzer Logo" />
+        <div>
+          <div class="name">Resume Analyzer</div>
+          <div class="tag">AI Candidate Ranking &amp; Filtering</div>
+        </div>
+      </a>
+
+      <div class="auth-brand-body">
+        <h1>Create your recruiter workspace.</h1>
+        <p>Register in seconds to get a private Firestore profile and securely sync your recruiting checklists and notes across every device you sign in from.</p>
+        <img src="{{ url_for('static', filename='images/hero-analyzer.jpg') }}" alt="Resume Analyzer illustration" class="auth-hero-img" />
+        <ul class="auth-highlights">
+          <li><span class="auth-check-dot">&#10003;</span><span>Instant profile creation under <code>users/{uid}</code></span></li>
+          <li><span class="auth-check-dot">&#10003;</span><span>Email/Password or one-click Google sign-up</span></li>
+          <li><span class="auth-check-dot">&#10003;</span><span>Strict owner-only Firestore access rules</span></li>
+        </ul>
+      </div>
+
+      <div class="auth-brand-footer">
+        Resume Analyzer &bull; Real Firebase Authentication &amp; Cloud Firestore
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <div class="mobile-auth-brand">
+          <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo" />
+          <strong style="font-size:16px;">Resume Analyzer</strong>
+        </div>
+
+        <a href="{{ url_for('page_dashboard') }}" class="auth-back-home">&larr; Back to Resume Analyzer</a>
+
+        <div class="auth-card-header">
+          <h2>Create your account</h2>
+          <p>Start using Resume Analyzer with secure Firebase authentication.</p>
+        </div>
+
+        <div id="signupAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+        <form id="signupForm" novalidate>
+          <div class="auth-field">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" class="input auth-input-plain" required autocomplete="name" placeholder="e.g., Priya Nair" />
+          </div>
+
+          <div class="auth-field">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" class="input auth-input-plain" required autocomplete="email" placeholder="you@company.com" />
+          </div>
+
+          <div class="auth-field">
+            <label for="signupPassword">Password</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="signupPassword" class="input" required autocomplete="new-password" minlength="6" placeholder="At least 6 characters" />
+              <button type="button" class="pw-toggle" data-target="signupPassword" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="pw-strength" aria-hidden="true"><div class="pw-strength-bar" id="pwStrengthBar"></div></div>
+          </div>
+
+          <div class="auth-field">
+            <label for="signupConfirm">Confirm Password</label>
+            <div class="auth-input-wrap">
+              <input type="password" id="signupConfirm" class="input" required autocomplete="new-password" minlength="6" placeholder="Re-enter your password" />
+              <button type="button" class="pw-toggle" data-target="signupConfirm" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="btnSignupSubmit" style="margin-top:6px;">Create Account</button>
+        </form>
+
+        <div class="auth-divider">or</div>
+
+        <button type="button" class="btn btn-google" id="btnGoogleSignup">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p class="auth-switch">
+          Already have an account? <a href="{{ url_for('page_login') }}" class="auth-link">Login</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initSignupPage } from "{{ url_for('static', filename='js/auth-pages.js') }}";
+    initSignupPage();
+  </script>
+</body>
+</html>

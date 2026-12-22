@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Candidates{% endblock %}
+{% block page_heading %}Ranked Candidates &amp; Filtering{% endblock %}
+
+{% block content %}
+<section class="card mb-4">
+  <div class="card-body">
+    <div class="filter-bar">
+      <div class="form-group">
+        <label for="filterSearch">Search</label>
+        <input type="text" id="filterSearch" class="input" placeholder="Name, email, skill, role..." />
+      </div>
+      <div class="form-group">
+        <label for="filterJob">Job Description</label>
+        <select id="filterJob" class="select">
+          <option value="all">All Roles</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterStatus">Pipeline Status</label>
+        <select id="filterStatus" class="select">
+          <option value="all">All Statuses</option>
+          <option value="New">New</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterEducation">Min Education</label>
+        <select id="filterEducation" class="select">
+          <option value="all">Any Education</option>
+          <option value="Bachelor">Bachelor's+</option>
+          <option value="Master">Master's+</option>
+          <option value="PhD">PhD</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterSort">Sort By</label>
+        <select id="filterSort" class="select">
+          <option value="score:desc">AI Score (High &rarr; Low)</option>
+          <option value="score:asc">AI Score (Low &rarr; High)</option>
+          <option value="skills:desc">Skills Match (High &rarr; Low)</option>
+          <option value="experience:desc">Experience (Most First)</option>
+          <option value="date:desc">Newest Uploaded</option>
+          <option value="name:asc">Name (A &rarr; Z)</option>
+        </select>
+      </div>
+      <div>
+        <button type="button" class="btn btn-secondary" id="btnResetFilters">Reset</button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between flex-wrap gap-3 mt-4">
+      <div class="flex items-center flex-wrap gap-3">
+        <div class="flex items-center gap-2">
+          <label for="filterMinScore" style="margin:0; white-space:nowrap;">Min Score: <strong id="minScoreVal">0%</strong></label>
+          <input type="range" id="filterMinScore" min="0" max="95" step="5" value="0" />
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="filterMinExp" style="margin:0; white-space:nowrap;">Min Exp:</label>
+          <input type="number" id="filterMinExp" class="input" style="width:76px; padding:5px 8px;" min="0" max="25" step="0.5" value="0" />
+          <span class="text-sm text-muted">yrs</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="filterSkill" style="margin:0; white-space:nowrap;">Skill:</label>
+          <input type="text" id="filterSkill" class="input" style="width:165px; padding:5px 8px;" placeholder="e.g. AWS, Python" list="skillsDatalist" />
+          <datalist id="skillsDatalist"></datalist>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" id="viewTableBtn">Table</button>
+          <button type="button" class="tab-btn" id="viewCardsBtn">Cards</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnExportCsv">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bulk-bar" id="bulkBar">
+  <span class="fw-600"><span id="bulkCount">0</span> candidate(s) selected</span>
+  <div class="flex items-center gap-2 flex-wrap">
+    <button type="button" class="btn btn-primary btn-sm" data-bulk="shortlist">Shortlist</button>
+    <button type="button" class="btn btn-teal btn-sm" data-bulk="interview">Move to Interview</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="btnCompareSelected">Compare (2–4)</button>
+    <button type="button" class="btn btn-danger btn-sm" data-bulk="reject">Reject</button>
+    <button type="button" class="btn btn-ghost btn-sm" data-bulk="delete">Delete</button>
+  </div>
+</div>
+
+<section class="card" id="candidatesTableCard">
+  <div class="card-header">
+    <div class="text-sm text-muted">Showing <strong id="candResultCount" style="color:var(--text);">0</strong> of <span id="candTotalCount">0</span> candidates</div>
+    <a href="{{ url_for('page_analyze') }}" class="btn btn-primary btn-sm">+ Upload More</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:40px;"><input type="checkbox" id="selectAllCandidates" aria-label="Select all candidates" /></th>
+          <th>Rank / Candidate</th>
+          <th>Target Role</th>
+          <th>AI Score</th>
+          <th>Skills Fit</th>
+          <th>Exp / Edu</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="candidatesTableBody">
+        <tr><td colspan="8" class="text-muted">Loading candidates...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="candidatesCardsGrid" class="candidate-cards-grid" style="display:none;"></section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.ResumeAnalyzer && window.ResumeAnalyzer.initCandidatesPage) {
+      window.ResumeAnalyzer.initCandidatesPage();
+    }
+  });
+</script>
+{% endblock %}

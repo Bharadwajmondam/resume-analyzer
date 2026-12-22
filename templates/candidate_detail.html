@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}{{ candidate.name }}{% endblock %}
+{% block page_heading %}Candidate AI Scorecard{% endblock %}
+
+{% block content %}
+<div class="mb-3 flex items-center justify-between flex-wrap gap-2">
+  <a href="{{ url_for('page_candidates') }}" class="btn btn-ghost btn-sm">&larr; Back to Ranked Candidates</a>
+  <div class="flex items-center gap-2">
+    <a href="{{ url_for('page_compare') }}?ids={{ candidate.candidate_id }}" class="btn btn-secondary btn-sm">Compare with Others</a>
+    <button type="button" class="btn btn-danger btn-sm" id="btnDeleteCandidate" data-id="{{ candidate.candidate_id }}">Delete Candidate</button>
+  </div>
+</div>
+
+<!-- Header Summary Card -->
+<section class="card mb-4">
+  <div class="card-body flex items-center justify-between flex-wrap gap-3">
+    <div class="flex items-center gap-3" style="gap:20px; flex-wrap:wrap;">
+      <div id="detailScoreRing" data-score="{{ candidate.scores.overall }}"></div>
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 style="margin:0; font-size:22px; font-weight:800; letter-spacing:-0.02em;">{{ candidate.name }}</h2>
+          <span class="badge badge-{{ candidate.status|lower }}" id="detailStatusBadge">{{ candidate.status }}</span>
+          <span class="chip">{{ candidate.fit_label }}</span>
+        </div>
+        <div class="text-muted mt-1" style="margin-top:4px;">
+          Role: <strong style="color:var(--text);">{{ candidate.job_title }}</strong>
+          {% if candidate.location %} &bull; {{ candidate.location }}{% endif %}
+          &bull; {{ candidate.years_experience }} yrs exp &bull; {{ candidate.education_level }}
+        </div>
+        <div class="flex items-center flex-wrap gap-3 text-sm mt-2" style="margin-top:8px;">
+          {% if candidate.email %}<span>{{ candidate.email }}</span>{% endif %}
+          {% if candidate.phone %}<span>&bull; {{ candidate.phone }}</span>{% endif %}
+          {% if candidate.linkedin %}<a href="{{ candidate.linkedin }}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">LinkedIn &#8599;</a>{% endif %}
+          {% if candidate.github %}<a href="{{ candidate.github }}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">GitHub &#8599;</a>{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div style="min-width:260px;">
+      <label class="text-sm" style="display:block; margin-bottom:6px;">Pipeline Stage (triggers SNS alert)</label>
+      <div class="status-stepper" id="statusStepper" data-candidate-id="{{ candidate.candidate_id }}" data-current-status="{{ candidate.status }}">
+        {% for st in valid_statuses %}
+          <button
+            type="button"
+            class="step-btn {% if st == candidate.status %}{% if st == 'Rejected' %}active-reject{% elif st == 'Offer' %}active-offer{% else %}active{% endif %}{% endif %}"
+            data-status="{{ st }}"
+          >{{ st }}</button>
+        {% endfor %}
+      </div>
+      <div class="flex items-center gap-2 mt-3" style="margin-top:10px;">
+        <input type="text" id="interviewDateInput" class="input" style="padding:6px 10px; font-size:12.5px;" placeholder="Interview date e.g. 2026-12-28 14:00" value="{{ candidate.interview_date or '' }}" />
+        <button type="button" class="btn btn-secondary btn-sm" id="btnSaveInterviewDate" data-id="{{ candidate.candidate_id }}">Save</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grid-asymmetric mb-4" style="align-items:start;">
+  <!-- Left Column: Score Breakdown, Skills, Resume -->
+  <div style="display:flex; flex-direction:column; gap:18px;">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Explainable AI Score Breakdown</h3>
+          <p class="card-subtitle">{{ candidate.summary }}</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="bar-row">
+          <div class="bar-label-line"><span>Skills Match (Required &amp; Preferred)</span><span>{{ candidate.scores.skills }}%</span></div>
+          <div class="bar-track"><div class="bar-fill indigo" style="width:{{ candidate.scores.skills }}%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span>Semantic / TF-IDF Job Fit</span><span>{{ candidate.scores.semantic }}%</span></div>
+          <div class="bar-track"><div class="bar-fill teal" style="width:{{ candidate.scores.semantic }}%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span>Experience Alignment ({{ candidate.years_experience }} yrs)</span><span>{{ candidate.scores.experience }}%</span></div>
+          <div class="bar-track"><div class="bar-fill emerald" style="width:{{ candidate.scores.experience }}%;"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-line"><span>Education ({{ candidate.education_level }}) &amp; Resume Quality</span><span>{{ candidate.scores.edu_quality }}%</span></div>
+          <div class="bar-track"><div class="bar-fill amber" style="width:{{ candidate.scores.edu_quality }}%;"></div></div>
+        </div>
+
+        <div class="grid-2 mt-4">
+          <div>
+            <h4 style="margin:0 0 8px; font-size:13px; color:#047857;">Key Strengths</h4>
+            <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--text-secondary);">
+              {% for s in candidate.strengths %}
+                <li style="margin-bottom:4px;">{{ s }}</li>
+              {% else %}
+                <li class="text-muted">No major strengths highlighted.</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div>
+            <h4 style="margin:0 0 8px; font-size:13px; color:#b91c1c;">Gaps &amp; Watchouts</h4>
+            <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--text-secondary);">
+              {% for g in candidate.gaps %}
+                <li style="margin-bottom:4px;">{{ g }}</li>
+              {% else %}
+                <li class="text-muted">No critical gaps detected.</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3 class="card-title">Skills Match Analysis</h3>
+        <span class="text-sm text-muted">{{ candidate.skills|length }} total skills detected</span>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <div class="text-sm fw-600 mb-3" style="margin-bottom:6px;">Matched Required Skills ({{ candidate.matched_required|length }})</div>
+          <div class="chip-list">
+            {% for s in candidate.matched_required %}<span class="chip chip-match">&#10003; {{ s }}</span>{% else %}<span class="text-muted text-sm">None matched</span>{% endfor %}
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="text-sm fw-600 mb-3" style="margin-bottom:6px;">Missing Required Skills ({{ candidate.missing_required|length }})</div>
+          <div class="chip-list">
+            {% for s in candidate.missing_required %}<span class="chip chip-missing">&times; {{ s }}</span>{% else %}<span class="chip chip-match">All required skills covered!</span>{% endfor %}
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="text-sm fw-600 mb-3" style="margin-bottom:6px;">Matched Preferred Skills ({{ candidate.matched_preferred|length }})</div>
+          <div class="chip-list">
+            {% for s in candidate.matched_preferred %}<span class="chip chip-pref">&#9733; {{ s }}</span>{% else %}<span class="text-muted text-sm">None matched</span>{% endfor %}
+          </div>
+        </div>
+        <div>
+          <div class="text-sm fw-600 mb-3" style="margin-bottom:6px;">All Detected Resume Skills</div>
+          <div class="chip-list">
+            {% for s in candidate.skills %}<span class="chip">{{ s }}</span>{% else %}<span class="text-muted text-sm">No taxonomy skills detected</span>{% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Parsed Resume Text</h3>
+          <p class="card-subtitle">File: {{ candidate.filename }} ({{ candidate.file_type|upper }}) &bull; Matched skills highlighted</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="resume-viewer">{{ highlighted_resume|safe }}</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Right Column: Re-Score, Notes, Alert History -->
+  <div style="display:flex; flex-direction:column; gap:18px;">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Re-Evaluate Against Another Role</h3>
+          <p class="card-subtitle">Test fit for a different opening or reassign</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="form-group mb-3">
+          <label for="rescoreJobSelect">Target Role</label>
+          <select id="rescoreJobSelect" class="select">
+            {% for j in jobs %}
+              <option value="{{ j.job_id }}" {% if j.job_id == candidate.job_id %}selected{% endif %}>{{ j.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnPreviewRescore" data-id="{{ candidate.candidate_id }}">Preview Score</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnReassignRescore" data-id="{{ candidate.candidate_id }}">Re-assign &amp; Save</button>
+        </div>
+        <div id="rescorePreviewOutput" class="mt-4" style="display:none;"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3 class="card-title">Recruiter Notes</h3>
+      </div>
+      <div class="card-body">
+        <form id="noteForm" data-id="{{ candidate.candidate_id }}" class="mb-4">
+          <div class="form-group mb-3" style="margin-bottom:8px;">
+            <input type="text" id="noteAuthor" class="input" placeholder="Your name / role (e.g. Hiring Manager)" value="Recruiter" />
+          </div>
+          <div class="form-group mb-3" style="margin-bottom:8px;">
+            <textarea id="noteText" class="textarea" rows="3" required placeholder="Add screening observations or interview feedback..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Add Note</button>
+        </form>
+        <div id="notesList">
+          {% for n in candidate.notes %}
+            <div style="border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px; background:#fafbfc;">
+              <div class="flex items-center justify-between text-sm">
+                <strong>{{ n.author }}</strong>
+                <button type="button" class="btn btn-ghost btn-sm btn-del-note" data-note-id="{{ n.note_id }}" style="padding:2px 6px;">&times;</button>
+              </div>
+              <p style="margin:4px 0; font-size:13px;">{{ n.text }}</p>
+              <div class="text-muted" style="font-size:11px;">{{ n.created_at[:19].replace('T', ' ') }} UTC</div>
+            </div>
+          {% else %}
+            <p class="text-muted text-sm" id="noNotesMsg" style="margin:0;">No recruiter notes added yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3 class="card-title">Candidate SNS Alert History</h3>
+      </div>
+      <div class="notif-list" id="candidateNotifsList">
+        <div class="card-body text-muted text-sm">Loading alert history...</div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.ResumeAnalyzer && window.ResumeAnalyzer.initCandidateDetailPage) {
+      window.ResumeAnalyzer.initCandidateDetailPage("{{ candidate.candidate_id }}");
+    }
+  });
+</script>
+{% endblock %}

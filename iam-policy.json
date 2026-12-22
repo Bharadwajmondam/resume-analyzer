@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ResumeAnalyzerDynamoDBAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/resume-analyzer-jobs",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/resume-analyzer-candidates",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/resume-analyzer-candidates/index/CandidateIdIndex",
+        "arn:aws:dynamodb:<AWS_REGION>:<ACCOUNT_ID>:table/resume-analyzer-notifications"
+      ]
+    },
+    {
+      "Sid": "ResumeAnalyzerSNSPublish",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:<AWS_REGION>:<ACCOUNT_ID>:resume-analyzer-alerts"
+    },
+    {
+      "Sid": "ResumeAnalyzerCallerIdentity",
+      "Effect": "Allow",
+      "Action": [
+        "sts:GetCallerIdentity"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

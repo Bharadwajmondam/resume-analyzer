@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block page_heading %}My Account Dashboard{% endblock %}
+
+{% block content %}
+<div id="authGuardLoader" class="auth-guard-screen">
+  <span class="spinner spinner-dark" style="width:28px;height:28px;border-width:3px;"></span>
+  <div class="text-sm">Verifying Firebase authentication session...</div>
+</div>
+
+<div id="protectedDashboardContent" style="display:none;">
+  <div id="dashboardAlert" class="auth-alert" role="alert"></div>
+
+  <!-- User Profile Header Card -->
+  <section class="card mb-4">
+    <div class="card-body profile-hero">
+      <div class="profile-identity">
+        <div id="profileAvatarContainer"></div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 id="profileName" style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.02em;">Loading...</h2>
+            <span class="badge badge-sent">Authenticated</span>
+          </div>
+          <div id="profileEmail" class="text-muted" style="margin-top:3px;"></div>
+          <div class="text-sm text-muted" style="margin-top:6px;">
+            Firestore Document: <code id="profilePathLabel">users/—</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <a href="{{ url_for('page_analyze') }}" class="btn btn-primary btn-sm">Analyze Resumes</a>
+        <a href="{{ url_for('page_candidates') }}" class="btn btn-secondary btn-sm">View Candidates</a>
+        <button type="button" class="btn btn-danger btn-sm" id="btnDashboardLogout">Logout</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid-asymmetric" style="align-items:start;">
+    <!-- Cross-Device Firestore Personal Workspace -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">My Cloud Firestore Recruiting Notes</h3>
+          <p class="card-subtitle">Stored privately under <code>users/{uid}/saved_items</code> &bull; Syncs across devices</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="firestoreItemForm" class="flex items-center gap-2 flex-wrap mb-4">
+          <input type="text" id="fsItemTitle" class="input" style="flex:1;min-width:200px;" required placeholder="e.g., Follow up with Ananya Rao on system design round..." />
+          <select id="fsItemCategory" class="select" style="width:auto;">
+            <option value="Follow-Up">Follow-Up</option>
+            <option value="Screening Note">Screening Note</option>
+            <option value="Interview Prep">Interview Prep</option>
+            <option value="Hiring Checklist">Hiring Checklist</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Save to Firestore</button>
+        </form>
+
+        <div id="firestoreItemsList">
+          <div class="text-muted text-sm">Loading your saved items from Cloud Firestore...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Firestore Account Metadata & Editable Profile -->
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">Account Details (Cloud Firestore)</h3>
+        </div>
+        <div class="card-body">
+          <div class="profile-meta-grid">
+            <div class="profile-meta-item">
+              <div class="profile-meta-label">Sign-in Provider</div>
+              <div class="profile-meta-value" id="profileProvider">—</div>
+            </div>
+            <div class="profile-meta-item">
+              <div class="profile-meta-label">Firebase UID</div>
+              <div class="profile-meta-value" id="profileUid" style="font-size:12px;">—</div>
+            </div>
+            <div class="profile-meta-item">
+              <div class="profile-meta-label">Account Created</div>
+              <div class="profile-meta-value" id="profileCreatedAt" style="font-size:12.5px;">—</div>
+            </div>
+            <div class="profile-meta-item">
+              <div class="profile-meta-label">Last Sign-In</div>
+              <div class="profile-meta-value" id="profileLastLogin" style="font-size:12.5px;">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Update Profile</h3>
+            <p class="card-subtitle">Saved using <code>setDoc(..., { merge: true })</code></p>
+          </div>
+        </div>
+        <form id="profileUpdateForm" class="card-body">
+          <div class="form-group mb-3">
+            <label for="editDisplayName">Full Name</label>
+            <input type="text" id="editDisplayName" class="input" required />
+          </div>
+          <div class="form-group mb-3">
+            <label for="editRoleTitle">Role / Title</label>
+            <input type="text" id="editRoleTitle" class="input" placeholder="e.g., Technical Recruiter" />
+          </div>
+          <div class="form-group mb-3">
+            <label for="editDepartment">Department</label>
+            <input type="text" id="editDepartment" class="input" placeholder="e.g., Talent Acquisition" />
+          </div>
+          <button type="submit" class="btn btn-teal btn-sm">Save Profile Changes</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+  import { initUserDashboardPage } from "{{ url_for('static', filename='js/auth-pages.js') }}";
+  initUserDashboardPage();
+</script>
+{% endblock %}

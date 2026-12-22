@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}SNS & AWS Status{% endblock %}
+{% block page_heading %}Amazon SNS Alerts &amp; AWS Readiness{% endblock %}
+
+{% block content %}
+<div id="awsModeBanner" class="alert-banner info">Checking AWS runtime configuration...</div>
+
+<div class="grid-2 mb-4" style="align-items:start;">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Cloud Infrastructure Status</h3>
+        <p class="card-subtitle">Boto3 default credential chain &bull; Zero hardcoded keys</p>
+      </div>
+      <span class="badge {{ 'badge-sent' if active_mode == 'aws' else 'badge-simulated' }}" id="awsStatusBadge">
+        {{ 'AWS LIVE' if active_mode == 'aws' else 'DEMO MODE' }}
+      </span>
+    </div>
+    <div class="card-body" id="awsStatusDetails">
+      <div class="text-muted text-sm">Loading infrastructure diagnostics...</div>
+    </div>
+  </section>
+
+  <div style="display:flex; flex-direction:column; gap:18px;">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Alert Automation Settings</h3>
+          <p class="card-subtitle">Configure when high-match SNS notifications fire automatically</p>
+        </div>
+      </div>
+      <form id="settingsForm" class="card-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="settingThreshold">High-Match Alert Threshold (%)</label>
+            <input type="number" id="settingThreshold" class="input" min="0" max="100" value="78" />
+          </div>
+          <div class="form-group">
+            <label for="settingRecipient">Notification Recipient Label</label>
+            <input type="text" id="settingRecipient" class="input" placeholder="hiring-alerts@company.com" />
+          </div>
+          <div class="form-group full">
+            <label class="flex items-center gap-2" style="cursor:pointer;">
+              <input type="checkbox" id="settingAutoEnabled" checked />
+              <span>Automatically trigger SNS alert when a resume meets or exceeds threshold</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm mt-3" style="margin-top:10px;">Save Alert Settings</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Send Test Notification</h3>
+          <p class="card-subtitle">Verify Amazon SNS publishing or local simulation logging</p>
+        </div>
+      </div>
+      <form id="testNotifForm" class="card-body">
+        <div class="form-group mb-3">
+          <label for="testNotifSubject">Subject</label>
+          <input type="text" id="testNotifSubject" class="input" value="Hiring Pipeline Alert Check" />
+        </div>
+        <div class="form-group mb-3">
+          <label for="testNotifMessage">Message</label>
+          <textarea id="testNotifMessage" class="textarea" rows="2">Test notification from Resume Analyzer confirming SNS event delivery pipeline.</textarea>
+        </div>
+        <button type="submit" class="btn btn-teal btn-sm" id="btnSendTestNotif">Send Test Alert</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Notification Event Log</h3>
+      <p class="card-subtitle">Persistent history of candidate alerts, status changes, and job events</p>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap">
+      <select id="notifFilterType" class="select" style="width:auto; padding:6px 10px;">
+        <option value="all">All Event Types</option>
+        <option value="high_match_alert">High-Match Alert</option>
+        <option value="status_change">Status Change</option>
+        <option value="bulk_status_change">Bulk Update</option>
+        <option value="job_created">Job Created</option>
+        <option value="test_notification">Test Notification</option>
+      </select>
+      <select id="notifFilterStatus" class="select" style="width:auto; padding:6px 10px;">
+        <option value="all">All Statuses</option>
+        <option value="sent">Sent (AWS SNS)</option>
+        <option value="simulated">Simulated (Demo)</option>
+        <option value="failed">Failed</option>
+      </select>
+    </div>
+  </div>
+  <div class="notif-list" id="notificationsLogList">
+    <div class="card-body text-muted text-sm">Loading notification log...</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.ResumeAnalyzer && window.ResumeAnalyzer.initNotificationsPage) {
+      window.ResumeAnalyzer.initNotificationsPage();
+    }
+  });
+</script>
+{% endblock %}

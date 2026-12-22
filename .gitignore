@@ -1,0 +1,19 @@
+# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables (never commit real environment overrides)
+.env
+
+# Runtime uploads and local temp files
+instance/uploads/
+*.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

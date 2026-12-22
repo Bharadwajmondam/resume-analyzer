@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_heading %}Talent Ranking Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <div>
+    <div class="hero-eyebrow">AI-Powered Screening &bull; AWS Ready</div>
+    <h2 class="hero-title">Screen, Rank &amp; Shortlist Top Talent in Seconds</h2>
+    <p class="hero-desc">
+      Upload PDF, DOCX, or TXT resumes against any job description. Our explainable NLP engine scores skills, semantic fit, experience, and education while dispatching real-time Amazon SNS hiring alerts.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('page_analyze') }}" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Upload &amp; Rank Resumes</span>
+      </a>
+      <a href="{{ url_for('page_candidates') }}" class="btn btn-secondary">View Ranked Pool</a>
+      <a href="{{ url_for('page_jobs') }}" class="btn btn-ghost">Manage Jobs</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="{{ url_for('static', filename='images/hero-analyzer.jpg') }}" alt="AI Resume Analyzer visualization" />
+  </div>
+</section>
+
+<section class="kpi-grid" id="dashboardKpis">
+  <div class="kpi-card">
+    <div>
+      <div class="kpi-label">Total Resumes Analyzed</div>
+      <div class="kpi-value" id="kpiTotalCandidates">—</div>
+      <div class="kpi-meta" id="kpiStrongMatches">Loading...</div>
+    </div>
+    <div class="kpi-icon indigo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <div>
+      <div class="kpi-label">Active Job Openings</div>
+      <div class="kpi-value" id="kpiOpenJobs">—</div>
+      <div class="kpi-meta" id="kpiTotalJobs">Loading...</div>
+    </div>
+    <div class="kpi-icon teal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <div>
+      <div class="kpi-label">Average AI Match Score</div>
+      <div class="kpi-value" id="kpiAvgScore">—</div>
+      <div class="kpi-meta">Weighted across all criteria</div>
+    </div>
+    <div class="kpi-icon emerald">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+  </div>
+
+  <div class="kpi-card">
+    <div>
+      <div class="kpi-label">Shortlisted &amp; Beyond</div>
+      <div class="kpi-value" id="kpiShortlisted">—</div>
+      <div class="kpi-meta" id="kpiNotifMeta">SNS alerts tracking</div>
+    </div>
+    <div class="kpi-icon amber">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="grid-asymmetric mb-5">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Score Distribution</h3>
+        <p class="card-subtitle">How evaluated candidates cluster across match score bands</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="dist-chart" id="scoreDistChart">
+        <div class="text-muted text-sm">Loading score chart...</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Hiring Pipeline Funnel</h3>
+        <p class="card-subtitle">Current candidate count per workflow stage</p>
+      </div>
+      <a href="{{ url_for('page_candidates') }}" class="btn btn-ghost btn-sm">Open Pool</a>
+    </div>
+    <div class="card-body" id="pipelineFunnel">
+      <div class="text-muted text-sm">Loading pipeline...</div>
+    </div>
+  </section>
+</div>
+
+<div class="grid-asymmetric mb-5">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Top Ranked Candidates</h3>
+        <p class="card-subtitle">Highest scoring profiles across active roles</p>
+      </div>
+      <a href="{{ url_for('page_candidates') }}" class="btn btn-secondary btn-sm">View All</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Role</th>
+            <th>Score</th>
+            <th>Req. Skills</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="topCandidatesBody">
+          <tr><td colspan="5" class="text-muted">Loading candidates...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Recent SNS Alerts</h3>
+        <p class="card-subtitle">{{ 'Published via Amazon SNS' if active_mode == 'aws' else 'Local SNS simulation log' }}</p>
+      </div>
+      <a href="{{ url_for('page_notifications') }}" class="btn btn-ghost btn-sm">All Alerts</a>
+    </div>
+    <div class="notif-list" id="recentNotificationsList">
+      <div class="card-body text-muted text-sm">Loading notifications...</div>
+    </div>
+  </section>
+</div>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Job Openings Overview</h3>
+        <p class="card-subtitle">Candidate volume and average fit by role</p>
+      </div>
+      <a href="{{ url_for('page_jobs') }}" class="btn btn-secondary btn-sm">Manage Roles</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Candidates</th>
+            <th>Avg Score</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="dashboardJobsBody">
+          <tr><td colspan="4" class="text-muted">Loading jobs...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h3 class="card-title">Top Detected Skills in Pool</h3>
+        <p class="card-subtitle">Most frequent verified competencies across uploaded resumes</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chip-list" id="topSkillsCloud">
+        <span class="text-muted text-sm">Loading skills...</span>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.ResumeAnalyzer && window.ResumeAnalyzer.initDashboard) {
+      window.ResumeAnalyzer.initDashboard();
+    }
+  });
+</script>
+{% endblock %}

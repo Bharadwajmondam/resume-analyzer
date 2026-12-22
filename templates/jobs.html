@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Job Descriptions{% endblock %}
+{% block page_heading %}Job Descriptions &amp; Scoring Criteria{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+  <div>
+    <p class="text-muted" style="margin:0;">Define target roles, required/preferred skills, and custom AI ranking weights. Updating a job automatically re-scores linked candidates.</p>
+  </div>
+  <button type="button" class="btn btn-primary" id="btnNewJob">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+    <span>Create Job Description</span>
+  </button>
+</div>
+
+<div class="grid-2" id="jobsGrid">
+  <div class="card"><div class="card-body text-muted">Loading job descriptions...</div></div>
+</div>
+
+<!-- Create / Edit Job Modal -->
+<div class="modal-overlay" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="jobModalTitle">Create Job Description</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnCloseJobModal" aria-label="Close modal">&times;</button>
+    </div>
+    <form id="jobForm">
+      <input type="hidden" id="jobIdInput" />
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="jobTitle">Job Title *</label>
+            <input type="text" id="jobTitle" class="input" required placeholder="e.g., Senior Cloud & Python Engineer" />
+          </div>
+          <div class="form-group">
+            <label for="jobDepartment">Department</label>
+            <input type="text" id="jobDepartment" class="input" placeholder="e.g., Platform Engineering" />
+          </div>
+          <div class="form-group">
+            <label for="jobLocation">Location</label>
+            <input type="text" id="jobLocation" class="input" placeholder="e.g., Remote / Hybrid" />
+          </div>
+          <div class="form-group">
+            <label for="jobEmploymentType">Employment Type</label>
+            <select id="jobEmploymentType" class="select">
+              <option value="Full-Time">Full-Time</option>
+              <option value="Contract">Contract</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobSalary">Salary Range</label>
+            <input type="text" id="jobSalary" class="input" placeholder="e.g., $120k - $155k" />
+          </div>
+          <div class="form-group">
+            <label for="jobMinExp">Minimum Experience (Years)</label>
+            <input type="number" id="jobMinExp" class="input" min="0" max="25" step="0.5" value="2" />
+          </div>
+          <div class="form-group">
+            <label for="jobEducation">Minimum Education</label>
+            <select id="jobEducation" class="select">
+              <option value="None">Any / Not Specified</option>
+              <option value="High School">High School</option>
+              <option value="Associate">Associate</option>
+              <option value="Bachelor" selected>Bachelor's</option>
+              <option value="Master">Master's</option>
+              <option value="PhD">PhD</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jobStatus">Status</label>
+            <select id="jobStatus" class="select">
+              <option value="Open">Open</option>
+              <option value="Paused">Paused</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="reqSkillInput">Required Skills (press Enter or comma to add)</label>
+            <div class="tag-input-box" id="reqSkillsBox">
+              <input type="text" id="reqSkillInput" placeholder="Add skill e.g. Python, AWS, DynamoDB..." />
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="prefSkillInput">Preferred / Bonus Skills (press Enter or comma to add)</label>
+            <div class="tag-input-box" id="prefSkillsBox">
+              <input type="text" id="prefSkillInput" placeholder="Add bonus skill e.g. Terraform, Docker..." />
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="jobDescription">Full Job Description *</label>
+            <textarea id="jobDescription" class="textarea" rows="5" required placeholder="Describe responsibilities, technical stack, and key qualifications..."></textarea>
+          </div>
+          <div class="form-group full">
+            <div class="flex items-center justify-between mb-3" style="margin-bottom:4px;">
+              <label style="margin:0;">AI Scoring Weights</label>
+              <span class="badge badge-shortlisted" id="weightSumBadge">Total: 100%</span>
+            </div>
+            <div class="form-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+              <div class="form-group">
+                <label for="wSkills" class="text-sm">Skills %</label>
+                <input type="number" id="wSkills" class="input" min="0" max="100" value="40" />
+              </div>
+              <div class="form-group">
+                <label for="wSemantic" class="text-sm">Semantic %</label>
+                <input type="number" id="wSemantic" class="input" min="0" max="100" value="25" />
+              </div>
+              <div class="form-group">
+                <label for="wExperience" class="text-sm">Experience %</label>
+                <input type="number" id="wExperience" class="input" min="0" max="100" value="20" />
+              </div>
+              <div class="form-group">
+                <label for="wEducation" class="text-sm">Edu &amp; Quality %</label>
+                <input type="number" id="wEducation" class="input" min="0" max="100" value="15" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btnCancelJobModal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="btnSaveJob">Save Job Description</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.ResumeAnalyzer && window.ResumeAnalyzer.initJobsPage) {
+      window.ResumeAnalyzer.initJobsPage();
+    }
+  });
+</script>
+{% endblock %}
