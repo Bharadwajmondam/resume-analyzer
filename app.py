@@ -2083,6 +2083,7 @@ def initialize_backend() -> tuple[LocalDemoStore | AWSDynamoDBStore, Notificatio
 # =============================================================================
 
 app = Flask(__name__)
+if os.environ.get("VERCEL"): app.instance_path = "/tmp"
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-local-resume-analyzer-secret-change-in-prod")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 app.config["JSON_SORT_KEYS"] = False
