@@ -116,7 +116,7 @@
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
   <script type="module">
-    import { initTopbarAuth } from "{{ url_for('static', filename='js/auth-pages.js') }}";
+    import { initTopbarAuth } from "{{ url_for('static', filename='js/auth-pages.js?v=3') }}";
     initTopbarAuth();
   </script>
   {% block scripts %}{% endblock %}
