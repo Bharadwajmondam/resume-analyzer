@@ -1266,6 +1266,68 @@
       "notes": [],
       "created_at": "2026-12-22T18:01:24+00:00",
       "updated_at": "2026-12-22T18:01:24+00:00"
+    },
+    {
+      "candidate_id": "cand_466153ca5e",
+      "job_id": "job_data_bi",
+      "name": "Java Lab",
+      "email": "",
+      "phone": "",
+      "location": "",
+      "linkedin": "",
+      "github": "",
+      "filename": "lab_java.pdf",
+      "file_type": "pdf",
+      "resume_text": "AK23  Object Oriented Programming Through Java Lab\nPage 1\n JAVA LAB\n Simple Descriptions of 20 Programs\n Object Oriented Programming Through Java Laboratory\n Based on the uploaded AK23 Java Lab Manual (23APC0507)\nHow to use these notes\nEach description is written in simple language to help you understand and remember what the program does. The\nquestion numbers are kept as in your earlier list, and the programs are arranged in the guide's order.\nNote: These are descriptions only, not the program code or output.\n\nAK23  Object Oriented Programming Through Java Lab\nPage 2\n PROGRAM DESCRIPTIONS\nQ1. Display default values of primitive data types\nThis program displays the default values of Java's primitive data types. It uses static variables for byte, short, int,\nlong, float, double, char and boolean. Java gives these variables default values automatically, such as 0, 0.0, an\nempty character and false.\nQ3. Quadratic equation and nature of roots\nThis program accepts the values of a, b and c and calculates the discriminant using D = b² − 4ac. If D is greater\nthan zero, the roots are real and unequal. If D is zero, the roots are real and equal. If D is less than zero, the roots\nare imaginary.\nQ14. Binary search\nThis program searches for a number in a sorted list. It checks the middle element and repeatedly reduces the\nsearch area to half. If the number is found, its position is displayed; otherwise, a not-found message is printed.\nQ17. Bubble sort\nThis program arranges the given numbers in ascending order. It compares two neighbouring elements and swaps\nthem when they are in the wrong order. The process is repeated until the list is sorted.\nQ15. StringBuffer delete methods\nThis program demonstrates how to remove characters from a StringBuffer. The delete(start, end) method removes\na range of characters, while deleteCharAt(index) removes one character at a particular position. The changed\nstrings are displayed.\nQ4. Method overloading\nThis program demonstrates method overloading. It defines several methods with the same name, sum(), but with\ndifferent numbers or types of parameters. Java selects the correct method based on the arguments passed.\nQ19. Constructor\nThis program demonstrates a constructor in Java. A constructor has the same name as its class and runs when an\nobject is created. It assigns the given roll number, name and marks to a Student object, which are then displayed.\nQ12. Constructor overloading\nThis program uses two constructors in the Student class. One constructor assigns default student details, while the\nother accepts values from the user. Creating objects with different constructors shows constructor overloading.\nQ5. Single inheritance\nThis program demonstrates single inheritance. The Student class extends the Person class, so Student can use\nthe name and age details of Person. It also adds a roll number and displays all the details.\n\nAK23  Object Oriented Programming Through Java Lab\nPage 3\nQ8. Multilevel inheritance\nThis program demonstrates multilevel inheritance using Person, Employee and Manager classes. Employee\ninherits from Person, and Manager inherits from Employee. Therefore, a Manager object can use details and\nmethods from all three levels.\nQ9. Abstract class to find areas\nThis program uses an abstract class named Shape with an abstract area() method. Circle and Rectangle provide\ntheir own versions of this method. The program creates both shapes and displays their areas.\nQ11. Interface and multiple inheritance\nThis program uses two interfaces, Father and Mother. MyClass implements both interfaces and uses their values\nto calculate total property and average height. It demonstrates how Java can achieve multiple inheritance through\ninterfaces.\nQ13. Runtime polymorphism\nThis program demonstrates runtime polymorphism through method overriding. Dog and Lion override the\nmakeSound() method of Animal. The same Animal reference can refer to different objects, and the method that\nruns depends on the actual object.\nQ7. Exception handling\nThis program demonstrates try, catch and finally blocks. It handles errors such as division by zero and accessing\nan invalid array position. The catch blocks display error messages, and the finally block runs after the try-catch\noperation.\nQ10. Multiple catch clauses\nThis program uses multiple catch blocks to handle different exceptions separately. It demonstrates errors such as\na null reference and an invalid array index. The finally block runs whether an exception occurs or not.\nQ6. User-defined exception\nThis program creates a custom exception named AgeException. The checkAge() method throws it when the age is\nbelow 0 or above 150. The catch block receives the exception and displays its message.\nQ2. Producer-Consumer problem\nThis program demonstrates communication between two threads. The Producer adds numbers to a StringBuffer\nand notifies the Consumer when the work is finished. The Consumer waits for that notification and then displays\nthe collected numbers.\nQ20. Daemon threads\nThis program creates daemon threads that run in the background and print messages at set time intervals. The\nmain thread runs for a limited time. When the main thread finishes and no user threads remain, the daemon\nthreads stop automatically.\n\nAK23  Object Oriented Programming Through Java Lab\nPage 4\nQ18. User-defined packages\nThis program demonstrates how to create and use a user-defined package. The Addition class is placed inside the\npack package. Another class imports Addition, creates its object and calls its sum() method.\nQ16. JDBC database connection\nThis program connects a Java application to a MySQL database using JDBC. It uses DriverManager to establish\nthe connection and a Statement to create a table. If the connection and table creation are successful, confirmation\nmessages are displayed.",
+      "summary": "Weak Match (5.7%) for Data Analyst & BI Specialist. Matched 0/7 required skills and 0/6 preferred skills with 0 yrs estimated experience and unspecified education.",
+      "years_experience": 0.0,
+      "education_level": "None",
+      "skills": [
+        "Java",
+        "MySQL"
+      ],
+      "matched_required": [],
+      "missing_required": [
+        "SQL",
+        "Python",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Statistics",
+        "Data Modeling"
+      ],
+      "matched_preferred": [],
+      "missing_preferred": [
+        "Pandas",
+        "dbt",
+        "Snowflake",
+        "ETL",
+        "Stakeholder Management",
+        "Looker"
+      ],
+      "scores": {
+        "overall": 5.7,
+        "skills": 0.0,
+        "semantic": 2.7,
+        "experience": 0.0,
+        "education": 45.0,
+        "quality": 20.0,
+        "edu_quality": 33.8
+      },
+      "fit_label": "Weak Match",
+      "strengths": [],
+      "gaps": [
+        "Missing required skills: SQL, Python, Power BI, Tableau, Excel.",
+        "Below experience target (0 yrs detected vs. 2+ yrs required).",
+        "Education (None) is below preferred Bachelor level.",
+        "No email address detected in resume.",
+        "Limited quantified achievements (consider adding %, $, or scale metrics)."
+      ],
+      "status": "New",
+      "interview_date": "",
+      "notes": [],
+      "created_at": "2026-12-22T20:34:04+00:00",
+      "updated_at": "2026-12-22T20:34:04+00:00"
     }
   ],
   "notifications": [
