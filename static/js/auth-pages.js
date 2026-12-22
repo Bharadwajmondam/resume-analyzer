@@ -53,7 +53,7 @@ function showConfigWarning(el, fb) {
 
 function bindPasswordToggles() {
   document.querySelectorAll(".pw-toggle").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn?.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.target);
       if (!target) return;
       const show = target.type === "password";
@@ -117,20 +117,20 @@ export async function initLoginPage() {
     showConfigWarning(alertEl, fb);
   });
 
-  btnForgotToggle.addEventListener("click", () => {
+  btnForgotToggle?.addEventListener("click", () => {
     clearAlert(alertEl);
     form.style.display = "none";
     forgotPanel.style.display = "block";
     document.getElementById("resetEmail").value = document.getElementById("loginEmail").value.trim();
   });
 
-  btnCancelForgot.addEventListener("click", () => {
+  btnCancelForgot?.addEventListener("click", () => {
     clearAlert(alertEl);
     forgotPanel.style.display = "none";
     form.style.display = "block";
   });
 
-  form.addEventListener("submit", async (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearAlert(alertEl);
     const email = document.getElementById("loginEmail").value.trim();
@@ -153,7 +153,7 @@ export async function initLoginPage() {
     }
   });
 
-  forgotForm.addEventListener("submit", async (e) => {
+  forgotForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearAlert(alertEl);
     const email = document.getElementById("resetEmail").value.trim();
@@ -178,7 +178,7 @@ export async function initLoginPage() {
     }
   });
 
-  btnGoogle.addEventListener("click", async () => {
+  btnGoogle?.addEventListener("click", async () => {
     clearAlert(alertEl);
     btnGoogle.disabled = true;
     try {
@@ -213,7 +213,7 @@ export async function initSignupPage() {
     showConfigWarning(alertEl, fb);
   });
 
-  pwInput.addEventListener("input", () => {
+  pwInput?.addEventListener("input", () => {
     const val = pwInput.value;
     let score = 0;
     if (val.length >= 6) score += 25;
@@ -225,7 +225,7 @@ export async function initSignupPage() {
     strengthBar.style.background = score >= 75 ? "#10b981" : score >= 45 ? "#f59e0b" : "#ef4444";
   });
 
-  form.addEventListener("submit", async (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearAlert(alertEl);
     const fullName = document.getElementById("signupName").value.trim();
@@ -262,7 +262,7 @@ export async function initSignupPage() {
     }
   });
 
-  btnGoogle.addEventListener("click", async () => {
+  btnGoogle?.addEventListener("click", async () => {
     clearAlert(alertEl);
     btnGoogle.disabled = true;
     try {
@@ -316,7 +316,7 @@ export async function initUserDashboardPage() {
         .join("");
 
       itemsListEl.querySelectorAll(".fs-toggle").forEach((chk) => {
-        chk.addEventListener("change", async () => {
+        chk?.addEventListener("change", async () => {
           try {
             await toggleSavedItem(activeUser.uid, chk.dataset.id, chk.checked);
             refreshSavedItems();
@@ -327,7 +327,7 @@ export async function initUserDashboardPage() {
       });
 
       itemsListEl.querySelectorAll(".fs-delete").forEach((btn) => {
-        btn.addEventListener("click", async () => {
+        btn?.addEventListener("click", async () => {
           try {
             await deleteSavedItem(activeUser.uid, btn.dataset.id);
             refreshSavedItems();
@@ -402,7 +402,7 @@ export async function initUserDashboardPage() {
   });
 
   if (btnLogout) {
-    btnLogout.addEventListener("click", async () => {
+    btnLogout?.addEventListener("click", async () => {
       try {
         await logoutUser();
         window.location.replace("/login");
@@ -413,7 +413,7 @@ export async function initUserDashboardPage() {
   }
 
   if (profileForm) {
-    profileForm.addEventListener("submit", async (e) => {
+    profileForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeUser) return;
       clearAlert(alertEl);
@@ -435,7 +435,7 @@ export async function initUserDashboardPage() {
   }
 
   if (itemForm) {
-    itemForm.addEventListener("submit", async (e) => {
+    itemForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeUser) return;
       clearAlert(alertEl);
@@ -485,7 +485,7 @@ export async function initTopbarAuth() {
 
     const logoutBtn = document.getElementById("topbarLogoutBtn");
     if (logoutBtn) {
-      logoutBtn.addEventListener("click", async () => {
+      logoutBtn?.addEventListener("click", async () => {
         try {
           await logoutUser();
           window.location.href = "/login";
