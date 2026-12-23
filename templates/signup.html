@@ -14,9 +14,48 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
 </head>
 <body class="auth-body">
-  <div class="auth-exact-page">
-    <!-- Real Interactive Sign Up Card (same image & colors, different form boxes) -->
+  <div class="auth-split-shell">
+    <!-- Left Black + Red Panel (same exact style as Login, NO baked-in card) -->
+    <aside class="auth-brand-panel">
+      <div class="auth-dots auth-dots-top" aria-hidden="true"></div>
+      <div class="auth-wave-svg" aria-hidden="true">
+        <svg viewBox="0 0 140 900" preserveAspectRatio="none">
+          <path d="M140,0 L140,900 L18,900 C65,710 105,520 55,340 C15,190 60,80 108,0 Z" fill="#f7f7f7" />
+          <path d="M108,0 C60,80 15,190 55,340 C105,520 65,710 18,900 L0,900 C48,710 92,520 42,340 C2,190 48,80 95,0 Z" fill="#e60000" />
+        </svg>
+      </div>
+
+      <a href="{{ url_for('page_dashboard') }}" class="auth-brand-link">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Resume Analyzer Logo" class="auth-brand-logo" />
+        <div>
+          <div class="name">Resume Analyzer</div>
+          <div class="tag">AI Candidate Ranking &amp; Filtering</div>
+        </div>
+      </a>
+
+      <div class="auth-brand-body">
+        <h1>Welcome back to smarter <span class="text-red">hiring.</span></h1>
+        <p>Sign in with your Google Firebase account to access your protected dashboard, personal recruiting checklists, and cross-device synced workspace.</p>
+
+        <div class="auth-hero-frame">
+          <img src="{{ url_for('static', filename='images/auth-resume-art.jpg') }}" alt="AI Resume Ranking Illustration" class="auth-hero-img" />
+        </div>
+
+        <ul class="auth-highlights">
+          <li><span class="auth-check-dot">&#10003;</span><span>Secure Google Firebase Authentication &amp; OAuth 2.0</span></li>
+          <li><span class="auth-check-dot">&#10003;</span><span>Private Cloud Firestore profiles scoped to your UID</span></li>
+          <li><span class="auth-check-dot">&#10003;</span><span>Cross-device session persistence across browser refreshes</span></li>
+        </ul>
+      </div>
+
+      <div class="auth-brand-footer">
+        Resume Analyzer &bull; Protected by Firebase Auth &amp; Firestore Security Rules
+      </div>
+    </aside>
+
+    <!-- Right Clean White Panel (SINGLE interactive card, zero backside box) -->
     <main class="auth-form-panel">
+      <div class="auth-dots auth-dots-bottom" aria-hidden="true"></div>
       <div class="auth-card auth-card-signup">
         <div class="mobile-auth-brand">
           <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Resume Analyzer Logo" />
@@ -32,7 +71,7 @@
 
         <div id="signupAlert" class="auth-alert" role="alert" aria-live="polite"></div>
 
-        <!-- Primary Sign Up Form (no prefilled / inbuilt values) -->
+        <!-- Primary Sign Up Form (no inbuilt / prefilled values) -->
         <form id="signupForm" autocomplete="off" novalidate>
           <div class="auth-field">
             <label for="signupName">Full Name</label>

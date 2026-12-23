@@ -92,9 +92,41 @@
 .auth-brand-link {
   display: inline-flex;
   align-items: center;
+  gap: 12px;
   color: #ffffff;
   position: relative;
   z-index: 3;
+}
+
+.auth-brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #000000;
+}
+
+.auth-dots {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.auth-dots-top {
+  top: 64px;
+  right: 112px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.auth-dots-bottom {
+  bottom: 24px;
+  left: 24px;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 2px, transparent 2px);
+  background-size: 16px 16px;
 }
 
 .auth-brand-link .name {
