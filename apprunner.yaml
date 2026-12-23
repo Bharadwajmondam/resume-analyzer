@@ -1,0 +1,19 @@
+version: 1.0
+runtime: python311
+build:
+  commands:
+    build:
+      - pip install --no-cache-dir -r requirements.txt
+run:
+  runtime-version: 3.11
+  command: gunicorn -w 2 -b 0.0.0.0:8000 app:app
+  network:
+    port: 8000
+    env: PORT
+  env:
+    - name: APP_MODE
+      value: "demo"
+    - name: AWS_REGION
+      value: "us-east-1"
+    - name: MAX_UPLOAD_MB
+      value: "10"

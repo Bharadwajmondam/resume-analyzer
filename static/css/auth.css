@@ -549,23 +549,67 @@
 @media (max-width: 980px) {
   .auth-split-shell {
     grid-template-columns: 1fr;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(230, 0, 18, 0.2) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(230, 0, 18, 0.22) 0%, transparent 38%),
+      #0b0b0b;
   }
   .auth-brand-panel {
     display: none;
   }
+  .auth-form-panel {
+    padding: 28px 18px;
+    background: transparent;
+    min-height: 100vh;
+    align-items: center;
+  }
   .mobile-auth-brand {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .mobile-auth-brand strong {
+    font-size: 20px;
+    color: #000000;
   }
   .profile-meta-grid {
     grid-template-columns: 1fr;
+  }
+  .profile-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .profile-identity {
+    gap: 14px;
+  }
+  .profile-avatar-lg {
+    width: 58px;
+    height: 58px;
+    font-size: 22px;
   }
 }
 
 @media (max-width: 520px) {
   .auth-form-panel {
-    padding: 20px 14px;
+    padding: 18px 12px;
   }
   .auth-card {
-    padding: 26px 20px;
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+  .auth-card-header h2 {
+    font-size: 21px;
+  }
+  .auth-input,
+  .auth-submit-btn,
+  .btn-google {
+    height: 46px;
+  }
+  .fs-item-row {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }

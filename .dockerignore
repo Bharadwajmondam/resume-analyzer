@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.gitignore
+.env
+.vscode/
+.idea/
+instance/*.tmp
+*.log
+README.md
+setup_aws.sh
+firestore.rules
+iam-policy.json

@@ -213,47 +213,57 @@
 
       // Distribution chart
       const distEl = document.getElementById("scoreDistChart");
-      const maxCount = Math.max(1, ...data.score_distribution.map((b) => b.count));
-      const colors = ["#d1d5db", "#6b7280", "#111111", "#e60012"];
-      distEl.innerHTML = data.score_distribution
-        .map((b, i) => {
-          const pct = Math.round((b.count / maxCount) * 100);
-          return `
-            <div class="dist-col">
-              <div class="dist-count">${b.count}</div>
-              <div class="dist-bar-wrap">
-                <div class="dist-bar" style="height:${b.count > 0 ? Math.max(8, pct) : 0}%;background:${colors[i]};"></div>
+      const distBuckets = Array.isArray(data.score_distribution) ? data.score_distribution : [];
+      if (!distBuckets.length || k.total_candidates === 0) {
+        distEl.innerHTML = `<div class="text-muted text-sm" style="margin:auto;">Upload your first resume to view the real score distribution chart.</div>`;
+      } else {
+        const maxCount = Math.max(1, ...distBuckets.map((b) => b.count));
+        const colors = ["#d1d5db", "#6b7280", "#111111", "#e60012"];
+        distEl.innerHTML = distBuckets
+          .map((b, i) => {
+            const pct = Math.round((b.count / maxCount) * 100);
+            return `
+              <div class="dist-col">
+                <div class="dist-count">${b.count}</div>
+                <div class="dist-bar-wrap">
+                  <div class="dist-bar" style="height:${b.count > 0 ? Math.max(8, pct) : 0}%;background:${colors[i]};"></div>
+                </div>
+                <div class="dist-label">${esc(b.label)}%</div>
               </div>
-              <div class="dist-label">${esc(b.label)}%</div>
-            </div>
-          `;
-        })
-        .join("");
+            `;
+          })
+          .join("");
+      }
 
       // Pipeline funnel
       const funnelEl = document.getElementById("pipelineFunnel");
-      const total = Math.max(1, k.total_candidates);
-      const barColors = {
-        New: "indigo",
-        Shortlisted: "indigo",
-        Interview: "teal",
-        Offer: "emerald",
-        Rejected: "rose",
-      };
-      funnelEl.innerHTML = Object.entries(data.pipeline)
-        .map(([stage, count]) => {
-          const pct = Math.round((count / total) * 100);
-          return `
-            <div class="bar-row">
-              <div class="bar-label-line">
-                <span>${esc(stage)}</span>
-                <span>${count} (${pct}%)</span>
+      const pipelineEntries = Object.entries(data.pipeline || {});
+      if (!pipelineEntries.length || k.total_candidates === 0) {
+        funnelEl.innerHTML = `<div class="text-muted text-sm">No candidates in the pipeline yet.</div>`;
+      } else {
+        const total = Math.max(1, k.total_candidates);
+        const barColors = {
+          New: "indigo",
+          Shortlisted: "indigo",
+          Interview: "teal",
+          Offer: "emerald",
+          Rejected: "rose",
+        };
+        funnelEl.innerHTML = pipelineEntries
+          .map(([stage, count]) => {
+            const pct = Math.round((count / total) * 100);
+            return `
+              <div class="bar-row">
+                <div class="bar-label-line">
+                  <span>${esc(stage)}</span>
+                  <span>${count} (${pct}%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill ${barColors[stage] || "indigo"}" style="width:${pct}%;"></div></div>
               </div>
-              <div class="bar-track"><div class="bar-fill ${barColors[stage] || "indigo"}" style="width:${pct}%;"></div></div>
-            </div>
-          `;
-        })
-        .join("");
+            `;
+          })
+          .join("");
+      }
 
       // Top candidates
       const tbody = document.getElementById("topCandidatesBody");
@@ -732,10 +742,30 @@ Bachelor of Technology in Computer Science | Osmania University | 2015 - 2019`;
                   ${renderScoreRing(c.scores.overall, 78, "SCORE")}
                 </div>
                 <p class="text-sm text-muted" style="margin:0 0 12px;">${esc(c.summary)}</p>
+                <div class="mb-3">
+                  <div class="bar-row"><div class="bar-label-line"><span>Skills Match</span><span>${c.scores.skills}%</span></div><div class="bar-track"><div class="bar-fill indigo" style="width:${c.scores.skills}%"></div></div></div>
+                  <div class="bar-row"><div class="bar-label-line"><span>Semantic / TF-IDF</span><span>${c.scores.semantic}%</span></div><div class="bar-track"><div class="bar-fill teal" style="width:${c.scores.semantic}%"></div></div></div>
+                  <div class="bar-row"><div class="bar-label-line"><span>Experience Fit</span><span>${c.scores.experience}%</span></div><div class="bar-track"><div class="bar-fill emerald" style="width:${c.scores.experience}%"></div></div></div>
+                  <div class="bar-row"><div class="bar-label-line"><span>Edu &amp; Quality</span><span>${c.scores.edu_quality}%</span></div><div class="bar-track"><div class="bar-fill amber" style="width:${c.scores.edu_quality}%"></div></div></div>
+                </div>
                 <div class="chip-list mb-3">
                   ${(c.matched_required || []).slice(0, 6).map((s) => `<span class="chip chip-match">&#10003; ${esc(s)}</span>`).join("")}
                   ${(c.missing_required || []).slice(0, 4).map((s) => `<span class="chip chip-missing">&times; ${esc(s)}</span>`).join("")}
                 </div>
+                ${(c.recommended_sections || []).length ? `
+                  <div class="mb-3">
+                    <div class="text-sm fw-600" style="margin-bottom:6px;">Recommended Resume Section Order</div>
+                    <div class="chip-list">
+                      ${c.recommended_sections.map((sec) => `<span class="chip ${sec.present ? "chip-match" : "chip-missing"}">${sec.order}. ${sec.present ? "&#10003;" : "&times;"} ${esc(sec.name)}</span>`).join("")}
+                    </div>
+                  </div>` : ""}
+                ${(c.suggestions || []).length ? `
+                  <div class="mb-3">
+                    <div class="text-sm fw-600" style="margin-bottom:4px;">Improvement Suggestions</div>
+                    <ul class="text-sm text-muted" style="margin:0;padding-left:18px;">
+                      ${c.suggestions.slice(0, 4).map((s) => `<li style="margin-bottom:3px;">${esc(s)}</li>`).join("")}
+                    </ul>
+                  </div>` : ""}
                 <div class="flex items-center justify-between">
                   <span class="text-sm text-muted">Skills: <strong>${c.scores.skills}%</strong> &bull; Semantic: <strong>${c.scores.semantic}%</strong></span>
                   <a href="/candidates/${esc(c.candidate_id)}" class="btn btn-primary btn-sm">Open Scorecard &rarr;</a>

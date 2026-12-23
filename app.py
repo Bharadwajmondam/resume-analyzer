@@ -113,6 +113,9 @@ DEFAULT_WEIGHTS = {
 
 # Non-secret environment configuration
 APP_MODE_CONFIG = os.getenv("APP_MODE", "auto").strip().lower()
+ALLOWED_ORIGINS = [
+    o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()
+]
 AWS_REGION = os.getenv("AWS_REGION", os.getenv("AWS_DEFAULT_REGION", "us-east-1")).strip()
 DYNAMODB_JOBS_TABLE = os.getenv("DYNAMODB_JOBS_TABLE", "resume-analyzer-jobs").strip()
 DYNAMODB_CANDIDATES_TABLE = os.getenv(
@@ -686,8 +689,19 @@ def extract_resume_text_from_file(file_storage) -> tuple[str, str]:
                 continue
         text = "\n".join(pages).strip()
         if not text:
+            # Optional OCR fallback for scanned/image-based PDFs if pdf2image + pytesseract are installed
+            try:
+                from pdf2image import convert_from_bytes  # type: ignore[import-not-found]
+                import pytesseract  # type: ignore[import-not-found]
+
+                images = convert_from_bytes(data, dpi=200)
+                ocr_pages = [pytesseract.image_to_string(img) or "" for img in images]
+                text = "\n".join(ocr_pages).strip()
+            except Exception:
+                text = ""
+        if not text:
             raise ValueError(
-                f"No extractable text found in '{raw_filename}'. Scanned image PDFs require OCR."
+                f"No extractable text found in '{raw_filename}'. This looks like a scanned/image PDF; please upload a text-based PDF, DOCX, or TXT file (or enable Tesseract OCR on the server)."
             )
         return text, ext
 
@@ -769,6 +783,61 @@ def compute_resume_quality_score(text: str, contact: dict[str, str], skills_coun
         strengths.append(f"Broad verified skill set ({skills_count} recognized skills).")
 
     return round(clamp(score, 0.0, 100.0), 1), strengths, gaps
+
+
+def analyze_resume_sections(text: str, contact: dict[str, str]) -> list[dict[str, Any]]:
+    """Check presence of recommended resume sections and return them in optimal order."""
+    section_defs = [
+        ("Contact Information", bool(contact.get("email") or contact.get("phone")), "Include name, email, phone, and LinkedIn/GitHub links at the top."),
+        ("Professional Summary", bool(re.search(r"\b(summary|objective|profile|about\s+me)\b", text, re.IGNORECASE)), "Add a 2-3 line summary tailored to the target role."),
+        ("Skills", bool(re.search(r"\b(skills|technologies|technical\s+skills|competencies|tools)\b", text, re.IGNORECASE)), "List key technical and domain skills clearly for ATS scanning."),
+        ("Experience", bool(re.search(r"\b(experience|employment|work\s+history|career)\b", text, re.IGNORECASE)), "Highlight roles with dates, action verbs, and measurable results."),
+        ("Projects", bool(re.search(r"\b(projects|portfolio|open\s+source|case\s+studies)\b", text, re.IGNORECASE)), "Showcase relevant hands-on projects with stack and outcomes."),
+        ("Education", bool(re.search(r"\b(education|academic|university|bachelor|master|b\.?tech|m\.?tech|ph\.?d)\b", text, re.IGNORECASE)), "Include degree, institution, and graduation year."),
+        ("Certifications", bool(re.search(r"\b(certifications?|certificates?|licenses?|aws\s+certified)\b", text, re.IGNORECASE)), "Add relevant industry certifications (e.g., AWS Certified)."),
+    ]
+    return [
+        {"order": idx + 1, "name": name, "present": present, "tip": tip}
+        for idx, (name, present, tip) in enumerate(section_defs)
+    ]
+
+
+def build_improvement_suggestions(
+    missing_required: list[str],
+    missing_preferred: list[str],
+    years_exp: float,
+    min_exp: float,
+    contact: dict[str, str],
+    quality_gaps: list[str],
+    sections: list[dict[str, Any]],
+) -> list[str]:
+    """Generate actionable, non-generic improvement suggestions based strictly on resume text."""
+    suggestions: list[str] = []
+    if missing_required:
+        suggestions.append(
+            f"Add or demonstrate experience with required skills: {', '.join(missing_required[:5])}."
+        )
+    if missing_preferred:
+        suggestions.append(
+            f"Consider highlighting bonus preferred skills if you have them: {', '.join(missing_preferred[:4])}."
+        )
+    if min_exp > 0 and years_exp < min_exp:
+        suggestions.append(
+            f"Emphasize internships, freelance work, or major projects to bridge the experience gap ({years_exp:g} vs {min_exp:g}+ yrs)."
+        )
+    if not contact.get("email"):
+        suggestions.append("Add a professional email address in the header.")
+    if not contact.get("linkedin") and not contact.get("github"):
+        suggestions.append("Include a LinkedIn or GitHub profile link to strengthen credibility.")
+    for gap in quality_gaps:
+        if "quantified" in gap.lower():
+            suggestions.append("Add measurable impact metrics (%, $, time saved, users, or latency improvements) to bullet points.")
+        elif "action verbs" in gap.lower():
+            suggestions.append("Start experience bullets with strong action verbs (e.g., Built, Automated, Scaled, Reduced).")
+    for sec in sections:
+        if not sec["present"] and sec["name"] in {"Professional Summary", "Skills", "Experience", "Education", "Projects"}:
+            suggestions.append(f"Add a '{sec['name']}' section — {sec['tip']}")
+    return suggestions[:8]
 
 
 def evaluate_candidate_for_job(resume_text: str, job: dict[str, Any], filename: str = "") -> dict[str, Any]:
@@ -906,6 +975,17 @@ def evaluate_candidate_for_job(resume_text: str, job: dict[str, Any], filename: 
         + f" with {years_exp:g} yrs estimated experience and {education if education != 'None' else 'unspecified'} education."
     )
 
+    recommended_sections = analyze_resume_sections(resume_text, contact)
+    suggestions = build_improvement_suggestions(
+        missing_required=missing_required,
+        missing_preferred=missing_preferred,
+        years_exp=years_exp,
+        min_exp=min_exp,
+        contact=contact,
+        quality_gaps=quality_gaps,
+        sections=recommended_sections,
+    )
+
     return {
         "contact": contact,
         "years_experience": years_exp,
@@ -927,6 +1007,8 @@ def evaluate_candidate_for_job(resume_text: str, job: dict[str, Any], filename: 
         "fit_label": fit_label,
         "strengths": strengths[:6],
         "gaps": gaps[:6],
+        "recommended_sections": recommended_sections,
+        "suggestions": suggestions,
         "summary": summary,
     }
 
@@ -2110,6 +2192,18 @@ app.config["JSON_SORT_KEYS"] = False
 STORE, NOTIFIER, RUNTIME_INFO = initialize_backend()
 
 
+@app.after_request
+def apply_cors_headers(response: Response) -> Response:
+    """Apply safe CORS headers when ALLOWED_ORIGINS is configured for split frontend/backend hosting."""
+    origin = request.headers.get("Origin", "")
+    if origin and ALLOWED_ORIGINS and (origin in ALLOWED_ORIGINS or "*" in ALLOWED_ORIGINS):
+        response.headers["Access-Control-Allow-Origin"] = origin if "*" not in ALLOWED_ORIGINS else "*"
+        response.headers["Vary"] = "Origin"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+    return response
+
+
 @app.context_processor
 def inject_global_context() -> dict[str, Any]:
     return {
@@ -2310,6 +2404,8 @@ def create_candidate_record(
         "fit_label": analysis["fit_label"],
         "strengths": analysis["strengths"],
         "gaps": analysis["gaps"],
+        "recommended_sections": analysis["recommended_sections"],
+        "suggestions": analysis["suggestions"],
         "status": "New",
         "interview_date": "",
         "notes": [],
