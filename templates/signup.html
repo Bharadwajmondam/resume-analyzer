@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign Up — Resume Analyzer</title>
-  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/logo.jpg') }}" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,6 +19,7 @@
     <main class="auth-form-panel">
       <div class="auth-card auth-card-signup">
         <div class="mobile-auth-brand">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Resume Analyzer Logo" />
           <strong>Resume Analyzer</strong>
         </div>
 

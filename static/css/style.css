@@ -83,6 +83,15 @@ button, input, select, textarea {
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.sidebar-brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #000000;
+}
+
 .brand-title {
   font-family: "Netflix Sans", "Bebas Neue", sans-serif;
   font-size: 21px;

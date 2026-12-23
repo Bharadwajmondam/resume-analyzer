@@ -579,7 +579,17 @@
 
 .mobile-auth-brand {
   display: none;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 14px;
+}
+
+.mobile-auth-brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .mobile-auth-brand strong {
