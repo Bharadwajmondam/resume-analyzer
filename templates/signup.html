@@ -14,46 +14,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
 </head>
 <body class="auth-body">
-  <div class="auth-split-shell">
-    <!-- Left Black/Red Editorial Panel -->
-    <aside class="auth-brand-panel">
-      <div class="auth-wave-svg" aria-hidden="true">
-        <svg viewBox="0 0 120 900" preserveAspectRatio="none">
-          <path d="M120,0 L120,900 L18,900 C65,720 95,540 52,360 C12,190 55,80 92,0 Z" fill="#ffffff" />
-          <path d="M92,0 C55,80 12,190 52,360 C95,540 65,720 18,900 L8,900 C54,720 84,540 42,360 C2,190 45,80 82,0 Z" fill="#ff0000" />
-        </svg>
-      </div>
-
-      <a href="{{ url_for('page_dashboard') }}" class="auth-brand-link">
-        <div>
-          <div class="name">Resume Analyzer</div>
-          <div class="tag">AI Candidate Ranking &amp; Filtering</div>
-        </div>
-      </a>
-
-      <div class="auth-brand-body">
-        <h1>Start screening talent <span class="text-red">faster.</span></h1>
-        <p>Create your recruiter account to upload resumes, customize role weights, shortlist finalists, and track hiring alerts.</p>
-
-        <div class="auth-hero-frame">
-          <img src="{{ url_for('static', filename='images/auth-resume-art.jpg') }}" alt="AI Resume Ranking Illustration" class="auth-hero-img" />
-        </div>
-
-        <ul class="auth-highlights">
-          <li><span class="auth-check-dot">&#10003;</span><span>Upload &amp; rank multiple candidate resumes in seconds</span></li>
-          <li><span class="auth-check-dot">&#10003;</span><span>Filter by skills, experience, education &amp; match score</span></li>
-          <li><span class="auth-check-dot">&#10003;</span><span>Export shortlists &amp; collaborate across your devices</span></li>
-        </ul>
-      </div>
-
-      <div class="auth-brand-footer">
-        Resume Analyzer &bull; AI-Powered Candidate Screening Platform
-      </div>
-    </aside>
-
-    <!-- Right White Form Panel -->
+  <div class="auth-exact-page">
+    <!-- Real Interactive Sign Up Card (same image & colors, different form boxes) -->
     <main class="auth-form-panel">
-      <div class="auth-card">
+      <div class="auth-card auth-card-signup">
         <div class="mobile-auth-brand">
           <strong>Resume Analyzer</strong>
         </div>
@@ -67,21 +31,22 @@
 
         <div id="signupAlert" class="auth-alert" role="alert" aria-live="polite"></div>
 
-        <form id="signupForm" novalidate>
+        <!-- Primary Sign Up Form (no prefilled / inbuilt values) -->
+        <form id="signupForm" autocomplete="off" novalidate>
           <div class="auth-field">
             <label for="signupName">Full Name</label>
-            <input type="text" id="signupName" class="auth-input" required autocomplete="name" placeholder="e.g., Priya Nair" />
+            <input type="text" id="signupName" name="fullName" class="auth-input" required autocomplete="off" value="" placeholder="" />
           </div>
 
           <div class="auth-field">
             <label for="signupEmail">Email Address</label>
-            <input type="email" id="signupEmail" class="auth-input" required autocomplete="email" placeholder="you@company.com" />
+            <input type="email" id="signupEmail" name="email" class="auth-input" required autocomplete="off" value="" placeholder="" />
           </div>
 
           <div class="auth-field">
             <label for="signupPassword">Password</label>
             <div class="auth-input-wrap">
-              <input type="password" id="signupPassword" class="auth-input" required autocomplete="new-password" minlength="6" placeholder="At least 6 characters" />
+              <input type="password" id="signupPassword" name="password" class="auth-input" required autocomplete="new-password" minlength="6" value="" placeholder="" />
               <button type="button" class="pw-toggle" data-target="signupPassword" aria-label="Show password">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
@@ -92,7 +57,7 @@
           <div class="auth-field">
             <label for="signupConfirm">Confirm Password</label>
             <div class="auth-input-wrap">
-              <input type="password" id="signupConfirm" class="auth-input" required autocomplete="new-password" minlength="6" placeholder="Re-enter your password" />
+              <input type="password" id="signupConfirm" name="confirmPassword" class="auth-input" required autocomplete="new-password" minlength="6" value="" placeholder="" />
               <button type="button" class="pw-toggle" data-target="signupConfirm" aria-label="Show password">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>

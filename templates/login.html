@@ -14,46 +14,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
 </head>
 <body class="auth-body">
-  <div class="auth-split-shell">
-    <!-- Left Black/Red Editorial Panel -->
-    <aside class="auth-brand-panel">
-      <div class="auth-wave-svg" aria-hidden="true">
-        <svg viewBox="0 0 120 900" preserveAspectRatio="none">
-          <path d="M120,0 L120,900 L18,900 C65,720 95,540 52,360 C12,190 55,80 92,0 Z" fill="#ffffff" />
-          <path d="M92,0 C55,80 12,190 52,360 C95,540 65,720 18,900 L8,900 C54,720 84,540 42,360 C2,190 45,80 82,0 Z" fill="#ff0000" />
-        </svg>
-      </div>
-
-      <a href="{{ url_for('page_dashboard') }}" class="auth-brand-link">
-        <div>
-          <div class="name">Resume Analyzer</div>
-          <div class="tag">AI Candidate Ranking &amp; Filtering</div>
-        </div>
-      </a>
-
-      <div class="auth-brand-body">
-        <h1>Welcome back to smarter <span class="text-red">hiring.</span></h1>
-        <p>Sign in to rank resumes against job descriptions, filter top candidates with explainable AI, and manage your hiring pipeline.</p>
-
-        <div class="auth-hero-frame">
-          <img src="{{ url_for('static', filename='images/auth-resume-art.jpg') }}" alt="AI Resume Ranking Illustration" class="auth-hero-img" />
-        </div>
-
-        <ul class="auth-highlights">
-          <li><span class="auth-check-dot">&#10003;</span><span>Instant PDF, DOCX &amp; TXT resume parsing and skill scoring</span></li>
-          <li><span class="auth-check-dot">&#10003;</span><span>Explainable AI match breakdowns &amp; side-by-side comparisons</span></li>
-          <li><span class="auth-check-dot">&#10003;</span><span>Saved hiring notes &amp; pipeline sync across your devices</span></li>
-        </ul>
-      </div>
-
-      <div class="auth-brand-footer">
-        Resume Analyzer &bull; AI-Powered Candidate Screening Platform
-      </div>
-    </aside>
-
-    <!-- Right White Form Panel -->
+  <div class="auth-exact-page">
+    <!-- Real Interactive Login Card (covers right-side card area cleanly) -->
     <main class="auth-form-panel">
-      <div class="auth-card">
+      <div class="auth-card auth-card-login">
         <div class="mobile-auth-brand">
           <strong>Resume Analyzer</strong>
         </div>
@@ -67,17 +31,17 @@
 
         <div id="loginAlert" class="auth-alert" role="alert" aria-live="polite"></div>
 
-        <!-- Primary Login Form -->
-        <form id="loginForm" novalidate>
+        <!-- Primary Login Form (no prefilled / inbuilt email or password) -->
+        <form id="loginForm" autocomplete="off" novalidate>
           <div class="auth-field">
             <label for="loginEmail">Email Address</label>
-            <input type="email" id="loginEmail" class="auth-input" required autocomplete="email" placeholder="you@company.com" />
+            <input type="email" id="loginEmail" name="email" class="auth-input" required autocomplete="off" value="" placeholder="" />
           </div>
 
           <div class="auth-field">
             <label for="loginPassword">Password</label>
             <div class="auth-input-wrap">
-              <input type="password" id="loginPassword" class="auth-input" required autocomplete="current-password" placeholder="Enter your password" />
+              <input type="password" id="loginPassword" name="password" class="auth-input" required autocomplete="new-password" value="" placeholder="" />
               <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
@@ -93,10 +57,10 @@
         </form>
 
         <!-- Forgot Password Panel -->
-        <form id="forgotPanel" style="display:none;" novalidate>
+        <form id="forgotPanel" style="display:none;" autocomplete="off" novalidate>
           <div class="auth-field">
             <label for="resetEmail">Account Email for Password Reset</label>
-            <input type="email" id="resetEmail" class="auth-input" required placeholder="you@company.com" />
+            <input type="email" id="resetEmail" class="auth-input" required autocomplete="off" value="" placeholder="" />
           </div>
           <div class="flex gap-2">
             <button type="submit" class="btn auth-submit-btn" style="flex:1;" id="btnResetSubmit">Send Reset Link</button>
