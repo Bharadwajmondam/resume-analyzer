@@ -12,26 +12,6 @@ No AWS access keys or secret keys are ever hardcoded or requested.
 
 from __future__ import annotations
 
-import os as _os, builtins as _b
-if _os.environ.get("VERCEL"):
-    _orig_open = _b.open
-    def _vercel_open(file, *args, **kwargs):
-        if isinstance(file, str) and "/var/task/instance" in file:
-            file = file.replace("/var/task/instance", "/tmp")
-        return _orig_open(file, *args, **kwargs)
-    _b.open = _vercel_open
-    _orig_replace = _os.replace
-    def _vercel_replace(src, dst, *args, **kwargs):
-        if isinstance(src, str): src = src.replace("/var/task/instance", "/tmp")
-        if isinstance(dst, str): dst = dst.replace("/var/task/instance", "/tmp")
-        return _orig_replace(src, dst, *args, **kwargs)
-    _os.replace = _vercel_replace
-    _orig_makedirs = _os.makedirs
-    def _vercel_makedirs(name, *args, **kwargs):
-        if isinstance(name, str) and "/var/task/instance" in name:
-            name = name.replace("/var/task/instance", "/tmp")
-        return _orig_makedirs(name, *args, **kwargs)
-    _os.makedirs = _vercel_makedirs
 import csv
 import io
 import json
@@ -39,6 +19,7 @@ import logging
 import math
 import os
 import re
+import tempfile
 import threading
 import uuid
 from collections import Counter
@@ -107,7 +88,14 @@ except ImportError:
 # =============================================================================
 
 BASE_DIR = Path(__file__).resolve().parent
-INSTANCE_DIR = BASE_DIR / "instance"
+IS_SERVERLESS = bool(
+    os.getenv("VERCEL") or os.getenv("VERCEL_ENV") or os.getenv("AWS_LAMBDA_FUNCTION_NAME")
+)
+INSTANCE_DIR = (
+    Path(tempfile.gettempdir()) / "resume_analyzer_instance"
+    if IS_SERVERLESS
+    else (BASE_DIR / "instance")
+)
 INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
 DEMO_DATA_FILE = INSTANCE_DIR / "demo_data.json"
 
@@ -1614,6 +1602,17 @@ class LocalDemoStore:
         with self._lock:
             if not self.filepath.exists():
                 self.filepath.parent.mkdir(parents=True, exist_ok=True)
+                bundled_seed = BASE_DIR / "instance" / "demo_data.json"
+                if self.filepath != bundled_seed and bundled_seed.exists():
+                    try:
+                        with open(bundled_seed, "r", encoding="utf-8") as src_fh:
+                            seed_data = json.load(src_fh)
+                        if isinstance(seed_data, dict) and "jobs" in seed_data:
+                            self._write_unsafe(seed_data)
+                            logger.info("Copied initial demo database to %s", self.filepath)
+                            return
+                    except (json.JSONDecodeError, OSError):
+                        pass
                 self._write_unsafe(build_seed_data())
                 logger.info("Initialized local demo database at %s", self.filepath)
             else:
@@ -1629,6 +1628,7 @@ class LocalDemoStore:
             return json.load(fh)
 
     def _write_unsafe(self, data: dict[str, Any]) -> None:
+        self.filepath.parent.mkdir(parents=True, exist_ok=True)
         tmp_path = self.filepath.with_suffix(".json.tmp")
         with open(tmp_path, "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=2, ensure_ascii=False)
@@ -2102,8 +2102,7 @@ def initialize_backend() -> tuple[LocalDemoStore | AWSDynamoDBStore, Notificatio
 # Flask Application Initialization
 # =============================================================================
 
-app = Flask(__name__)
-if os.environ.get("VERCEL"): app.instance_path = "/tmp"
+app = Flask(__name__, instance_path=str(INSTANCE_DIR))
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "dev-local-resume-analyzer-secret-change-in-prod")
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 app.config["JSON_SORT_KEYS"] = False
@@ -2460,11 +2459,15 @@ def api_firebase_config():
 
 @app.route("/api/aws/status", methods=["GET"])
 def api_aws_status():
+    try:
+        demo_location = str(DEMO_DATA_FILE.relative_to(BASE_DIR))
+    except ValueError:
+        demo_location = str(DEMO_DATA_FILE)
     return jsonify(
         {
             **RUNTIME_INFO,
             "settings": STORE.get_settings(),
-            "storage_location": str(DEMO_DATA_FILE.relative_to(BASE_DIR))
+            "storage_location": demo_location
             if RUNTIME_INFO["active_mode"] == "demo"
             else f"DynamoDB ({AWS_REGION})",
         }
