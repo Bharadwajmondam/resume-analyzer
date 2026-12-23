@@ -1,3 +1,17 @@
+"""
+Resume Analyzer - AI-Based Resume Ranking, Candidate & Filtering Platform
+=========================================================================
+Single-file Flask backend supporting:
+  - AWS Mode: Amazon DynamoDB (3 tables) + Amazon SNS via Boto3 using
+              the default credential provider chain (IAM Role / EC2 Instance Profile).
+  - Local Demo Mode: Persistent JSON storage (instance/demo_data.json) with
+              realistic sample data and simulated Amazon SNS notification logging.
+
+No AWS access keys or secret keys are ever hardcoded or requested.
+"""
+
+from __future__ import annotations
+
 import os as _os, builtins as _b
 if _os.environ.get("VERCEL"):
     _orig_open = _b.open
@@ -18,20 +32,6 @@ if _os.environ.get("VERCEL"):
             name = name.replace("/var/task/instance", "/tmp")
         return _orig_makedirs(name, *args, **kwargs)
     _os.makedirs = _vercel_makedirs
-"""
-Resume Analyzer - AI-Based Resume Ranking, Candidate & Filtering Platform
-=========================================================================
-Single-file Flask backend supporting:
-  - AWS Mode: Amazon DynamoDB (3 tables) + Amazon SNS via Boto3 using
-              the default credential provider chain (IAM Role / EC2 Instance Profile).
-  - Local Demo Mode: Persistent JSON storage (instance/demo_data.json) with
-              realistic sample data and simulated Amazon SNS notification logging.
-
-No AWS access keys or secret keys are ever hardcoded or requested.
-"""
-
-from __future__ import annotations
-
 import csv
 import io
 import json

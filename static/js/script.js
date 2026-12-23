@@ -28,10 +28,10 @@
 
   function scoreColor(score) {
     const n = Number(score) || 0;
-    if (n >= 82) return "#10b981";
-    if (n >= 68) return "#0d9488";
-    if (n >= 50) return "#f59e0b";
-    return "#ef4444";
+    if (n >= 82) return "#e60012";
+    if (n >= 68) return "#111111";
+    if (n >= 50) return "#6b7280";
+    return "#991b1b";
   }
 
   function renderScoreRing(score, size = 86, label = "MATCH") {
@@ -45,7 +45,7 @@
     return `
       <div class="score-ring-wrap" style="width:${size}px;height:${size}px;">
         <svg width="${size}" height="${size}" style="transform:rotate(-90deg);">
-          <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="${stroke}" />
+          <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="${stroke}" />
           <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}"
                   stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" stroke-linecap="round" />
         </svg>
@@ -214,7 +214,7 @@
       // Distribution chart
       const distEl = document.getElementById("scoreDistChart");
       const maxCount = Math.max(1, ...data.score_distribution.map((b) => b.count));
-      const colors = ["#ef4444", "#f59e0b", "#0d9488", "#10b981"];
+      const colors = ["#d1d5db", "#6b7280", "#111111", "#e60012"];
       distEl.innerHTML = data.score_distribution
         .map((b, i) => {
           const pct = Math.round((b.count / maxCount) * 100);

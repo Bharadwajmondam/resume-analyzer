@@ -7,16 +7,24 @@
   <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/logo.jpg') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/scifly-sans" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/netflix-sans" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
 </head>
-<body>
-  <div class="auth-page">
-    <!-- Left Brand Panel -->
+<body class="auth-body">
+  <div class="auth-split-shell">
+    <!-- Left Black/Red Editorial Panel -->
     <aside class="auth-brand-panel">
+      <div class="auth-wave-svg" aria-hidden="true">
+        <svg viewBox="0 0 120 900" preserveAspectRatio="none">
+          <path d="M120,0 L120,900 L18,900 C65,720 95,540 52,360 C12,190 55,80 92,0 Z" fill="#ffffff" />
+          <path d="M92,0 C55,80 12,190 52,360 C95,540 65,720 18,900 L8,900 C54,720 84,540 42,360 C2,190 45,80 82,0 Z" fill="#ff0000" />
+        </svg>
+      </div>
+
       <a href="{{ url_for('page_dashboard') }}" class="auth-brand-link">
-        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Resume Analyzer Logo" />
         <div>
           <div class="name">Resume Analyzer</div>
           <div class="tag">AI Candidate Ranking &amp; Filtering</div>
@@ -24,27 +32,30 @@
       </a>
 
       <div class="auth-brand-body">
-        <h1>Welcome back to smarter hiring.</h1>
-        <p>Sign in with your Google Firebase account to access your protected dashboard, personal recruiting checklists, and cross-device synced workspace.</p>
-        <img src="{{ url_for('static', filename='images/hero-analyzer.jpg') }}" alt="Resume Analyzer illustration" class="auth-hero-img" />
+        <h1>Welcome back to smarter <span class="text-red">hiring.</span></h1>
+        <p>Sign in to rank resumes against job descriptions, filter top candidates with explainable AI, and manage your hiring pipeline.</p>
+
+        <div class="auth-hero-frame">
+          <img src="{{ url_for('static', filename='images/auth-resume-art.jpg') }}" alt="AI Resume Ranking Illustration" class="auth-hero-img" />
+        </div>
+
         <ul class="auth-highlights">
-          <li><span class="auth-check-dot">&#10003;</span><span>Secure Google Firebase Authentication &amp; OAuth 2.0</span></li>
-          <li><span class="auth-check-dot">&#10003;</span><span>Private Cloud Firestore profiles scoped to your UID</span></li>
-          <li><span class="auth-check-dot">&#10003;</span><span>Cross-device session persistence across browser refreshes</span></li>
+          <li><span class="auth-check-dot">&#10003;</span><span>Instant PDF, DOCX &amp; TXT resume parsing and skill scoring</span></li>
+          <li><span class="auth-check-dot">&#10003;</span><span>Explainable AI match breakdowns &amp; side-by-side comparisons</span></li>
+          <li><span class="auth-check-dot">&#10003;</span><span>Saved hiring notes &amp; pipeline sync across your devices</span></li>
         </ul>
       </div>
 
       <div class="auth-brand-footer">
-        Resume Analyzer &bull; Protected by Firebase Auth &amp; Firestore Security Rules
+        Resume Analyzer &bull; AI-Powered Candidate Screening Platform
       </div>
     </aside>
 
-    <!-- Right Form Panel -->
+    <!-- Right White Form Panel -->
     <main class="auth-form-panel">
       <div class="auth-card">
         <div class="mobile-auth-brand">
-          <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo" />
-          <strong style="font-size:16px;">Resume Analyzer</strong>
+          <strong>Resume Analyzer</strong>
         </div>
 
         <a href="{{ url_for('page_dashboard') }}" class="auth-back-home">&larr; Back to Resume Analyzer</a>
@@ -60,13 +71,13 @@
         <form id="loginForm" novalidate>
           <div class="auth-field">
             <label for="loginEmail">Email Address</label>
-            <input type="email" id="loginEmail" class="input auth-input-plain" required autocomplete="email" placeholder="you@company.com" />
+            <input type="email" id="loginEmail" class="auth-input" required autocomplete="email" placeholder="you@company.com" />
           </div>
 
           <div class="auth-field">
             <label for="loginPassword">Password</label>
             <div class="auth-input-wrap">
-              <input type="password" id="loginPassword" class="input" required autocomplete="current-password" placeholder="Enter your password" />
+              <input type="password" id="loginPassword" class="auth-input" required autocomplete="current-password" placeholder="Enter your password" />
               <button type="button" class="pw-toggle" data-target="loginPassword" aria-label="Show password">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
@@ -74,26 +85,26 @@
           </div>
 
           <div class="auth-row-between">
-            <span class="text-muted text-sm">Session stays active securely</span>
+            <span class="auth-muted-note">Session stays active securely</span>
             <button type="button" class="auth-link" id="btnForgotToggle">Forgot password?</button>
           </div>
 
-          <button type="submit" class="btn btn-primary auth-submit-btn" id="btnLoginSubmit">Login</button>
+          <button type="submit" class="btn auth-submit-btn" id="btnLoginSubmit">Login</button>
         </form>
 
-        <!-- Forgot Password Panel (Hidden by Default) -->
+        <!-- Forgot Password Panel -->
         <form id="forgotPanel" style="display:none;" novalidate>
           <div class="auth-field">
             <label for="resetEmail">Account Email for Password Reset</label>
-            <input type="email" id="resetEmail" class="input auth-input-plain" required placeholder="you@company.com" />
+            <input type="email" id="resetEmail" class="auth-input" required placeholder="you@company.com" />
           </div>
           <div class="flex gap-2">
-            <button type="submit" class="btn btn-primary" style="flex:1;height:42px;" id="btnResetSubmit">Send Reset Link</button>
-            <button type="button" class="btn btn-secondary" style="height:42px;" id="btnCancelForgot">Cancel</button>
+            <button type="submit" class="btn auth-submit-btn" style="flex:1;" id="btnResetSubmit">Send Reset Link</button>
+            <button type="button" class="btn auth-cancel-btn" id="btnCancelForgot">Cancel</button>
           </div>
         </form>
 
-        <div class="auth-divider">or</div>
+        <div class="auth-divider">OR</div>
 
         <button type="button" class="btn btn-google" id="btnGoogleLogin">
           <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
@@ -113,7 +124,7 @@
   </div>
 
   <script type="module">
-    import { initLoginPage } from "{{ url_for('static', filename='js/auth-pages.js') }}?v=3";
+    import { initLoginPage } from "{{ url_for('static', filename='js/auth-pages.js') }}";
     initLoginPage();
   </script>
 </body>

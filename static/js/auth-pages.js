@@ -106,12 +106,19 @@ export async function initLoginPage() {
   const forgotForm = document.getElementById("forgotForm");
   const btnResetSubmit = document.getElementById("btnResetSubmit");
   const params = new URLSearchParams(window.location.search);
-  const nextUrl = params.get("next") && params.get("next").startsWith("/") ? params.get("next") : "/dashboard";
+  const rawNext = params.get("next") || "";
+  const nextUrl = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
 
-  // Redirect already authenticated users straight to /dashboard
+  // Preserve ?next=... when switching to Sign Up
+  const signupLink = document.querySelector('a[href*="/signup"]');
+  if (signupLink && rawNext.startsWith("/") && !rawNext.startsWith("//")) {
+    signupLink.href = `/signup?next=${encodeURIComponent(nextUrl)}`;
+  }
+
+  // Redirect already authenticated users straight to their destination
   await watchAuth((user, fb) => {
     if (user) {
-      window.location.replace("/dashboard");
+      window.location.replace(nextUrl);
       return;
     }
     showConfigWarning(alertEl, fb);
@@ -203,11 +210,20 @@ export async function initSignupPage() {
   const btnGoogle = document.getElementById("btnGoogleSignup");
   const pwInput = document.getElementById("signupPassword");
   const strengthBar = document.getElementById("pwStrengthBar");
+  const params = new URLSearchParams(window.location.search);
+  const rawNext = params.get("next") || "";
+  const nextUrl = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
 
-  // Redirect already authenticated users straight to /dashboard
+  // Preserve ?next=... when switching to Login
+  const loginLink = document.querySelector('a[href*="/login"]');
+  if (loginLink && rawNext.startsWith("/") && !rawNext.startsWith("//")) {
+    loginLink.href = `/login?next=${encodeURIComponent(nextUrl)}`;
+  }
+
+  // Redirect already authenticated users straight to their destination
   await watchAuth((user, fb) => {
     if (user) {
-      window.location.replace("/dashboard");
+      window.location.replace(nextUrl);
       return;
     }
     showConfigWarning(alertEl, fb);
@@ -253,8 +269,8 @@ export async function initSignupPage() {
     setLoading(btnSignup, true, "Creating account...");
     try {
       await registerWithEmail({ fullName, email, password });
-      showAlert(alertEl, "Account created! Redirecting to your dashboard...", "success");
-      window.location.replace("/dashboard");
+      showAlert(alertEl, "Account created! Redirecting...", "success");
+      window.location.replace(nextUrl);
     } catch (err) {
       showAlert(alertEl, mapFirebaseError(err), "error");
     } finally {
@@ -268,7 +284,7 @@ export async function initSignupPage() {
     try {
       await loginWithGoogle();
       showAlert(alertEl, "Signed in with Google! Redirecting...", "success");
-      window.location.replace("/dashboard");
+      window.location.replace(nextUrl);
     } catch (err) {
       showAlert(alertEl, mapFirebaseError(err), "error");
     } finally {
@@ -455,13 +471,77 @@ export async function initUserDashboardPage() {
   }
 }
 
-// ==================== Topbar Auth Controls on Existing Pages ====================
+// ==================== Topbar Auth Controls & Auth Gate ====================
+
+const PROTECTED_PATHS = [
+  "/analyze",
+  "/candidates",
+  "/jobs",
+  "/compare",
+  "/notifications",
+  "/dashboard",
+];
+
+function isProtectedPath(pathname) {
+  return PROTECTED_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
+}
 
 export async function initTopbarAuth() {
   const container = document.getElementById("topbarAuthSlot");
-  if (!container) return;
+  let currentUser = null;
 
-  await watchAuth((user) => {
+  // Gate all interactive buttons and links when user is not logged in
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (currentUser) return; // Authenticated: allow everything normally
+
+      const target = e.target.closest("a, button, [role='button']");
+      if (!target) return;
+
+      // Allow mobile sidebar toggle & backdrop
+      if (target.id === "menuToggle" || target.id === "sidebarBackdrop") return;
+
+      // Allow Login / Sign Up buttons in topbar
+      if (target.closest("#topbarAuthSlot")) return;
+
+      const href = target.tagName === "A" ? target.getAttribute("href") || "" : "";
+      if (href === "/login" || href === "/signup" || href.startsWith("/login?") || href.startsWith("/signup?")) {
+        return;
+      }
+
+      // Allow clicking brand logo to stay on /
+      if (target.classList.contains("sidebar-brand") && window.location.pathname === "/") {
+        return;
+      }
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      let nextTarget = window.location.pathname + window.location.search;
+      if (href && href.startsWith("/") && !href.startsWith("//") && href !== "/") {
+        nextTarget = href;
+      } else if (nextTarget === "/") {
+        nextTarget = "/dashboard";
+      }
+
+      window.location.href = `/login?next=${encodeURIComponent(nextTarget)}`;
+    },
+    true
+  );
+
+  await watchAuth((user, fb) => {
+    currentUser = user;
+
+    // If visiting a protected route directly while logged out, redirect to /login?next=...
+    if (!user && fb && fb.configured && isProtectedPath(window.location.pathname)) {
+      const nextTarget = window.location.pathname + window.location.search;
+      window.location.replace(`/login?next=${encodeURIComponent(nextTarget)}`);
+      return;
+    }
+
+    if (!container) return;
+
     if (!user) {
       container.innerHTML = `
         <a href="/login" class="btn btn-secondary btn-sm">Login</a>
@@ -485,7 +565,7 @@ export async function initTopbarAuth() {
 
     const logoutBtn = document.getElementById("topbarLogoutBtn");
     if (logoutBtn) {
-      logoutBtn?.addEventListener("click", async () => {
+      logoutBtn.addEventListener("click", async () => {
         try {
           await logoutUser();
           window.location.href = "/login";

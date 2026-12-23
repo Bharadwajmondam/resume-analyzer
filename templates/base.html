@@ -7,7 +7,9 @@
   <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/logo.jpg') }}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/scifly-sans" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/netflix-sans" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
 </head>
@@ -16,7 +18,6 @@
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
     <aside class="sidebar" id="sidebar">
       <a href="{{ url_for('page_dashboard') }}" class="sidebar-brand">
-        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Resume Analyzer Logo" />
         <div>
           <div class="brand-title">Resume Analyzer</div>
           <div class="brand-sub">AI Talent Ranking</div>
@@ -56,26 +57,6 @@
           <span>My Account</span>
         </a>
       </nav>
-
-      <div class="sidebar-footer">
-        <div class="aws-mini-card">
-          <div class="aws-mini-title">
-            <span>{{ 'AWS Live Mode' if active_mode == 'aws' else 'Local Demo Mode' }}</span>
-            <span class="badge {{ 'badge-sent' if active_mode == 'aws' else 'badge-simulated' }}">
-              {{ 'LIVE' if active_mode == 'aws' else 'DEMO' }}
-            </span>
-          </div>
-          <div class="aws-mini-meta">
-            {% if active_mode == 'aws' %}
-              DynamoDB &bull; {{ aws_region }}<br />
-              SNS: {{ 'Configured' if sns_configured else 'Topic unset' }}
-            {% else %}
-              JSON persistence enabled<br />
-              Simulated Amazon SNS logs
-            {% endif %}
-          </div>
-        </div>
-      </div>
     </aside>
 
     <div class="main-area">
@@ -88,10 +69,6 @@
         </div>
 
         <div class="topbar-right">
-          <a href="{{ url_for('page_notifications') }}" class="mode-pill {{ active_mode }}" title="View AWS & SNS status">
-            <span class="dot"></span>
-            <span>{{ 'AWS DynamoDB + SNS' if active_mode == 'aws' else 'Local Demo Mode' }}</span>
-          </a>
           <a href="{{ url_for('page_analyze') }}" class="btn btn-primary btn-sm">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
             <span>Analyze Resume</span>
