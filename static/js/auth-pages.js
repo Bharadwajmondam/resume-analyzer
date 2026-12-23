@@ -107,7 +107,7 @@ export async function initLoginPage() {
   const btnResetSubmit = document.getElementById("btnResetSubmit");
   const params = new URLSearchParams(window.location.search);
   const rawNext = params.get("next") || "";
-  const nextUrl = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
+  const nextUrl = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
 
   // Preserve ?next=... when switching to Sign Up
   const signupLink = document.querySelector('a[href*="/signup"]');
@@ -212,7 +212,7 @@ export async function initSignupPage() {
   const strengthBar = document.getElementById("pwStrengthBar");
   const params = new URLSearchParams(window.location.search);
   const rawNext = params.get("next") || "";
-  const nextUrl = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/dashboard";
+  const nextUrl = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
 
   // Preserve ?next=... when switching to Login
   const loginLink = document.querySelector('a[href*="/login"]');
@@ -522,7 +522,7 @@ export async function initTopbarAuth() {
       if (href && href.startsWith("/") && !href.startsWith("//") && href !== "/") {
         nextTarget = href;
       } else if (nextTarget === "/") {
-        nextTarget = "/dashboard";
+        nextTarget = "/";
       }
 
       window.location.href = `/login?next=${encodeURIComponent(nextTarget)}`;
