@@ -116,7 +116,8 @@ APP_MODE_CONFIG = os.getenv("APP_MODE", "auto").strip().lower()
 ALLOWED_ORIGINS = [
     o.strip() for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()
 ]
-AWS_REGION = os.getenv("AWS_REGION", os.getenv("AWS_DEFAULT_REGION", "us-east-1")).strip()
+AWS_REGION = os.getenv("AWS_REGION", os.getenv("AWS_DEFAULT_REGION", "ap-south-1")).strip()
+DYNAMODB_TABLE = os.getenv("DYNAMODB_TABLE", "").strip()
 DYNAMODB_JOBS_TABLE = os.getenv("DYNAMODB_JOBS_TABLE", "resume-analyzer-jobs").strip()
 DYNAMODB_CANDIDATES_TABLE = os.getenv(
     "DYNAMODB_CANDIDATES_TABLE", "resume-analyzer-candidates"
@@ -126,6 +127,7 @@ DYNAMODB_NOTIFICATIONS_TABLE = os.getenv(
 ).strip()
 CANDIDATES_GSI_NAME = os.getenv("CANDIDATES_GSI_NAME", "CandidateIdIndex").strip()
 SNS_TOPIC_ARN = os.getenv("SNS_TOPIC_ARN", "").strip()
+S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME", "").strip()
 HIGH_MATCH_THRESHOLD_DEFAULT = max(0, min(100, int(os.getenv("HIGH_MATCH_THRESHOLD", "78"))))
 MAX_UPLOAD_MB = max(1, min(25, int(os.getenv("MAX_UPLOAD_MB", "10"))))
 
@@ -1857,53 +1859,61 @@ class LocalDemoStore:
 
 
 class AWSDynamoDBStore:
-    """Amazon DynamoDB backend using Boto3 default credential provider chain (IAM Role / Instance Profile)."""
+    """Single-table Amazon DynamoDB backend using Boto3's default credential provider chain.
+
+    Reads AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY from environment (.env) locally,
+    or automatically uses the attached IAM Role / EC2 Instance Profile in AWS.
+    Uses partition key `email` (String) with namespaced keys:
+      - JOB#<job_id>
+      - CANDIDATE#<candidate_id>
+      - NOTIF#<event_id>
+      - SETTINGS#global
+    """
 
     mode = "aws"
 
-    def __init__(
-        self,
-        region: str,
-        jobs_table_name: str,
-        candidates_table_name: str,
-        notifications_table_name: str,
-        candidates_gsi_name: str,
-    ) -> None:
+    def __init__(self, region: str, table_name: str) -> None:
         if not BOTO3_AVAILABLE:
             raise RuntimeError("boto3 is not installed. Run pip install -r requirements.txt.")
         self.region = region
-        self.jobs_table_name = jobs_table_name
-        self.candidates_table_name = candidates_table_name
-        self.notifications_table_name = notifications_table_name
-        self.candidates_gsi_name = candidates_gsi_name
-
+        self.table_name = table_name
         cfg = BotoConfig(region_name=region, connect_timeout=4, read_timeout=6, retries={"max_attempts": 2})
         self.dynamodb = boto3.resource("dynamodb", region_name=region, config=cfg)
-        self.jobs_table = self.dynamodb.Table(jobs_table_name)
-        self.candidates_table = self.dynamodb.Table(candidates_table_name)
-        self.notifications_table = self.dynamodb.Table(notifications_table_name)
+        self.table = self.dynamodb.Table(table_name)
 
-        self._settings_lock = threading.RLock()
-        self._runtime_settings = {
+        self._default_settings = {
             "high_match_threshold": HIGH_MATCH_THRESHOLD_DEFAULT,
-            "notification_recipient": SNS_TOPIC_ARN or "configured-sns-subscribers",
+            "notification_recipient": SNS_TOPIC_ARN or "hiring-alerts@resume-analyzer.local",
             "auto_alert_enabled": True,
         }
 
     def health_check(self) -> dict[str, Any]:
-        """Verify table reachability via DescribeTable (least-privilege metadata call)."""
-        client = self.dynamodb.meta.client
-        statuses: dict[str, str] = {}
-        for tbl in (self.jobs_table_name, self.candidates_table_name, self.notifications_table_name):
-            resp = client.describe_table(TableName=tbl)
-            statuses[tbl] = resp["Table"]["TableStatus"]
-        return statuses
+        """Verify single table reachability via DescribeTable."""
+        resp = self.dynamodb.meta.client.describe_table(TableName=self.table_name)
+        return {self.table_name: resp["Table"]["TableStatus"]}
 
-    def _scan_all(self, table) -> list[dict[str, Any]]:
+    def seed_if_empty(self) -> None:
+        """Populate initial demo jobs/candidates/notifications only when table has zero items."""
+        existing = self.table.scan(Limit=1).get("Items", [])
+        if existing:
+            return
+        seed = build_seed_data()
+        for job in seed.get("jobs", []):
+            self.save_job(job)
+        for cand in seed.get("candidates", []):
+            self.save_candidate(cand)
+        for evt in seed.get("notifications", []):
+            self.save_notification(evt)
+        self.update_settings(seed.get("settings", {}))
+        logger.info("Seeded initial Resume Analyzer data into DynamoDB table '%s'.", self.table_name)
+
+    def _scan_by_type(self, entity_type: str) -> list[dict[str, Any]]:
+        from boto3.dynamodb.conditions import Attr
+
         items: list[dict[str, Any]] = []
-        kwargs: dict[str, Any] = {}
+        kwargs: dict[str, Any] = {"FilterExpression": Attr("entity_type").eq(entity_type)}
         while True:
-            resp = table.scan(**kwargs)
+            resp = self.table.scan(**kwargs)
             items.extend(resp.get("Items", []))
             last_key = resp.get("LastEvaluatedKey")
             if not last_key:
@@ -1911,124 +1921,103 @@ class AWSDynamoDBStore:
             kwargs["ExclusiveStartKey"] = last_key
         return [from_decimal(item) for item in items]
 
+    def _decode_item(self, item: dict[str, Any]) -> dict[str, Any]:
+        cleaned = from_decimal(dict(item))
+        cleaned.pop("entity_type", None)
+        # Restore candidate's real email address from contact_email
+        if "contact_email" in cleaned:
+            cleaned["email"] = cleaned.pop("contact_email")
+        else:
+            cleaned.pop("email", None)
+        return cleaned
+
     # --- Settings ---
     def get_settings(self) -> dict[str, Any]:
-        with self._settings_lock:
-            return dict(self._runtime_settings)
+        resp = self.table.get_item(Key={"email": "SETTINGS#global"})
+        item = resp.get("Item")
+        if not item:
+            return dict(self._default_settings)
+        decoded = self._decode_item(item)
+        return {**self._default_settings, **decoded}
 
     def update_settings(self, updates: dict[str, Any]) -> dict[str, Any]:
-        with self._settings_lock:
-            if "high_match_threshold" in updates:
-                self._runtime_settings["high_match_threshold"] = max(
-                    0, min(100, safe_int(updates["high_match_threshold"], HIGH_MATCH_THRESHOLD_DEFAULT))
-                )
-            if "notification_recipient" in updates:
-                self._runtime_settings["notification_recipient"] = str(updates["notification_recipient"]).strip()[:120]
-            if "auto_alert_enabled" in updates:
-                self._runtime_settings["auto_alert_enabled"] = bool(updates["auto_alert_enabled"])
-            return dict(self._runtime_settings)
+        current = self.get_settings()
+        if "high_match_threshold" in updates:
+            current["high_match_threshold"] = max(
+                0, min(100, safe_int(updates["high_match_threshold"], HIGH_MATCH_THRESHOLD_DEFAULT))
+            )
+        if "notification_recipient" in updates:
+            current["notification_recipient"] = str(updates["notification_recipient"]).strip()[:120]
+        if "auto_alert_enabled" in updates:
+            current["auto_alert_enabled"] = bool(updates["auto_alert_enabled"])
+        record = {**current, "email": "SETTINGS#global", "entity_type": "settings"}
+        self.table.put_item(Item=to_decimal(record))
+        return current
 
     # --- Jobs ---
     def list_jobs(self) -> list[dict[str, Any]]:
-        items = self._scan_all(self.jobs_table)
+        items = [self._decode_item(i) for i in self._scan_by_type("job")]
         items.sort(key=lambda j: j.get("created_at", ""), reverse=True)
         return items
 
     def get_job(self, job_id: str) -> dict[str, Any] | None:
-        resp = self.jobs_table.get_item(Key={"job_id": job_id})
+        resp = self.table.get_item(Key={"email": f"JOB#{job_id}"})
         item = resp.get("Item")
-        return from_decimal(item) if item else None
+        return self._decode_item(item) if item else None
 
     def save_job(self, job: dict[str, Any]) -> dict[str, Any]:
-        self.jobs_table.put_item(Item=to_decimal(job))
+        record = {**job, "email": f"JOB#{job['job_id']}", "entity_type": "job"}
+        self.table.put_item(Item=to_decimal(record))
         return job
 
     def delete_job(self, job_id: str) -> bool:
-        resp = self.jobs_table.delete_item(Key={"job_id": job_id}, ReturnValues="ALL_OLD")
+        resp = self.table.delete_item(Key={"email": f"JOB#{job_id}"}, ReturnValues="ALL_OLD")
         return bool(resp.get("Attributes"))
 
-    # --- Candidates (PK: job_id, SK: candidate_id, GSI: CandidateIdIndex) ---
+    # --- Candidates ---
     def list_candidates(self, job_id: str | None = None) -> list[dict[str, Any]]:
+        items = [self._decode_item(i) for i in self._scan_by_type("candidate")]
         if job_id:
-            from boto3.dynamodb.conditions import Key
-
-            items: list[dict[str, Any]] = []
-            kwargs: dict[str, Any] = {"KeyConditionExpression": Key("job_id").eq(job_id)}
-            while True:
-                resp = self.candidates_table.query(**kwargs)
-                items.extend(resp.get("Items", []))
-                last_key = resp.get("LastEvaluatedKey")
-                if not last_key:
-                    break
-                kwargs["ExclusiveStartKey"] = last_key
-            return [from_decimal(i) for i in items]
-        return self._scan_all(self.candidates_table)
+            items = [c for c in items if c.get("job_id") == job_id]
+        return items
 
     def get_candidate(self, candidate_id: str) -> dict[str, Any] | None:
-        from boto3.dynamodb.conditions import Attr, Key
-
-        try:
-            resp = self.candidates_table.query(
-                IndexName=self.candidates_gsi_name,
-                KeyConditionExpression=Key("candidate_id").eq(candidate_id),
-                Limit=1,
-            )
-            items = resp.get("Items", [])
-            return from_decimal(items[0]) if items else None
-        except ClientError as exc:
-            err_code = exc.response.get("Error", {}).get("Code", "")
-            # Graceful fallback if table was provisioned without the optional GSI
-            if err_code in {"ValidationException", "ResourceNotFoundException"}:
-                resp = self.candidates_table.scan(
-                    FilterExpression=Attr("candidate_id").eq(candidate_id),
-                )
-                items = resp.get("Items", [])
-                return from_decimal(items[0]) if items else None
-            raise
+        resp = self.table.get_item(Key={"email": f"CANDIDATE#{candidate_id}"})
+        item = resp.get("Item")
+        return self._decode_item(item) if item else None
 
     def save_candidate(self, candidate: dict[str, Any], old_job_id: str | None = None) -> dict[str, Any]:
-        # DynamoDB composite PK (job_id, candidate_id) requires replacing item if job_id changed
-        if old_job_id and old_job_id != candidate["job_id"]:
-            self.candidates_table.delete_item(
-                Key={"job_id": old_job_id, "candidate_id": candidate["candidate_id"]}
-            )
-        self.candidates_table.put_item(Item=to_decimal(candidate))
+        record = dict(candidate)
+        record["contact_email"] = candidate.get("email", "")
+        record["email"] = f"CANDIDATE#{candidate['candidate_id']}"
+        record["entity_type"] = "candidate"
+        self.table.put_item(Item=to_decimal(record))
         return candidate
 
     def delete_candidate(self, candidate_id: str) -> bool:
-        existing = self.get_candidate(candidate_id)
-        if not existing:
-            return False
-        resp = self.candidates_table.delete_item(
-            Key={"job_id": existing["job_id"], "candidate_id": candidate_id},
+        resp = self.table.delete_item(
+            Key={"email": f"CANDIDATE#{candidate_id}"},
             ReturnValues="ALL_OLD",
         )
         return bool(resp.get("Attributes"))
 
-    # --- Notifications (PK: event_id, SK: created_at) ---
+    # --- Notifications ---
     def list_notifications(self, limit: int = 200) -> list[dict[str, Any]]:
-        items = self._scan_all(self.notifications_table)
+        items = [self._decode_item(i) for i in self._scan_by_type("notification")]
         items.sort(key=lambda n: n.get("created_at", ""), reverse=True)
         return items[:limit]
 
     def save_notification(self, event: dict[str, Any]) -> dict[str, Any]:
-        self.notifications_table.put_item(Item=to_decimal(event))
+        record = {**event, "email": f"NOTIF#{event['event_id']}", "entity_type": "notification"}
+        self.table.put_item(Item=to_decimal(record))
         return event
 
     def delete_notification(self, event_id: str) -> bool:
-        from boto3.dynamodb.conditions import Key
-
-        resp = self.notifications_table.query(
-            KeyConditionExpression=Key("event_id").eq(event_id),
-            Limit=1,
+        resp = self.table.delete_item(
+            Key={"email": f"NOTIF#{event_id}"},
+            ReturnValues="ALL_OLD",
         )
-        items = resp.get("Items", [])
-        if not items:
-            return False
-        self.notifications_table.delete_item(
-            Key={"event_id": event_id, "created_at": items[0]["created_at"]}
-        )
-        return True
+        return bool(resp.get("Attributes"))
 
 
 class NotificationDispatcher:
@@ -2111,7 +2100,8 @@ class NotificationDispatcher:
 
 
 def initialize_backend() -> tuple[LocalDemoStore | AWSDynamoDBStore, NotificationDispatcher, dict[str, Any]]:
-    """Select AWS Mode or Local Demo Mode cleanly without requesting credentials."""
+    """Select AWS Mode or Local Demo Mode using Boto3's default credential provider chain."""
+    single_table = DYNAMODB_TABLE or "resume-analyzer"
     runtime_info: dict[str, Any] = {
         "configured_mode": APP_MODE_CONFIG,
         "active_mode": "demo",
@@ -2119,14 +2109,15 @@ def initialize_backend() -> tuple[LocalDemoStore | AWSDynamoDBStore, Notificatio
         "region": AWS_REGION,
         "boto3_installed": BOTO3_AVAILABLE,
         "tables": {
-            "jobs": DYNAMODB_JOBS_TABLE,
-            "candidates": DYNAMODB_CANDIDATES_TABLE,
-            "notifications": DYNAMODB_NOTIFICATIONS_TABLE,
-            "candidates_gsi": CANDIDATES_GSI_NAME,
+            "jobs": single_table,
+            "candidates": single_table,
+            "notifications": single_table,
         },
         "table_statuses": {},
         "sns_topic_arn": SNS_TOPIC_ARN,
         "sns_configured": bool(SNS_TOPIC_ARN),
+        "s3_bucket": S3_BUCKET_NAME,
+        "s3_configured": bool(S3_BUCKET_NAME),
         "iam_identity": None,
         "parsers": {"pdf": PYPDF_AVAILABLE, "docx": DOCX_AVAILABLE, "txt": True},
     }
@@ -2138,17 +2129,13 @@ def initialize_backend() -> tuple[LocalDemoStore | AWSDynamoDBStore, Notificatio
 
     if APP_MODE_CONFIG in {"aws", "auto"} and BOTO3_AVAILABLE:
         try:
-            aws_store = AWSDynamoDBStore(
-                region=AWS_REGION,
-                jobs_table_name=DYNAMODB_JOBS_TABLE,
-                candidates_table_name=DYNAMODB_CANDIDATES_TABLE,
-                notifications_table_name=DYNAMODB_NOTIFICATIONS_TABLE,
-                candidates_gsi_name=CANDIDATES_GSI_NAME,
-            )
+            aws_store = AWSDynamoDBStore(region=AWS_REGION, table_name=single_table)
             table_statuses = aws_store.health_check()
+            aws_store.seed_if_empty()
             runtime_info["active_mode"] = "aws"
             runtime_info["table_statuses"] = table_statuses
-            runtime_info["reason"] = "Connected to Amazon DynamoDB via Boto3 default credential chain (IAM Role / Instance Profile)."
+            sns_note = "Amazon SNS enabled." if SNS_TOPIC_ARN else "Amazon SNS optional/not configured (alerts saved to DynamoDB)."
+            runtime_info["reason"] = f"Connected to Amazon DynamoDB table '{single_table}' in {AWS_REGION}. {sns_note}"
             try:
                 sts = boto3.client("sts", region_name=AWS_REGION)
                 ident = sts.get_caller_identity()
@@ -2370,6 +2357,50 @@ def validate_job_payload(payload: dict[str, Any], is_update: bool = False) -> tu
     return cleaned, None
 
 
+def upload_resume_to_s3(
+    file_bytes: bytes,
+    filename: str,
+    candidate_id: str,
+    file_type: str,
+) -> tuple[str, str]:
+    """Upload raw resume bytes to Amazon S3 and return (s3_key, s3_url)."""
+    if not S3_BUCKET_NAME or not BOTO3_AVAILABLE or not file_bytes:
+        return "", ""
+    if RUNTIME_INFO.get("active_mode") != "aws":
+        return "", ""
+
+    content_types = {
+        "pdf": "application/pdf",
+        "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "txt": "text/plain; charset=utf-8",
+        "md": "text/markdown; charset=utf-8",
+    }
+    safe_name = secure_filename(filename) or f"resume.{file_type or 'bin'}"
+    s3_key = f"resumes/{candidate_id}/{safe_name}"
+    content_type = content_types.get(file_type.lower(), "application/octet-stream")
+
+    try:
+        cfg = BotoConfig(
+            region_name=AWS_REGION,
+            connect_timeout=5,
+            read_timeout=15,
+            retries={"max_attempts": 2},
+        )
+        s3_client = boto3.client("s3", region_name=AWS_REGION, config=cfg)
+        s3_client.put_object(
+            Bucket=S3_BUCKET_NAME,
+            Key=s3_key,
+            Body=file_bytes,
+            ContentType=content_type,
+        )
+        s3_url = f"https://{S3_BUCKET_NAME}.s3.{AWS_REGION}.amazonaws.com/{s3_key}"
+        logger.info("Uploaded resume to S3: s3://%s/%s", S3_BUCKET_NAME, s3_key)
+        return s3_key, s3_url
+    except Exception as exc:
+        logger.error("Failed to upload '%s' to S3 bucket '%s': %s", safe_name, S3_BUCKET_NAME, exc)
+        return "", ""
+
+
 def create_candidate_record(
     job: dict[str, Any],
     resume_text: str,
@@ -2377,11 +2408,18 @@ def create_candidate_record(
     file_type: str = "txt",
     name_override: str = "",
     email_override: str = "",
+    file_bytes: bytes | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     analysis = evaluate_candidate_for_job(resume_text, job, filename=filename)
     now = utc_now_iso()
+    candidate_id = new_id("cand")
+
+    s3_key, s3_url = "", ""
+    if file_bytes and file_type.lower() in {"pdf", "docx"}:
+        s3_key, s3_url = upload_resume_to_s3(file_bytes, filename, candidate_id, file_type)
+
     candidate = {
-        "candidate_id": new_id("cand"),
+        "candidate_id": candidate_id,
         "job_id": job["job_id"],
         "name": name_override.strip()[:100] if name_override.strip() else analysis["contact"]["name"],
         "email": email_override.strip()[:120] if email_override.strip() else analysis["contact"]["email"],
@@ -2391,6 +2429,9 @@ def create_candidate_record(
         "github": analysis["contact"]["github"],
         "filename": filename[:150],
         "file_type": file_type,
+        "s3_bucket": S3_BUCKET_NAME if s3_key else "",
+        "s3_key": s3_key,
+        "s3_url": s3_url,
         "resume_text": resume_text[:60000],
         "summary": analysis["summary"],
         "years_experience": analysis["years_experience"],
@@ -2870,6 +2911,8 @@ def api_analyze():
             for f in valid_files:
                 fname = secure_filename(f.filename) or "resume.txt"
                 try:
+                    raw_bytes = f.read()
+                    f.stream.seek(0)
                     text, ext = extract_resume_text_from_file(f)
                     cand, alert = create_candidate_record(
                         job=job,
@@ -2878,6 +2921,7 @@ def api_analyze():
                         file_type=ext,
                         name_override=name_override if len(valid_files) == 1 else "",
                         email_override=email_override if len(valid_files) == 1 else "",
+                        file_bytes=raw_bytes,
                     )
                     created.append({**cand, "job_title": job["title"]})
                     if alert:
