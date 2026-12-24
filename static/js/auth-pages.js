@@ -474,6 +474,7 @@ export async function initUserDashboardPage() {
 // ==================== Topbar Auth Controls & Auth Gate ====================
 
 const PROTECTED_PATHS = [
+  "/",
   "/analyze",
   "/candidates",
   "/jobs",
@@ -483,7 +484,14 @@ const PROTECTED_PATHS = [
 ];
 
 function isProtectedPath(pathname) {
-  return PROTECTED_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
+  return PROTECTED_PATHS.some((p) => pathname === p || (p !== "/" && pathname.startsWith(p + "/")));
+}
+
+function revealAppShell() {
+  const shell = document.querySelector(".app-shell");
+  if (shell) shell.style.visibility = "visible";
+  const loader = document.getElementById("globalAuthCheck");
+  if (loader) loader.remove();
 }
 
 export async function initTopbarAuth() {
@@ -533,12 +541,16 @@ export async function initTopbarAuth() {
   await watchAuth((user, fb) => {
     currentUser = user;
 
-    // If visiting a protected route directly while logged out, redirect to /login?next=...
+    // If visiting any protected route (including "/") while logged out, redirect straight to /login
     if (!user && fb && fb.configured && isProtectedPath(window.location.pathname)) {
       const nextTarget = window.location.pathname + window.location.search;
-      window.location.replace(`/login?next=${encodeURIComponent(nextTarget)}`);
+      const loginUrl =
+        nextTarget === "/" ? "/login" : `/login?next=${encodeURIComponent(nextTarget)}`;
+      window.location.replace(loginUrl);
       return;
     }
+
+    revealAppShell();
 
     if (!container) return;
 

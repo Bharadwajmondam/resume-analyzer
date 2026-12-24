@@ -14,7 +14,11 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}" />
 </head>
 <body>
-  <div class="app-shell">
+  <div id="globalAuthCheck" style="position:fixed;inset:0;z-index:9999;background:#f7f8fa;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#374151;font-family:inherit;font-size:14px;">
+    <span class="spinner spinner-dark" style="width:28px;height:28px;border-width:3px;"></span>
+    <span>Checking sign-in status...</span>
+  </div>
+  <div class="app-shell" style="visibility:hidden;">
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
     <aside class="sidebar" id="sidebar">
       <a href="{{ url_for('page_dashboard') }}" class="sidebar-brand">
@@ -89,7 +93,7 @@
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
   <script type="module">
-    import { initTopbarAuth } from "{{ url_for('static', filename='js/auth-pages.js') }}?v=3";
+    import { initTopbarAuth } from "{{ url_for('static', filename='js/auth-pages.js') }}?v=4";
     initTopbarAuth();
   </script>
   {% block scripts %}{% endblock %}
