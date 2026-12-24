@@ -233,6 +233,51 @@ button, input, select, textarea {
   min-width: 0;
 }
 
+.sidebar-footer-auth {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logout-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sidebar-logout-btn:hover {
+  background: rgba(230, 0, 18, 0.18);
+  color: #ff6b73;
+}
+
+.mobile-topbar-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #111111;
+}
+
+.mobile-topbar-brand img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #000000;
+}
+
+.mobile-topbar-brand span {
+  font-family: "Netflix Sans", "Bebas Neue", sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #111111;
+}
+
 .menu-toggle {
   display: none;
   border: 1px solid var(--border);
@@ -1431,8 +1476,37 @@ mark.skill-hl {
   .main-area {
     margin-left: 0;
   }
+  .topbar {
+    height: 60px;
+    padding: 0 16px;
+    justify-content: flex-start;
+  }
+  .topbar-left {
+    width: 100%;
+    gap: 12px;
+  }
   .menu-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 10px;
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    color: #111111;
+    flex-shrink: 0;
+  }
+  .mobile-topbar-brand {
+    display: inline-flex;
+  }
+  .topbar-title {
+    display: none;
+  }
+  /* Hide Account pill & Logout button on mobile topbar — available in sidebar */
+  .topbar-right {
+    display: none;
   }
   .hero-banner {
     grid-template-columns: 1fr;
@@ -1447,42 +1521,16 @@ mark.skill-hl {
 
 @media (max-width: 640px) {
   .topbar {
-    height: auto;
-    min-height: 60px;
-    padding: 10px 14px;
-    gap: 8px;
-    flex-wrap: nowrap;
+    height: 58px;
+    min-height: 58px;
+    padding: 0 14px;
+    gap: 10px;
   }
   .topbar-left {
-    gap: 8px;
-  }
-  .topbar-title {
-    font-size: 15px;
-    max-width: 150px;
-  }
-  .topbar-right {
-    gap: 6px;
-  }
-  /* Keep Analyze Resume button compact (icon-only), keep Login / Sign Up fully readable */
-  .topbar-right > a.btn-primary {
-    padding: 7px 9px;
-  }
-  .topbar-right > a.btn-primary span {
-    display: none;
-  }
-  .topbar-auth-group {
-    gap: 6px;
-  }
-  .topbar-auth-group .btn {
-    padding: 6px 10px;
-    font-size: 12px;
-  }
-  .topbar-user-pill {
-    padding: 3px 8px 3px 4px;
-    font-size: 12px;
+    gap: 10px;
   }
   .page-content {
-    padding: 14px 12px 32px;
+    padding: 16px 14px 36px;
   }
   .hero-banner {
     padding: 18px 16px;

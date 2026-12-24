@@ -61,6 +61,13 @@
           <span>My Account</span>
         </a>
       </nav>
+
+      <div class="sidebar-footer-auth">
+        <button type="button" class="nav-link sidebar-logout-btn" id="sidebarLogoutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
     </aside>
 
     <div class="main-area">
@@ -69,6 +76,10 @@
           <button class="menu-toggle" id="menuToggle" aria-label="Open menu" type="button">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
+          <a href="{{ url_for('page_dashboard') }}" class="mobile-topbar-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Resume Analyzer Logo" />
+            <span>Resume Analyzer</span>
+          </a>
           <h1 class="topbar-title">{% block page_heading %}Dashboard{% endblock %}</h1>
         </div>
 
@@ -93,7 +104,7 @@
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
   <script type="module">
-    import { initTopbarAuth } from "{{ url_for('static', filename='js/auth-pages.js') }}?v=4";
+    import { initTopbarAuth } from "{{ url_for('static', filename='js/auth-pages.js') }}?v=5";
     initTopbarAuth();
   </script>
   {% block scripts %}{% endblock %}

@@ -575,16 +575,22 @@ export async function initTopbarAuth() {
       <button type="button" class="btn btn-ghost btn-sm" id="topbarLogoutBtn">Logout</button>
     `;
 
+    const logoutHandler = async () => {
+      try {
+        await logoutUser();
+        window.location.href = "/login";
+      } catch (_err) {
+        window.location.href = "/login";
+      }
+    };
+
     const logoutBtn = document.getElementById("topbarLogoutBtn");
-    if (logoutBtn) {
-      logoutBtn.addEventListener("click", async () => {
-        try {
-          await logoutUser();
-          window.location.href = "/login";
-        } catch (_err) {
-          window.location.href = "/login";
-        }
-      });
+    if (logoutBtn) logoutBtn.addEventListener("click", logoutHandler);
+
+    const sidebarLogoutBtn = document.getElementById("sidebarLogoutBtn");
+    if (sidebarLogoutBtn && !sidebarLogoutBtn.dataset.bound) {
+      sidebarLogoutBtn.dataset.bound = "1";
+      sidebarLogoutBtn.addEventListener("click", logoutHandler);
     }
   });
 }
